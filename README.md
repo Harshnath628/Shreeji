@@ -1,0 +1,111 @@
+# Shreeji Collection — storefront
+
+Front-end prototype for the Shreeji Collection online store (Laddu Gopal poshak,
+mukut and shringar accessories).
+
+## Run it
+
+```
+npm install
+npm run dev      # http://localhost:5190
+npm run build    # production build into dist/
+```
+
+## Stack
+
+React 19 + Vite + Tailwind v4, React Router. No backend yet — cart and wishlist
+live in `localStorage`.
+
+## What is built
+
+| Page | Path | Notes |
+| --- | --- | --- |
+| Home | `/` | Arch hero, size finder, featured edit, colour browser, occasions, story, reviews, packing |
+| Shop | `/shop` | Filter by category, Laddu Gopal size, colour, occasion, price; sort; URL-driven |
+| Product | `/product/:id` | Gallery, colour and size variants, quantity, accordions, related |
+| Collections | `/collections` | Category and occasion landing |
+| About | `/about` | Brand story |
+| Contact | `/contact` | Enquiry form (not wired) and size guide |
+| Shop manager | `/admin` | Working demo of adding and editing stock |
+
+Cart drawer, wishlist, free-shipping threshold and mobile nav work across all pages.
+
+## Shop manager (`/admin`)
+
+A demonstration of how the client would add stock, built to be used on a phone.
+It is linked discreetly from the footer, has no login, and is not a real back office.
+
+- Photos are picked from the camera roll, centre-cropped to a square and shrunk to
+  1000px in the browser (`src/lib/image.js`) — no upload, no server.
+- Name, category, price, cut price, stock, sizes, colours, occasion, description,
+  what's included and care notes.
+- Saving puts the item straight into the shop; it can then be edited or deleted.
+- The eight sample items can be switched on and off to show unpublishing.
+
+Everything is stored in `localStorage` on that one device. The point is to let the
+client feel the workflow and tell us what is missing before any of it is built properly —
+in particular whether they want to type this themselves on a phone, work from a
+spreadsheet, or hand photos to someone else.
+
+## Design tokens
+
+Defined in `src/index.css` under `@theme`.
+
+- Lavender field `--color-lilac-*` for hero and feature bands
+- Cream `--color-cream` / `--color-shell` as the base surface
+- Plum `--color-plum-*` for headings, gold `--color-gold-*` for accents and buttons
+- Night `--color-night-*` for the celestial band
+- Playfair Display (display), Jost (body), Cormorant Garamond italic (tagline)
+
+## Atmosphere and motion
+
+Everything is CSS, drawn in SVG, animating only `transform` and `opacity`. No motion
+library, no images used as decoration.
+
+`src/components/Motifs.jsx` — temple arch, halo (a prabhavali of 48 turning rays),
+lotus, falling petals, drifting bokeh, stars, crescent, scalloped band edges, filigree
+corners.
+
+`src/components/Reveal.jsx` — `Reveal` fades and lifts a block the first time it is
+scrolled to (IntersectionObserver, fires once); `useParallax` gives the hero its
+pointer-driven depth, and switches itself off on touch devices.
+
+Named effects in `index.css`: `levitate` (the hero medallion floats, with a shadow
+that breathes under it), `ripple` (rings pushing out from behind it), `halo-spin`,
+`petalFall`, `twinkle`, `aurora` (the lavender light drifts), `shimmer-gold` (a slow
+sheen across display words), `marquee` (the tagline ribbon), and `.aura` (a coloured
+bloom behind a product on hover).
+
+**Everything above is disabled under `prefers-reduced-motion: reduce`** — animations
+and transitions collapse to nothing and revealed blocks render in place. The admin
+screen is deliberately left plain; it is a work tool, not a shopfront.
+
+## Images
+
+`public/images/` is generated from `assets/`. Every original the client sent is kept
+untouched in `assets/products/`; nothing in `assets/` is overwritten by the build.
+
+- The logo was cut out of its cream background with a feathered alpha matte, giving
+  `logo-mark.png` (emblem, used in the header), `logo-full.png` (with the tagline banner,
+  used in the footer) and `favicon.png`. It sits correctly on both cream and lavender.
+- The watermark was painted out of the hero and card versions of the rani pink poshak.
+- The owner's raw phone photos were cropped to the product and padded out to a square
+  on the card's own white, so the surrounding table and fabric do not appear.
+
+Products with a `byColour` map in `src/data/catalog.js` swap the main photograph when a
+colour is selected on the product page — the lotus haar (5 colours) and the kundan set
+(3 colours) both work this way. The admin screen cannot set per-colour photos yet.
+
+## Placeholder content — replace before launch
+
+- All prices, stock counts, product names and descriptions
+- The three reviews on the home page and the "9 yrs" figure
+- A vector (SVG/AI) of the logo is still worth asking for — the supplied file is a raster
+- Contact form and newsletter are not connected
+- Checkout button is not wired to any payment provider
+- The shop manager has no login and keeps data on one device only
+
+## Still to decide (waiting on the client questionnaire)
+
+Catalogue size, who adds products and how, stock tracking, payment methods,
+delivery rules, returns policy, GST and wholesale pricing. See `docs/project-brief.md`.
