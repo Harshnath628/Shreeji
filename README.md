@@ -47,6 +47,18 @@ client feel the workflow and tell us what is missing before any of it is built p
 in particular whether they want to type this themselves on a phone, work from a
 spreadsheet, or hand photos to someone else.
 
+## Repository layout
+
+| Folder | What it is |
+| --- | --- |
+| `src/`, `public/` | The React prototype — the approved design, deployed on Vercel. It is the design reference and the client demo, not the shop that will take money |
+| `theme/` | **The Shopify theme**, built on Dawn v16.2.0. This is what goes live. See `theme/SHREEJI.md` |
+| `assets/` | Original photography and the supplied logo, untouched |
+| `docs/` | Client questionnaire, project brief, remaining work |
+
+Platform decision: **Shopify, theme route** — the design is rebuilt in Liquid so
+the client can manage banners, copy and products themselves.
+
 ## Design tokens
 
 Defined in `src/index.css` under `@theme`.

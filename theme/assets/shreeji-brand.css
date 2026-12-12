@@ -1,0 +1,213 @@
+/* ===========================================================================
+   Shreeji Collection — brand layer
+   Sits on top of Dawn's base.css and restyles it to the approved design.
+   Ported from the React prototype (src/index.css) so the two stay in step.
+   Everything here is colour, type, shape and motion. No layout is rebuilt.
+   =========================================================================== */
+
+/* --- Typefaces -----------------------------------------------------------
+   Playfair Display comes from Shopify's own font library via the theme
+   settings. Jost and Cormorant Garamond are not in that library, so they
+   load from Google Fonts and override Dawn's body/accent faces below.      */
+@import url('https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap');
+
+:root {
+  /* Surfaces */
+  --shreeji-cream:    #fdf7f0;
+  --shreeji-cream-2:  #f8ece0;
+  --shreeji-shell:    #fffaf5;
+
+  /* Lilac field */
+  --shreeji-lilac-50:  #faf5fd;
+  --shreeji-lilac-100: #f2e7f8;
+  --shreeji-lilac-200: #e7d5f1;
+  --shreeji-lilac-300: #d9c0e8;
+  --shreeji-lilac-400: #c7a5dc;
+
+  /* Plum */
+  --shreeji-plum-900: #43062f;
+  --shreeji-plum-800: #5c1043;
+  --shreeji-plum-700: #751a56;
+  --shreeji-plum-600: #8f2a6c;
+  --shreeji-plum-400: #b45f92;
+
+  /* Night, for the celestial band */
+  --shreeji-night-900: #150a2e;
+  --shreeji-night-800: #22124a;
+  --shreeji-night-700: #331d68;
+  --shreeji-night-500: #4b2f8f;
+
+  /* Gold */
+  --shreeji-gold-700: #8f6b22;
+  --shreeji-gold-600: #ab8230;
+  --shreeji-gold-500: #c49a3f;
+  --shreeji-gold-400: #d9b566;
+  --shreeji-gold-200: #ecd7a4;
+  --shreeji-gold-100: #f6ead0;
+
+  /* Ink */
+  --shreeji-ink:   #2d1b28;
+  --shreeji-muted: #7c667a;
+  --shreeji-line:  #ead9e3;
+
+  --shreeji-body:   'Jost', 'Segoe UI', sans-serif;
+  --shreeji-accent: 'Cormorant Garamond', Georgia, serif;
+}
+
+/* Dawn drives body text from --font-body-family; point it at Jost. */
+body,
+.shopify-section {
+  --font-body-family: var(--shreeji-body);
+}
+
+body {
+  font-family: var(--shreeji-body);
+  letter-spacing: 0.01em;
+}
+
+/* Headings keep Playfair Display from the theme settings, lightened a touch. */
+h1, h2, h3, .h0, .h1, .h2, .h3 {
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+/* The tagline voice: italic Cormorant, used wherever a line should feel spoken. */
+.shreeji-accent {
+  font-family: var(--shreeji-accent);
+  font-style: italic;
+  font-size: 1.35rem;
+  line-height: 1.45;
+  color: var(--shreeji-plum-600);
+}
+
+/* --- Gold buttons, with the sweeping highlight ---------------------------- */
+.button:not(.button--secondary):not(.button--tertiary) {
+  background: linear-gradient(135deg,
+              var(--shreeji-gold-600) 0%,
+              var(--shreeji-gold-400) 45%,
+              var(--shreeji-gold-600) 100%);
+  border: none;
+  color: #fffbf4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.button:not(.button--secondary):not(.button--tertiary)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 38%,
+              rgba(255, 255, 255, 0.42) 50%, transparent 62%);
+  transform: translateX(-120%);
+  transition: transform 0.9s cubic-bezier(0.22, 0.8, 0.25, 1);
+}
+
+.button:not(.button--secondary):not(.button--tertiary):hover::after {
+  transform: translateX(120%);
+}
+
+/* --- Product cards: a warm bloom behind the piece on hover ---------------- */
+.card-wrapper .card {
+  transition: transform 0.5s cubic-bezier(0.22, 0.8, 0.25, 1),
+              box-shadow 0.5s cubic-bezier(0.22, 0.8, 0.25, 1);
+}
+
+.card-wrapper:hover .card {
+  transform: translateY(-10px);
+  box-shadow: 0 36px 60px -38px rgba(67, 6, 47, 0.55);
+}
+
+.card__media img {
+  transition: transform 1.2s cubic-bezier(0.22, 0.8, 0.25, 1);
+}
+
+.card-wrapper:hover .card__media img {
+  transform: scale(1.06);
+}
+
+/* --- The lilac field, for hero and feature bands -------------------------
+   Apply colour scheme 3 to a section and it picks up the drifting aurora.  */
+.color-scheme-3 {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(150deg,
+              var(--shreeji-lilac-50) 0%,
+              var(--shreeji-lilac-100) 45%,
+              var(--shreeji-lilac-200) 100%);
+}
+
+.color-scheme-3::after {
+  content: '';
+  position: absolute;
+  inset: -30%;
+  pointer-events: none;
+  background:
+    radial-gradient(38% 42% at 22% 28%, rgba(255, 255, 255, 0.75), transparent 70%),
+    radial-gradient(34% 38% at 78% 68%, rgba(236, 215, 164, 0.42), transparent 70%);
+  animation: shreeji-aurora 19s ease-in-out infinite alternate;
+}
+
+@keyframes shreeji-aurora {
+  from { transform: translate3d(-2%, -1%, 0) scale(1); }
+  to   { transform: translate3d(2%, 2%, 0) scale(1.06); }
+}
+
+/* --- The celestial night band -------------------------------------------- */
+.color-scheme-5 {
+  background: radial-gradient(120% 90% at 50% 0%,
+              var(--shreeji-night-700) 0%,
+              var(--shreeji-night-800) 45%,
+              var(--shreeji-night-900) 100%);
+}
+
+/* --- Motion ---------------------------------------------------------------
+   Dawn's own scroll reveal is left on; these are the extras the design adds. */
+@keyframes shreeji-levitate {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-14px); }
+}
+
+@keyframes shreeji-halo-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes shreeji-shimmer {
+  to { background-position: 200% center; }
+}
+
+.shreeji-levitate { animation: shreeji-levitate 7s ease-in-out infinite; }
+.shreeji-halo     { animation: shreeji-halo-spin 70s linear infinite; }
+
+/* A slow gold sheen, for a single display word */
+.shreeji-shimmer {
+  background: linear-gradient(100deg,
+              var(--shreeji-gold-600) 0%, var(--shreeji-gold-200) 40%,
+              var(--shreeji-gold-600) 60%, var(--shreeji-gold-600) 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shreeji-shimmer 7s linear infinite;
+}
+
+/* --- Temple-arch edge between bands --------------------------------------- */
+.shreeji-scallop {
+  display: block;
+  width: 100%;
+  height: 1.6rem;
+  margin-bottom: -1px;
+}
+
+/* --- Everything above stops for anyone who asks it to ---------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
