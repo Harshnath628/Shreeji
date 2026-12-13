@@ -152,3 +152,29 @@ colour is selected on the product page — the lotus haar (5 colours) and the ku
 
 Catalogue size, who adds products and how, stock tracking, payment methods,
 delivery rules, returns policy, GST and wholesale pricing. See `docs/project-brief.md`.
+
+## The shop manager
+
+`/admin` is behind a sign-in. There are no accounts until you make one, and the
+first one is made from the command line so that no password is ever typed into
+a web page that anyone could reach:
+
+```
+ADMIN_EMAIL="you@example.com" ADMIN_PASSWORD="a long passphrase" npm run db:seed
+```
+
+Pick a passphrase of at least ten characters; the seed refuses anything shorter.
+It is hashed with bcrypt before it is stored, so the database never holds the
+password itself. Clear the two variables from your shell afterwards.
+
+Sessions are rows in the `Session` table and the browser cookie holds a random
+token whose SHA-256 is what gets stored, so reading the database does not let
+anyone sign in. Deleting a row signs that browser out immediately.
+
+What the manager can do today: add and edit items, set which size and colour
+combinations actually exist along with their prices and stock, attach photos by
+web address, and move items between draft, on sale and archived. Deleting an
+item that has never been ordered removes it; deleting one that has been ordered
+archives it instead, so order history keeps its products.
+
+The orders screen is built but will stay empty until checkout exists.

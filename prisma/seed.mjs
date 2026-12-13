@@ -52,14 +52,14 @@ async function main() {
       update: {
         title: p.name, blurb: p.blurb ?? null, detail: p.detail ?? null,
         care: p.care ?? null, includes: p.includes ?? [],
-        occasions: p.occasions ?? [], tags: p.tag ? [p.tag] : [],
+        occasions: p.occasion ?? [], tags: p.tag ? [p.tag] : [],
         categorySlug: p.category ?? null, featured: Boolean(p.featured),
         status: 'ACTIVE', position: i,
       },
       create: {
         handle: p.id, title: p.name, blurb: p.blurb ?? null, detail: p.detail ?? null,
         care: p.care ?? null, includes: p.includes ?? [],
-        occasions: p.occasions ?? [], tags: p.tag ? [p.tag] : [],
+        occasions: p.occasion ?? [], tags: p.tag ? [p.tag] : [],
         categorySlug: p.category ?? null, featured: Boolean(p.featured),
         status: 'ACTIVE', position: i,
       },
