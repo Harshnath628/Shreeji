@@ -1,0 +1,435 @@
+'use client'
+
+import Link from 'next/link'
+import { Button, Eyebrow, SectionHead } from '@/components/ui'
+import {
+  ArchFrame, Bokeh, Crescent, FiligreeCorner, Halo,
+  Lotus, LotusRule, Petals, Scallop, Stars,
+} from '@/components/Motifs'
+import Reveal, { useParallax } from '@/components/Reveal'
+import ProductCard from '@/components/ProductCard'
+import { CATEGORIES, COLOURS, OCCASIONS, REVIEWS, SIZES } from '@/data/catalog'
+import { useStore } from '@/store/StoreContext'
+
+export default function Home() {
+  const { products } = useStore()
+  const featured = products.slice(0, 4)
+
+  return (
+    <>
+      <Hero />
+      <Ribbon />
+      <Assurance />
+      <ShopBySize />
+      <Featured products={featured} />
+      <ColourStory />
+      <Celestial />
+      <Occasions />
+      <Story />
+      <Reviews />
+      <Packing />
+    </>
+  )
+}
+
+/* ------------------------------------------------------------------ hero */
+function Hero() {
+  const [ref, at] = useParallax(1)
+
+  return (
+    <section ref={ref} className="field-lilac relative overflow-hidden">
+      <Bokeh />
+      <Petals count={10} />
+
+      <div className="relative mx-auto grid max-w-[88rem] items-center gap-10 px-5 py-16 lg:grid-cols-[1fr_minmax(0,34rem)] lg:gap-6 lg:px-10 lg:py-28">
+        <div className="rise max-w-xl" style={at(-6)}>
+          <Eyebrow>Welcome to Shreeji Collection</Eyebrow>
+          <h1 className="mt-6 max-w-[11ch] text-balance font-display text-[2.9rem] leading-[1.06] text-plum-800 sm:text-[3.6rem] lg:text-[4.2rem]">
+            Where Every <span className="shimmer-gold">Shringar</span> Tells a Story.
+          </h1>
+          <p className="mt-7 max-w-md text-[1.02rem] leading-relaxed text-ink/80">
+            Exquisite Laddu Gopal poshak, royal festive dresses and beautiful shringar
+            accessories, thoughtfully selected for your beloved Thakur Ji.
+          </p>
+          <p className="mt-5 font-accent text-[1.45rem] italic text-plum-700">
+            Seva bhi, Shraddha bhi, Sundar Shringar bhi.
+          </p>
+          <div className="mt-9 flex flex-wrap gap-4">
+            <Button href="/shop">Explore Collection</Button>
+            <Button href="/about" variant="outline">Discover Our Story</Button>
+          </div>
+        </div>
+
+        {/* the floating medallion, haloed and framed by the arch */}
+        <div className="relative mx-auto aspect-square w-full max-w-[22rem] sm:max-w-[26rem] lg:aspect-[4/5] lg:max-w-[30rem]">
+          <ArchFrame className="absolute inset-x-0 top-0 mx-auto h-full w-full" />
+
+          <div className="relative mx-auto mt-[15%] aspect-square w-[66%] lg:mt-[13%] lg:w-[68%]" style={at(-10)}>
+            <Halo className="pointer-events-none absolute left-1/2 top-1/2 h-[168%] w-[168%] -translate-x-1/2 -translate-y-1/2 opacity-70" />
+
+            {/* ripples pushing outward from behind the medallion */}
+            {[0, 1, 2].map(i => (
+              <span key={i}
+                className="ripple absolute inset-0 rounded-full border border-gold-400/40"
+                style={{ animationDelay: i * 2 + 's' }} />
+            ))}
+            <div className="levitate relative h-full w-full">
+              <div className="h-full w-full overflow-hidden rounded-full border-[5px] border-shell/70 shadow-[0_50px_90px_-45px_rgba(67,6,47,.6)]">
+                <img src="/images/hero-poshak.webp" alt="Rani pink velvet poshak for Laddu Gopal"
+                  className="h-full w-full object-cover" />
+              </div>
+            </div>
+          </div>
+
+          <div className="breathe-shadow mx-auto mt-7 h-3 w-[46%] rounded-full bg-plum-800 blur-md" />
+        </div>
+      </div>
+
+      <Scallop className="relative -mb-px block h-8 w-full" fill="#fffaf5" />
+    </section>
+  )
+}
+
+/* ---------------------------------------------------------------- ribbon */
+function Ribbon() {
+  const line = 'Seva bhi · Shraddha bhi · Sundar Shringar bhi ·'
+  return (
+    <div className="overflow-hidden border-y border-gold-500/25 bg-plum-900 py-3">
+      <div className="marquee-track flex w-max">
+        {[0, 1].map(k => (
+          <span key={k} className="flex shrink-0">
+            {Array.from({ length: 6 }).map((_, i) => (
+              <span key={i} className="whitespace-nowrap px-6 font-accent text-[1.15rem] italic text-gold-200/90">
+                {line}
+              </span>
+            ))}
+          </span>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+/* ------------------------------------------------------- assurance strip */
+function Assurance() {
+  const items = [
+    ['Hand-finished', 'Every bel and bead placed by hand'],
+    ['True to size', 'Measured against each Laddu Gopal number'],
+    ['Packed with care', 'Wrapped in muslin, boxed rigid'],
+    ['Shipped worldwide', 'India and across the seas'],
+  ]
+  return (
+    <section className="bg-shell">
+      <div className="mx-auto grid max-w-[88rem] gap-px bg-line/60 sm:grid-cols-2 lg:grid-cols-4">
+        {items.map(([t, s], i) => (
+          <Reveal key={t} delay={i * 80} className="bg-shell px-7 py-9 text-center">
+            <p className="font-display text-[1.08rem] text-plum-800">{t}</p>
+            <p className="mt-1.5 text-[0.84rem] text-muted">{s}</p>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+/* ------------------------------------------------------------ by size */
+function ShopBySize() {
+  return (
+    <section className="mx-auto max-w-[88rem] px-5 py-24 lg:px-10">
+      <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+        <Reveal>
+          <SectionHead align="left" eyebrow="Start here"
+            title="Find His size first"
+            intro="Laddu Gopal is measured by number. Pick yours once and every poshak, mukut and haar you see will already fit." />
+        </Reveal>
+        <Reveal delay={150}>
+          <Link href="/contact" className="shrink-0 text-[0.8rem] uppercase tracking-[0.16em] text-plum-700 underline-offset-4 hover:underline">
+            How to measure
+          </Link>
+        </Reveal>
+      </div>
+
+      <div className="no-scrollbar mt-12 flex gap-4 overflow-x-auto pb-2">
+        {SIZES.map((s, i) => (
+          <Reveal key={s.id} delay={i * 70} className="shrink-0">
+            <Link href={`/shop?size=${s.id}`}
+              className="card-lift group relative block overflow-hidden rounded-2xl border border-line bg-cream px-8 py-7 text-center transition hover:border-gold-500/60 hover:bg-cream-2">
+              <FiligreeCorner className="absolute left-1.5 top-1.5 h-5 w-5 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+              <span className="grid h-14 w-14 place-items-center rounded-full border border-gold-500/40 font-display text-xl text-plum-800 transition duration-500 group-hover:bg-shell group-hover:shadow-[0_0_22px_-4px_rgba(196,154,63,.6)]">
+                {s.id}
+              </span>
+              <p className="mt-3 text-[0.82rem] tracking-wide text-plum-700">{s.label}</p>
+              <p className="text-[0.75rem] text-muted">{s.inches}</p>
+            </Link>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+/* ---------------------------------------------------------- featured */
+function Featured({ products }) {
+  return (
+    <section className="field-cream relative border-y border-gold-500/20">
+      <div className="mx-auto max-w-[88rem] px-5 py-24 lg:px-10">
+        <Reveal>
+          <SectionHead eyebrow="The Shringar Edit" title="Chosen for this fortnight"
+            intro="A small, changing selection — what is being dressed most in homes right now." />
+        </Reveal>
+        <div className="mt-14 grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
+          {products.map((p, i) => (
+            <Reveal key={p.id} delay={i * 90}>
+              <ProductCard product={p} priority={i < 2} />
+            </Reveal>
+          ))}
+        </div>
+        <Reveal delay={150} className="mt-14 flex justify-center">
+          <Button href="/shop" variant="outline">View the full collection</Button>
+        </Reveal>
+      </div>
+    </section>
+  )
+}
+
+/* ------------------------------------------------------- colour story */
+function ColourStory() {
+  const keys = ['yellow', 'green', 'sky', 'navy', 'orange', 'rani', 'saffron', 'red']
+  return (
+    <section className="mx-auto max-w-[88rem] px-5 py-24 lg:px-10">
+      <div className="grid items-center gap-14 lg:grid-cols-2">
+        <Reveal className="relative">
+          <div className="overflow-hidden rounded-[2rem] shadow-[0_40px_80px_-50px_rgba(67,6,47,.5)]">
+            <img src="/images/products/jewellery-sets.jpg" alt="Beaded haar and bangle sets in eight colours"
+              className="h-full w-full object-cover" />
+          </div>
+          <Lotus className="absolute -bottom-6 -left-5 h-14 w-20 drop-shadow-lg" />
+        </Reveal>
+
+        <Reveal delay={130}>
+          <SectionHead align="left" eyebrow="One design, eight moods"
+            title="Dress Him in the colour of the day"
+            intro="Thursday yellow, Tuesday sindoori red, Janmashtami blue. Our haar and bangle sets come in a full colour range so the shringar can follow the week, the festival or simply your mood." />
+          <div className="mt-8 flex flex-wrap gap-3">
+            {keys.map(k => (
+              <Link key={k} href={`/shop?colour=${k}`}
+                className="group flex items-center gap-2.5 rounded-full border border-line bg-shell py-2 pl-2 pr-5 transition duration-500 hover:border-gold-500/60 hover:shadow-[0_8px_26px_-14px_rgba(67,6,47,.6)]">
+                <span className="h-7 w-7 rounded-full border border-black/10 transition-transform duration-500 group-hover:scale-110"
+                  style={{ background: COLOURS[k].hex }} />
+                <span className="text-[0.84rem] text-plum-800">{COLOURS[k].label}</span>
+              </Link>
+            ))}
+          </div>
+          <Button href="/shop?category=jewellery" className="mt-9">Shop shringar jewellery</Button>
+        </Reveal>
+      </div>
+    </section>
+  )
+}
+
+/* ------------------------------------------------------------ celestial */
+function Celestial() {
+  return (
+    <section className="field-night relative overflow-hidden">
+      <Scallop className="block h-8 w-full rotate-180" fill="#fffaf5" />
+      <Stars />
+      <Crescent className="pointer-events-none absolute right-[8%] top-[12%] h-20 w-20 opacity-70 lg:h-28 lg:w-28" />
+
+      <div className="relative mx-auto max-w-3xl px-5 py-24 text-center lg:py-28">
+        <Reveal>
+          <p className="eyebrow text-gold-400">Between two aartis</p>
+          <h2 className="mt-6 font-display text-[2.4rem] leading-[1.15] text-cream sm:text-[3.2rem]">
+            He is dressed anew<br />
+            <span className="shimmer-gold">every single morning.</span>
+          </h2>
+          <p className="mx-auto mt-7 max-w-xl text-[1.02rem] leading-relaxed text-lilac-200/80">
+            Summer cottons and winter velvets. Yellow on Thursday, red at Diwali, blue at midnight
+            on Janmashtami. A whole year of small decisions, each one an act of love.
+          </p>
+        </Reveal>
+
+        <Reveal delay={180} className="mt-14 flex items-end justify-center gap-10 sm:gap-16">
+          {[
+            ['#f2cc24', 'Morning'],
+            ['#d6176b', 'Festival'],
+            ['#35b6d8', 'Midnight'],
+          ].map(([tone, label], i) => (
+            <div key={label} className="text-center">
+              <div className="levitate" style={{ animationDelay: i * 1.4 + 's', animationDuration: 8 + i + 's' }}>
+                <Lotus tone={tone} className="mx-auto h-12 w-20 drop-shadow-[0_10px_18px_rgba(0,0,0,.45)] sm:h-16 sm:w-28" />
+              </div>
+              <p className="mt-5 text-[0.72rem] uppercase tracking-[0.22em] text-gold-200/70">{label}</p>
+            </div>
+          ))}
+        </Reveal>
+
+        <Reveal delay={300}>
+          <p className="mt-16 font-accent text-[1.5rem] italic text-gold-200/90">
+            श्रृंगार एक प्रार्थना है, जो दिखाई देती है।
+          </p>
+          <p className="mt-2 text-[0.82rem] tracking-wide text-lilac-200/55">
+            Shringar is a prayer you can see.
+          </p>
+          <Button href="/collections" className="mt-10">Browse the collections</Button>
+        </Reveal>
+      </div>
+
+      <Scallop className="block h-8 w-full" fill="#fffaf5" />
+    </section>
+  )
+}
+
+/* ---------------------------------------------------------- occasions */
+function Occasions() {
+  const art = {
+    janmashtami: '/images/products/mukut-yellow.webp',
+    diwali: '/images/products/set-kundan-red.jpg',
+    everyday: '/images/products/haar-lotus-baby-pink.jpg',
+  }
+  const show = OCCASIONS.filter(o => art[o.slug])
+  return (
+    <section className="relative overflow-hidden bg-shell">
+      <div className="relative mx-auto max-w-[88rem] px-5 py-24 lg:px-10">
+        <Reveal>
+          <SectionHead eyebrow="By occasion" title="Dressed for the day that matters"
+            intro="Collections put together around the festivals and moments your family keeps." />
+        </Reveal>
+        <div className="mt-14 grid gap-7 md:grid-cols-3">
+          {show.map((o, i) => (
+            <Reveal key={o.slug} delay={i * 80}>
+              <Link href={`/shop?occasion=${o.slug}`} className="card-lift group relative block overflow-hidden rounded-[1.8rem]">
+                <div className="aspect-[3/4] overflow-hidden">
+                  <img src={art[o.slug]} alt={o.name}
+                    className="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.08]" />
+                </div>
+                <div className="absolute inset-0 bg-gradient-to-t from-plum-900/88 via-plum-900/25 to-transparent opacity-90 transition-opacity duration-700 group-hover:opacity-100" />
+                <div className="absolute inset-x-0 bottom-0 p-7">
+                  <p className="eyebrow text-gold-200">{o.note}</p>
+                  <h3 className="mt-2 font-display text-2xl text-cream">{o.name}</h3>
+                  <span className="mt-3 inline-block translate-y-1 text-[0.78rem] uppercase tracking-[0.16em] text-cream/80 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+                    Browse →
+                  </span>
+                </div>
+              </Link>
+            </Reveal>
+          ))}
+        </div>
+
+        <Reveal delay={150} className="mt-12 flex flex-wrap justify-center gap-3">
+          {CATEGORIES.map(c => (
+            <Link key={c.slug} href={`/shop?category=${c.slug}`}
+              className="rounded-full border border-gold-500/40 bg-cream/70 px-5 py-2.5 text-[0.84rem] text-plum-800 transition duration-500 hover:border-gold-500 hover:bg-shell hover:shadow-[0_10px_26px_-16px_rgba(67,6,47,.7)]">
+              {c.name}
+            </Link>
+          ))}
+        </Reveal>
+      </div>
+    </section>
+  )
+}
+
+/* -------------------------------------------------------------- story */
+function Story() {
+  return (
+    <section className="field-cream border-y border-gold-500/20">
+      <div className="mx-auto max-w-[88rem] px-5 py-28 lg:px-10">
+        <div className="grid items-center gap-16 lg:grid-cols-[0.9fr_1.1fr]">
+          <Reveal className="relative">
+            <div className="overflow-hidden rounded-[2rem] shadow-[0_50px_90px_-55px_rgba(67,6,47,.6)]">
+              <img src="/images/products/poshak-rani-raw.jpg" alt="A poshak as it leaves the workroom"
+                className="h-full w-full object-cover" />
+            </div>
+            <div className="absolute -bottom-7 -right-5 hidden w-52 rounded-2xl border border-gold-500/30 bg-shell p-5 shadow-xl sm:block">
+              <p className="font-display text-[2rem] leading-none text-plum-800">9 yrs</p>
+              <p className="mt-1 text-[0.82rem] text-muted">of dressing Thakur Ji for families across India</p>
+            </div>
+          </Reveal>
+
+          <Reveal delay={130}>
+            <SectionHead align="left" eyebrow="Our story" title="Seva first, shop second" />
+            <div className="mt-6 space-y-4 text-[1rem] leading-relaxed text-ink/80">
+              <p>
+                Shreeji Collection began at a single worktable, stitching poshak for our own Laddu Gopal
+                and then for neighbours who asked where it came from.
+              </p>
+              <p>
+                Every piece still passes through the same hands. The velvet is cut so it falls softly at
+                the shoulder. The pearls are knotted, not glued. And nothing leaves us unless we would be
+                happy to place it on our own Thakur Ji that evening.
+              </p>
+              <p>
+                That is the whole promise, and it is a small one: what reaches your mandir should feel
+                like it was made for Him, not produced for a shelf.
+              </p>
+            </div>
+            <LotusRule className="mt-8 w-44 opacity-80" />
+            <Button href="/about" variant="outline" className="mt-8">Read our story</Button>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* ------------------------------------------------------------ reviews */
+function Reviews() {
+  return (
+    <section className="relative overflow-hidden bg-shell">
+      <Bokeh count={6} tone="bg-lilac-200" />
+      <div className="relative mx-auto max-w-[88rem] px-5 py-24 lg:px-10">
+        <Reveal>
+          <SectionHead eyebrow="From our families" title="Kind words we keep" />
+        </Reveal>
+        <div className="mt-14 grid gap-7 md:grid-cols-3">
+          {REVIEWS.map((r, i) => (
+            <Reveal key={r.name} delay={i * 80}>
+              <figure className="relative h-full overflow-hidden rounded-[1.5rem] border border-gold-500/25 bg-cream p-8 transition duration-700 hover:shadow-[0_30px_60px_-40px_rgba(67,6,47,.6)]">
+                <FiligreeCorner className="absolute right-2 top-2 h-6 w-6 rotate-90 opacity-40" />
+                <div className="flex gap-1 text-gold-500" aria-label="5 out of 5">
+                  {Array.from({ length: 5 }).map((_, k) => (
+                    <svg key={k} viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor">
+                      <path d="m12 3 2.6 5.6 6.1.8-4.5 4.2 1.2 6L12 16.8 6.6 19.6l1.2-6L3.3 9.4l6.1-.8L12 3Z" />
+                    </svg>
+                  ))}
+                </div>
+                <blockquote className="mt-5 font-accent text-[1.22rem] leading-relaxed italic text-plum-800">
+                  “{r.text}”
+                </blockquote>
+                <figcaption className="mt-5 border-t border-line pt-4 text-[0.82rem] text-muted">
+                  <span className="text-plum-700">{r.name}</span> · {r.city}
+                  <span className="block text-[0.76rem]">{r.item}</span>
+                </figcaption>
+              </figure>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* ------------------------------------------------------------ packing */
+function Packing() {
+  const steps = [
+    ['01', 'Checked by hand', 'Every bead, hook and seam is looked over before it is folded.'],
+    ['02', 'Wrapped in muslin', 'Soft cotton first, then tissue, so no stone catches the fabric.'],
+    ['03', 'Boxed rigid', 'A firm box that survives the courier, sealed with our lotus seal.'],
+    ['04', 'Tracked to your door', 'A WhatsApp message the moment it leaves us.'],
+  ]
+  return (
+    <section className="mx-auto max-w-[88rem] px-5 py-24 lg:px-10">
+      <Reveal>
+        <SectionHead eyebrow="How it reaches you" title="Packed the way you would pack it" />
+      </Reveal>
+      <div className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        {steps.map(([n, t, d], i) => (
+          <Reveal key={n} delay={i * 100} className="border-t border-gold-500/40 pt-6">
+            <span className="font-display text-[0.95rem] text-gold-600">{n}</span>
+            <h3 className="mt-3 font-display text-[1.2rem] text-plum-800">{t}</h3>
+            <p className="mt-2 text-[0.9rem] leading-relaxed text-muted">{d}</p>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  )
+}

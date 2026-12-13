@@ -51,13 +51,26 @@ spreadsheet, or hand photos to someone else.
 
 | Folder | What it is |
 | --- | --- |
-| `src/`, `public/` | The React prototype — the approved design, deployed on Vercel. It is the design reference and the client demo, not the shop that will take money |
-| `theme/` | **The Shopify theme**, built on Dawn v16.2.0. This is what goes live. See `theme/SHREEJI.md` |
+| `app/` | Next.js App Router — routes, layouts and metadata |
+| `views/`, `components/`, `store/` | The UI, carried over unchanged from the React prototype |
+| `prisma/` | Database schema and seed |
+| `theme/` | A Shopify theme on Dawn 16.2.0, **parked**. Kept in case the client reverses the platform decision |
 | `assets/` | Original photography and the supplied logo, untouched |
 | `docs/` | Client questionnaire, project brief, remaining work |
 
-Platform decision: **Shopify, theme route** — the design is rebuilt in Liquid so
-the client can manage banners, copy and products themselves.
+Platform decision: **custom build**, December 2026. Shopify was chosen first and
+then set aside at the client's request. The shop is Next.js on Vercel with
+Postgres, its own admin, and Razorpay plus cash on delivery.
+
+## Running it
+
+```
+npm install
+cp .env.example .env     # fill in DATABASE_URL and SESSION_SECRET
+npm run db:push          # create the tables
+npm run db:seed          # load the catalogue
+npm run dev              # http://localhost:5190
+```
 
 ## Design tokens
 

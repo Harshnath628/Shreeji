@@ -1,0 +1,272 @@
+// Shreeji Collection — data model
+//
+// Two principles run through this schema:
+//
+// 1. Money is stored in PAISE as integers, never as floats. Razorpay works in
+//    paise, and 1450.00 as a float eventually becomes 1449.9999999998.
+//
+// 2. Orders are a SNAPSHOT, not a set of pointers. An OrderItem copies the
+//    title, variant label and price as they were when the order was placed.
+//    If the client later renames a product or raises its price, last month's
+//    invoice must not silently change. Deleting a product must not erase the
+//    record that someone bought it.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ---------------------------------------------------------------- catalogue
+
+enum ProductStatus {
+  DRAFT
+  ACTIVE
+  ARCHIVED
+}
+
+model Category {
+  slug     String    @id
+  name     String
+  blurb    String?
+  imageUrl String?
+  position Int       @default(0)
+  products Product[]
+}
+
+/// Swatches shown on the product page. `swatch` is usually a hex value, but
+/// may hold a CSS gradient for a multicoloured piece.
+model Colour {
+  slug     String         @id
+  label    String
+  swatch   String
+  position Int            @default(0)
+  variants Variant[]
+  images   ProductImage[]
+}
+
+/// Laddu Gopal sizes. A table rather than an enum, because the client may
+/// number their sizes differently and must be able to correct it.
+model Size {
+  slug     String    @id
+  label    String
+  inches   String?
+  position Int       @default(0)
+  variants Variant[]
+}
+
+model Product {
+  id           String         @id @default(cuid())
+  handle       String         @unique
+  title        String
+  blurb        String?
+  detail       String?
+  care         String?
+  includes     String[]       @default([])
+  occasions    String[]       @default([])
+  tags         String[]       @default([])
+  status       ProductStatus  @default(DRAFT)
+  featured     Boolean        @default(false)
+  position     Int            @default(0)
+  seoTitle     String?
+  seoDesc      String?
+  categorySlug String?
+  category     Category?      @relation(fields: [categorySlug], references: [slug], onDelete: SetNull)
+  images       ProductImage[]
+  variants     Variant[]
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+
+  @@index([status, featured])
+  @@index([categorySlug])
+}
+
+model ProductImage {
+  id         String  @id @default(cuid())
+  productId  String
+  product    Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  url        String
+  alt        String?
+  position   Int     @default(0)
+  /// Set when this photo shows a particular colour, so picking that colour
+  /// on the product page swaps the main image.
+  colourSlug String?
+  colour     Colour? @relation(fields: [colourSlug], references: [slug], onDelete: SetNull)
+
+  @@index([productId, position])
+}
+
+/// One buyable thing: a product in a given size and colour.
+model Variant {
+  id             String      @id @default(cuid())
+  productId      String
+  product        Product     @relation(fields: [productId], references: [id], onDelete: Cascade)
+  sizeSlug       String?
+  size           Size?       @relation(fields: [sizeSlug], references: [slug], onDelete: SetNull)
+  colourSlug     String?
+  colour         Colour?     @relation(fields: [colourSlug], references: [slug], onDelete: SetNull)
+  sku            String?
+  pricePaise     Int
+  compareAtPaise Int?
+  stock          Int         @default(0)
+  weightGrams    Int?
+  position       Int         @default(0)
+  orderItems     OrderItem[]
+
+  @@unique([productId, sizeSlug, colourSlug])
+  @@index([productId])
+}
+
+// ------------------------------------------------------------------- orders
+
+enum OrderStatus {
+  PENDING // created, payment not settled
+  CONFIRMED // paid, or COD accepted
+  PACKED
+  DISPATCHED
+  DELIVERED
+  CANCELLED
+  RETURNED
+}
+
+enum PaymentMethod {
+  COD
+  RAZORPAY
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  FAILED
+  REFUNDED
+}
+
+model Order {
+  id     String      @id @default(cuid())
+  /// Human-readable, shown to the customer: SC-1001
+  number String      @unique
+  status OrderStatus @default(PENDING)
+
+  customerName String
+  email        String?
+  phone        String
+
+  addressLine1 String
+  addressLine2 String?
+  landmark     String?
+  city         String
+  state        String
+  pincode      String
+  country      String  @default("India")
+
+  itemsSubtotalPaise Int
+  shippingPaise      Int @default(0)
+  codFeePaise        Int @default(0)
+  discountPaise      Int @default(0)
+  totalPaise         Int
+
+  paymentMethod PaymentMethod
+  paymentStatus PaymentStatus @default(PENDING)
+
+  razorpayOrderId   String? @unique
+  razorpayPaymentId String?
+  /// Kept so a payment can be re-verified later during a dispute.
+  razorpaySignature String?
+
+  customerNote String?
+  internalNote String?
+
+  items  OrderItem[]
+  events OrderEvent[]
+
+  placedAt     DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  dispatchedAt DateTime?
+  deliveredAt  DateTime?
+
+  @@index([status, placedAt])
+  @@index([phone])
+}
+
+/// A snapshot. Everything a receipt needs is copied in, so the record stays
+/// true even if the product is edited, repriced or deleted.
+model OrderItem {
+  id             String   @id @default(cuid())
+  orderId        String
+  order          Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  /// Nullable on purpose: the order survives the product being removed.
+  variantId      String?
+  variant        Variant? @relation(fields: [variantId], references: [id], onDelete: SetNull)
+  productHandle  String
+  productTitle   String
+  variantLabel   String?
+  sku            String?
+  imageUrl       String?
+  unitPricePaise Int
+  quantity       Int
+  lineTotalPaise Int
+
+  @@index([orderId])
+}
+
+/// Who changed an order and when — so "it was never dispatched" can be settled.
+model OrderEvent {
+  id        String      @id @default(cuid())
+  orderId   String
+  order     Order       @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  status    OrderStatus
+  note      String?
+  byUserId  String?
+  byUser    AdminUser?  @relation(fields: [byUserId], references: [id], onDelete: SetNull)
+  createdAt DateTime    @default(now())
+
+  @@index([orderId, createdAt])
+}
+
+// -------------------------------------------------------------------- admin
+
+enum AdminRole {
+  OWNER
+  STAFF
+}
+
+model AdminUser {
+  id           String       @id @default(cuid())
+  email        String       @unique
+  name         String
+  passwordHash String
+  role         AdminRole    @default(STAFF)
+  active       Boolean      @default(true)
+  createdAt    DateTime     @default(now())
+  lastLoginAt  DateTime?
+  sessions     Session[]
+  orderEvents  OrderEvent[]
+}
+
+/// Server-side sessions rather than a stateless token, so signing someone out
+/// actually signs them out.
+model Session {
+  id        String    @id @default(cuid())
+  tokenHash String    @unique
+  userId    String
+  user      AdminUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime  @default(now())
+  ip        String?
+  userAgent String?
+
+  @@index([userId])
+}
+
+// ----------------------------------------------------------------- settings
+
+/// Shop rules the client can change without a developer: delivery charge,
+/// free-delivery threshold, whether COD is on, the COD fee, dispatch days.
+model Setting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+}
