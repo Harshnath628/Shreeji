@@ -16,8 +16,12 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  // Pooled connection, used by the running app.
+  url       = env("DATABASE_URL")
+  // Direct connection, used for `db push` and migrations. Schema changes
+  // cannot go through PgBouncer.
+  directUrl = env("DIRECT_URL")
 }
 
 // ---------------------------------------------------------------- catalogue
