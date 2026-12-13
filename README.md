@@ -159,13 +159,21 @@ delivery rules, returns policy, GST and wholesale pricing. See `docs/project-bri
 first one is made from the command line so that no password is ever typed into
 a web page that anyone could reach:
 
+PowerShell:
+
+```powershell
+$env:ADMIN_EMAIL="you@example.com"; $env:ADMIN_PASSWORD="a long passphrase"; npm run db:seed
 ```
+
+bash:
+
+```bash
 ADMIN_EMAIL="you@example.com" ADMIN_PASSWORD="a long passphrase" npm run db:seed
 ```
 
 Pick a passphrase of at least ten characters; the seed refuses anything shorter.
 It is hashed with bcrypt before it is stored, so the database never holds the
-password itself. Clear the two variables from your shell afterwards.
+password itself. Close that shell afterwards, so the password does not linger in its history.
 
 Sessions are rows in the `Session` table and the browser cookie holds a random
 token whose SHA-256 is what gets stored, so reading the database does not let
