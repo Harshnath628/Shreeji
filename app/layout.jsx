@@ -1,5 +1,6 @@
 import { Cormorant_Garamond, Jost, Playfair_Display } from 'next/font/google'
 import './globals.css'
+import { SITE_URL } from '@/lib/site'
 
 const display = Playfair_Display({
   subsets: ['latin'], weight: ['400', '500', '600'],
@@ -16,7 +17,7 @@ const accent = Cormorant_Garamond({
 
 
 export const metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:5190'),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: 'Shreeji Collection — Laddu Gopal Poshak, Mukut & Shringar',
     template: '%s · Shreeji Collection',
