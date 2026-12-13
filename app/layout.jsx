@@ -1,5 +1,4 @@
 import { Cormorant_Garamond, Jost, Playfair_Display } from 'next/font/google'
-import { StoreProvider } from '@/store/StoreContext'
 import './globals.css'
 
 const display = Playfair_Display({
@@ -41,7 +40,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${display.variable} ${body.variable} ${accent.variable}`}>
       <body>
-        <StoreProvider>{children}</StoreProvider>
+        {children}
       </body>
     </html>
   )

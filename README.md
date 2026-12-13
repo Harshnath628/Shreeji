@@ -54,6 +54,7 @@ spreadsheet, or hand photos to someone else.
 | `app/` | Next.js App Router — routes, layouts and metadata |
 | `views/`, `components/`, `store/` | The UI, carried over unchanged from the React prototype |
 | `prisma/` | Database schema and seed |
+| `lib/products.js` | Catalogue queries. Maps database rows to the shape the views expect |
 | `theme/` | A Shopify theme on Dawn 16.2.0, **parked**. Kept in case the client reverses the platform decision |
 | `assets/` | Original photography and the supplied logo, untouched |
 | `docs/` | Client questionnaire, project brief, remaining work |
@@ -71,6 +72,23 @@ npm run db:push          # create the tables
 npm run db:seed          # load the catalogue
 npm run dev              # http://localhost:5190
 ```
+
+Do not run `next build` while `next dev` is running — they share `.next` and
+the dev server breaks with `Cannot find module './356.js'`. If that happens,
+stop the server, `rm -rf .next`, and start again.
+
+## Where the data comes from
+
+The storefront reads Postgres. `(storefront)/layout.jsx` fetches the active
+catalogue once per request and hands it to `StoreProvider`, so every view keeps
+using `useStore()` exactly as it did before the database existed.
+
+Product pages are pre-rendered from the database at build time
+(`generateStaticParams`) and carry Product structured data, so search engines
+get the price and stock status.
+
+**The admin screen is still on browser storage** and the prototype catalogue.
+It is the next thing to be rebuilt against the database, behind a login.
 
 ## Design tokens
 

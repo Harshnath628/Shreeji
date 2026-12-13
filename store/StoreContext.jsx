@@ -35,7 +35,13 @@ function cartReducer(state, action) {
   }
 }
 
-export function StoreProvider({ children }) {
+/**
+ * `products` comes from the database, passed in by the storefront layout.
+ * When it is absent the prototype catalogue is used, which is what the admin
+ * screen still runs on until it is moved onto the database.
+ */
+export function StoreProvider({ products: seeded, children }) {
+  const catalogue = seeded ?? PRODUCTS
   const [cart, dispatch] = useReducer(cartReducer, null, () => load(KEY, []))
   const [wishlist, setWishlist] = useState(() => load(WKEY, []))
   const [cartOpen, setCartOpen] = useState(false)
@@ -50,7 +56,7 @@ export function StoreProvider({ children }) {
   const value = useMemo(() => {
     const products = [
       ...custom,
-      ...PRODUCTS.filter(p => !hidden.includes(p.id)),
+      ...catalogue.filter(p => !hidden.includes(p.id)),
     ]
 
     const lines = cart.map(l => {
@@ -63,7 +69,7 @@ export function StoreProvider({ children }) {
 
     return {
       products,
-      starter: PRODUCTS,
+      starter: catalogue,
       custom,
       hidden,
       saveProduct: product => setCustom(list => {
@@ -89,7 +95,7 @@ export function StoreProvider({ children }) {
       wishlist,
       toggleWish: id => setWishlist(w => w.includes(id) ? w.filter(x => x !== id) : [...w, id]),
     }
-  }, [cart, wishlist, cartOpen, custom, hidden])
+  }, [cart, wishlist, cartOpen, custom, hidden, catalogue])
 
   return <StoreCtx.Provider value={value}>{children}</StoreCtx.Provider>
 }
