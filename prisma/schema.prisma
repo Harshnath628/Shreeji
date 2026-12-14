@@ -274,3 +274,41 @@ model Setting {
   value     Json
   updatedAt DateTime @updatedAt
 }
+
+enum MessageStatus {
+  NEW
+  READ
+  REPLIED
+}
+
+/// A message sent from the contact form. Kept so nothing a customer asks
+/// depends on someone watching an inbox at the right moment.
+model ContactMessage {
+  id      String        @id @default(cuid())
+  name    String
+  phone   String
+  email   String?
+  topic   String?
+  message String
+  status  MessageStatus @default(NEW)
+
+  internalNote String?
+
+  createdAt DateTime  @default(now())
+  readAt    DateTime?
+
+  @@index([status, createdAt])
+}
+
+/// Someone who asked to hear about new collections. Stored with the number
+/// they gave and nothing else; consent is the whole record.
+model Subscriber {
+  id     String @id @default(cuid())
+  phone  String @unique
+  source String @default("footer")
+
+  createdAt      DateTime  @default(now())
+  unsubscribedAt DateTime?
+
+  @@index([createdAt])
+}

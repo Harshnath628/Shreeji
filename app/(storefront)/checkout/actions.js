@@ -5,6 +5,8 @@ import { z } from 'zod'
 import { prisma } from '@/lib/prisma'
 import { PRODUCTS_TAG } from '@/lib/products'
 import { nextOrderNumber, quoteCart } from '@/lib/checkout'
+import { notify } from '@/lib/notify'
+import { formatINR } from '@/lib/money'
 
 /** Priced on the server, for display. The browser never sets a price. */
 export async function quoteAction(lines, paymentMethod) {
@@ -119,6 +121,31 @@ export async function placeOrderAction(_prev, formData) {
     })
 
     revalidateTag(PRODUCTS_TAG)   // stock changed
+
+    // Written first, announced second. Nobody watches a database, so without
+    // this an order can sit unseen; but a notification that fails must never
+    // undo an order that succeeded, so this runs after the transaction and
+    // swallows its own errors.
+    await notify({
+      subject: `New order ${created.number} — ${formatINR(quote.totalPaise)} cash on delivery`,
+      lines: [
+        `${created.number} · ${formatINR(quote.totalPaise)} to collect on delivery`,
+        '',
+        ...quote.items.map(i =>
+          `${i.quantity} × ${i.productTitle}${i.variantLabel ? ` (${i.variantLabel})` : ''} — ${formatINR(i.lineTotalPaise)}`),
+        '',
+        `Items ${formatINR(quote.itemsSubtotalPaise)} · delivery ${formatINR(quote.shippingPaise)} · cash on delivery ${formatINR(quote.codFeePaise)}`,
+        '',
+        input.customerName,
+        input.phone,
+        input.email ?? '',
+        [input.addressLine1, input.addressLine2, input.landmark].filter(Boolean).join(', '),
+        `${input.city}, ${input.state} ${input.pincode}`,
+        input.customerNote ? `\nNote from the customer: ${input.customerNote}` : '',
+        '',
+        'Open the shop manager to pack it.',
+      ],
+    })
     // The confirmation is reached by the order's id, not its number. Numbers
     // run in sequence, so a number in the URL would let anyone walk through
     // other people's names, phone numbers and addresses.

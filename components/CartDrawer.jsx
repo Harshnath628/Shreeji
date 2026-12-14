@@ -6,8 +6,8 @@ import { rupees, useStore } from '@/store/StoreContext'
 import { Button } from './ui'
 
 export default function CartDrawer() {
-  const { cartOpen, setCartOpen, lines, subtotal, setQty, removeLine } = useStore()
-  const freeAt = 1499
+  const { cartOpen, setCartOpen, lines, subtotal, setQty, removeLine, rules } = useStore()
+  const freeAt = rules.freeAbovePaise / 100
   const toFree = Math.max(0, freeAt - subtotal)
 
   return (

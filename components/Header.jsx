@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { useStore } from '@/store/StoreContext'
+import SearchBox from './SearchBox'
 
 const NAV = [
   { href: '/', label: 'Home' },
@@ -29,9 +30,10 @@ function Icon({ d, className = '' }) {
 }
 
 export default function Header() {
-  const { count, setCartOpen, wishlist } = useStore()
+  const { count, setCartOpen, wishlist, rules } = useStore()
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  const [searching, setSearching] = useState(false)
   const pathname = usePathname()
 
   useEffect(() => {
@@ -47,7 +49,7 @@ export default function Header() {
     <>
       <div className="field-cream border-b border-gold-500/20 py-2 text-center">
         <p className="font-accent text-[0.95rem] italic text-plum-700">
-          Free shipping across India above &#8377;1,499 &nbsp;·&nbsp; Shipping worldwide
+          Free shipping across India above &#8377;{(rules.freeAbovePaise / 100).toLocaleString('en-IN')} &nbsp;·&nbsp; Delivered across India
         </p>
       </div>
 
@@ -74,16 +76,17 @@ export default function Header() {
           </nav>
 
           <div className="ml-auto flex items-center gap-1 text-plum-800 lg:gap-2">
-            <button className="grid h-10 w-10 place-items-center rounded-full transition hover:bg-lilac-100" aria-label="Search">
+            <button onClick={() => setSearching(v => !v)} aria-expanded={searching}
+              className="grid h-10 w-10 place-items-center rounded-full transition hover:bg-lilac-100" aria-label="Search">
               <Icon d={<><circle cx="11" cy="11" r="7" /><path d="m20 20-3.2-3.2" /></>} />
             </button>
             <Link href="/shop" className="relative hidden h-10 w-10 place-items-center rounded-full transition hover:bg-lilac-100 sm:grid" aria-label="Wishlist">
               <Icon d={<path d="M12 20s-7-4.3-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.7-7 9-7 9Z" />} />
               {wishlist.length > 0 && <Badge n={wishlist.length} />}
             </Link>
-            <button className="hidden h-10 w-10 place-items-center rounded-full transition hover:bg-lilac-100 sm:grid" aria-label="Account">
+            <Link href="/track" className="hidden h-10 w-10 place-items-center rounded-full transition hover:bg-lilac-100 sm:grid" aria-label="Track your order">
               <Icon d={<><circle cx="12" cy="8.5" r="3.5" /><path d="M5 20c1.2-3.6 4-5 7-5s5.8 1.4 7 5" /></>} />
-            </button>
+            </Link>
             <button onClick={() => setCartOpen(true)}
               className="relative grid h-10 w-10 place-items-center rounded-full transition hover:bg-lilac-100" aria-label="Cart">
               <Icon d={<><path d="M6 8h12l-1 12H7L6 8Z" /><path d="M9.5 8V6.5a2.5 2.5 0 0 1 5 0V8" /></>} />
@@ -95,6 +98,14 @@ export default function Header() {
             </button>
           </div>
         </div>
+
+        {searching && (
+          <div className="border-t border-gold-500/20 bg-shell px-5 py-4">
+            <div className="mx-auto max-w-xl">
+              <SearchBox autoFocus onDone={() => setSearching(false)} />
+            </div>
+          </div>
+        )}
 
         {open && (
           <nav className="border-t border-gold-500/20 bg-shell px-5 py-4 lg:hidden">

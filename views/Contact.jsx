@@ -1,9 +1,14 @@
-'use client'
-
-import { Button, SectionHead } from '@/components/ui'
+import Link from 'next/link'
+import ContactForm from '@/components/ContactForm'
+import { SectionHead } from '@/components/ui'
 import { SIZES } from '@/data/catalog'
+import { contactLines, getShop, whatsappLink } from '@/lib/shop'
 
-export default function Contact() {
+export default async function Contact({ topic }) {
+  const shop = await getShop()
+  const wa = whatsappLink(shop, 'Namaste, I have a question about a poshak.')
+  const lines = contactLines(shop)
+
   return (
     <>
       <header className="field-lilac border-b border-gold-500/20">
@@ -18,31 +23,35 @@ export default function Contact() {
       </header>
 
       <div className="mx-auto grid max-w-[88rem] gap-14 px-5 py-16 lg:grid-cols-[1.1fr_0.9fr] lg:px-10">
-        <form className="space-y-5" onSubmit={e => e.preventDefault()}>
-          <div className="grid gap-5 sm:grid-cols-2">
-            <Input label="Your name" />
-            <Input label="WhatsApp number" type="tel" />
-          </div>
-          <Input label="Email (optional)" type="email" />
-          <div>
-            <label className="mb-2 block text-[0.82rem] uppercase tracking-[0.16em] text-muted">How can we help</label>
-            <textarea rows="5"
-              className="w-full rounded-2xl border border-line bg-shell px-5 py-4 text-[0.95rem] outline-none transition focus:border-gold-500/70" />
-          </div>
-          <Button>Send message</Button>
-          <p className="text-[0.8rem] text-muted">
-            This form is a demonstration — it is not connected yet.
-          </p>
-        </form>
+        <ContactForm defaultTopic={topic} />
 
         <aside className="space-y-10">
-          <div className="rounded-[1.5rem] border border-gold-500/30 bg-cream p-8">
-            <h2 className="font-display text-[1.3rem] text-plum-800">Faster on WhatsApp</h2>
-            <p className="mt-2 text-[0.92rem] leading-relaxed text-muted">
-              Send a photo of your Laddu Gopal beside a scale or a ruler and we will tell you the size.
-            </p>
-            <Button variant="outline" className="mt-6">Chat on WhatsApp</Button>
-          </div>
+          {wa && (
+            <div className="rounded-[1.5rem] border border-gold-500/30 bg-cream p-8">
+              <h2 className="font-display text-[1.3rem] text-plum-800">Faster on WhatsApp</h2>
+              <p className="mt-2 text-[0.92rem] leading-relaxed text-muted">
+                Send a photo of your Laddu Gopal beside a scale or a ruler and we will tell you the size.
+              </p>
+              <a href={wa} target="_blank" rel="noopener noreferrer"
+                className="mt-6 inline-flex items-center justify-center rounded-full border border-gold-500/60 bg-shell/70 px-8 py-3.5 text-[0.78rem] uppercase tracking-[0.18em] text-plum-800 transition hover:border-gold-500 hover:bg-shell">
+                Chat on WhatsApp
+              </a>
+            </div>
+          )}
+
+          {lines.length > 0 && (
+            <div className="rounded-[1.5rem] border border-line bg-shell p-8">
+              <h2 className="font-display text-[1.3rem] text-plum-800">How to reach us</h2>
+              <dl className="mt-4 space-y-2.5 text-[0.92rem]">
+                {lines.map(([k, v]) => (
+                  <div key={k} className="flex gap-3">
+                    <dt className="w-24 shrink-0 text-muted">{k}</dt>
+                    <dd className="text-ink/80">{v}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          )}
 
           <div>
             <SectionHead align="left" eyebrow="Size guide" title="Measuring His size" />
@@ -59,19 +68,19 @@ export default function Contact() {
                 </div>
               ))}
             </div>
+            <p className="mt-4 text-[0.88rem] text-muted">
+              The full guide, with what to do between two sizes, is on the{' '}
+              <Link href="/size-guide" className="text-plum-700 underline">size guide page</Link>.
+            </p>
+          </div>
+
+          <div className="text-[0.88rem] leading-relaxed text-muted">
+            Before you order, it is worth reading our{' '}
+            <Link href="/shipping" className="text-plum-700 underline">shipping</Link> and{' '}
+            <Link href="/returns" className="text-plum-700 underline">returns</Link> pages.
           </div>
         </aside>
       </div>
     </>
-  )
-}
-
-function Input({ label, type = 'text' }) {
-  return (
-    <div>
-      <label className="mb-2 block text-[0.82rem] uppercase tracking-[0.16em] text-muted">{label}</label>
-      <input type={type}
-        className="w-full rounded-full border border-line bg-shell px-5 py-3.5 text-[0.95rem] outline-none transition focus:border-gold-500/70" />
-    </div>
   )
 }

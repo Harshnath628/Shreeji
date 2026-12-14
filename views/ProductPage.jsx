@@ -12,7 +12,7 @@ import { rupees, useStore } from '@/store/StoreContext'
 
 export default function ProductPage() {
   const { id } = useParams()
-  const { products, addToCart, wishlist, toggleWish } = useStore()
+  const { products, addToCart, wishlist, toggleWish, rules } = useStore()
   const product = products.find(p => p.id === id)
 
   const [colour, setColour] = useState(product?.colours[0])
@@ -155,7 +155,7 @@ export default function ProductPage() {
               {product.care}
             </Panel>
             <Panel id="ship" open={openPanel} setOpen={setOpenPanel} title="Shipping & returns">
-              Dispatched within 2 working days. Free shipping across India above ₹1,499.
+              Dispatched within {rules.dispatchDays} working {rules.dispatchDays === 1 ? 'day' : 'days'}. Free shipping across India above ₹{(rules.freeAbovePaise / 100).toLocaleString('en-IN')}.
               Exchange within 7 days if unused and in original packing. Made-to-order pieces are not returnable.
             </Panel>
           </div>

@@ -38,8 +38,12 @@ function cartReducer(state, action) {
  * When it is absent the prototype catalogue is used, which is what the admin
  * screen still runs on until it is moved onto the database.
  */
-export function StoreProvider({ products: seeded, children }) {
+export function StoreProvider({ products: seeded, rules: seededRules, children }) {
   const catalogue = seeded ?? PRODUCTS
+  // The delivery rules the shop actually charges. Handed down from the server
+  // so the banner, the basket and the product page quote the same figures the
+  // checkout will, instead of three hardcoded copies drifting apart.
+  const rules = seededRules ?? { freeAbovePaise: 149900, flatRatePaise: 7900, dispatchDays: 2 }
   const [cart, dispatch] = useReducer(cartReducer, null, () => load(KEY, []))
   const [wishlist, setWishlist] = useState(() => load(WKEY, []))
   const [cartOpen, setCartOpen] = useState(false)
@@ -60,6 +64,7 @@ export function StoreProvider({ products: seeded, children }) {
 
     return {
       products,
+      rules,
       // The raw basket, as stored: product handle, size, colour, quantity and
       // nothing else. Checkout sends this to the server to be priced there.
       cart,
@@ -77,7 +82,7 @@ export function StoreProvider({ products: seeded, children }) {
       wishlist,
       toggleWish: id => setWishlist(w => w.includes(id) ? w.filter(x => x !== id) : [...w, id]),
     }
-  }, [cart, wishlist, cartOpen, catalogue])
+  }, [cart, wishlist, cartOpen, catalogue, rules])
 
   return <StoreCtx.Provider value={value}>{children}</StoreCtx.Provider>
 }

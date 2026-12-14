@@ -6,6 +6,8 @@ import { z } from 'zod'
 import { requireAdmin, signIn, signOut } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { PRODUCTS_TAG } from '@/lib/products'
+import { RULE_FIELDS, SHOP_FIELDS, SHOP_TAG } from '@/lib/shop'
+import { SETTINGS_TAG } from '@/lib/checkout'
 import { toPaise } from '@/lib/money'
 
 // ------------------------------------------------------------------- access
@@ -227,4 +229,76 @@ export async function updateOrderStatusAction(formData) {
 
   revalidatePath('/admin/orders')
   revalidatePath(`/admin/orders/${orderId}`)
+}
+
+/* ---------- messages, subscribers and shop details ---------- */
+
+export async function setMessageStatusAction(formData) {
+  await requireAdmin()
+  const id = String(formData.get('id') ?? '')
+  const status = String(formData.get('status') ?? '')
+  if (!id || !['NEW', 'READ', 'REPLIED'].includes(status)) return
+
+  await prisma.contactMessage.update({
+    where: { id },
+    data: { status, readAt: status === 'NEW' ? null : new Date() },
+  })
+  revalidatePath('/admin/messages')
+}
+
+export async function deleteMessageAction(id) {
+  await requireAdmin()
+  await prisma.contactMessage.delete({ where: { id } })
+  revalidatePath('/admin/messages')
+}
+
+export async function removeSubscriberAction(id) {
+  await requireAdmin()
+  await prisma.subscriber.update({
+    where: { id },
+    data: { unsubscribedAt: new Date() },
+  })
+  revalidatePath('/admin/subscribers')
+}
+
+export async function saveShopDetailsAction(_prev, formData) {
+  await requireAdmin()
+
+  const entries = Object.keys(SHOP_FIELDS).map(key => [key, String(formData.get(key) ?? '').trim()])
+
+  // The delivery rules are numbers, not text, and money is stored in paise.
+  // A blank or nonsense entry keeps the value that is already there rather
+  // than quietly turning a delivery charge into zero.
+  for (const [key, f] of Object.entries(RULE_FIELDS)) {
+    if (f.type === 'bool') {
+      entries.push([key, formData.get(key) === 'on'])
+      continue
+    }
+    const raw = String(formData.get(key) ?? '').trim()
+    if (raw === '') continue
+    const n = Number(raw)
+    if (!Number.isFinite(n) || n < 0) continue
+    entries.push([key, f.type === 'money' ? Math.round(n * 100) : Math.round(n)])
+  }
+
+  try {
+    await prisma.$transaction(
+      entries.map(([key, value]) =>
+        prisma.setting.upsert({
+          where: { key },
+          update: { value },
+          create: { key, value },
+        }),
+      ),
+    )
+  } catch (e) {
+    console.error('saving shop details failed', e)
+    return { error: 'Could not save those just now. Please try again.' }
+  }
+
+  // The policy pages, the footer and the contact page read the first set;
+  // the shipping page and the checkout read the second.
+  revalidateTag(SHOP_TAG)
+  revalidateTag(SETTINGS_TAG)
+  return { ok: true }
 }
