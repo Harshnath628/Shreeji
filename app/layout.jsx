@@ -37,10 +37,30 @@ export const viewport = {
   themeColor: '#fdf7f0',
 }
 
+/** The shop trades as Shreeji Collection but the domain reads shrijicollections,
+ *  so searches for either spelling have to land on the same business. The
+ *  alternateName list is how that is declared; without it the two spellings
+ *  look like two different shops. */
+const ORGANISATION = {
+  '@context': 'https://schema.org',
+  '@type': 'Store',
+  name: 'Shreeji Collection',
+  alternateName: ['Shriji Collections', 'Shriji Collection', 'Shreeji Collections'],
+  url: SITE_URL,
+  logo: `${SITE_URL}/images/logo-full.png`,
+  description:
+    'Handmade poshak, mukut and shringar accessories for Laddu Gopal.',
+  areaServed: 'IN',
+}
+
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${display.variable} ${body.variable} ${accent.variable}`}>
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANISATION) }}
+        />
         {children}
       </body>
     </html>
