@@ -1,10 +1,11 @@
 'use server'
 
-import { revalidatePath } from 'next/cache'
+import { revalidatePath, revalidateTag } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { z } from 'zod'
 import { requireAdmin, signIn, signOut } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
+import { PRODUCTS_TAG } from '@/lib/products'
 import { toPaise } from '@/lib/money'
 
 // ------------------------------------------------------------------- access
@@ -169,6 +170,7 @@ export async function saveProductAction(_prev, formData) {
     return product.id
   })
 
+  revalidateTag(PRODUCTS_TAG)
   revalidatePath('/admin/products')
   revalidatePath('/shop')
   revalidatePath(`/product/${input.handle}`)
@@ -188,6 +190,7 @@ export async function deleteProductAction(id) {
     await prisma.product.delete({ where: { id } })
   }
 
+  revalidateTag(PRODUCTS_TAG)
   revalidatePath('/admin/products')
   revalidatePath('/shop')
   redirect('/admin/products')
@@ -198,6 +201,7 @@ export async function setStatusAction(formData) {
   const id = String(formData.get('id'))
   const status = String(formData.get('status'))
   await prisma.product.update({ where: { id }, data: { status } })
+  revalidateTag(PRODUCTS_TAG)
   revalidatePath('/admin/products')
   revalidatePath('/shop')
 }
