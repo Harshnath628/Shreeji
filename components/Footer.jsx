@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import NewsletterForm from './NewsletterForm'
 import { CATEGORIES } from '@/data/catalog'
@@ -13,7 +14,8 @@ export default async function Footer() {
       <div className="mx-auto max-w-[88rem] px-5 py-16 lg:px-10">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
           <div>
-            <img src="/images/logo-full.png" alt="Shreeji Collection" className="h-36 w-auto" />
+            <Image src="/images/logo-full.png" alt="Shreeji Collection"
+              width={620} height={653} sizes="137px" className="h-36 w-auto" />
             <p className="mt-4 max-w-xs text-[0.9rem] leading-relaxed text-muted">
               Poshak, mukut and shringar for Laddu Gopal — made by hand, chosen with shraddha,
               packed as carefully as you would pack it yourself.

@@ -6,6 +6,7 @@ import { useActionState, useEffect, useRef, useState } from 'react'
 import { placeOrderAction, quoteAction } from '@/app/(storefront)/checkout/actions'
 import { useStore } from '@/store/StoreContext'
 import { Button } from '@/components/ui'
+import Photo from './Photo'
 
 const STATES = [
   'Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chhattisgarh', 'Delhi',
@@ -32,7 +33,7 @@ function Label({ children, hint }) {
 }
 
 export default function CheckoutForm() {
-  const { cart, clearCart } = useStore()
+  const { cart, clearCart, hydrated } = useStore()
   const router = useRouter()
   const [state, action, pending] = useActionState(placeOrderAction, {})
   const [quote, setQuote] = useState(null)
@@ -57,11 +58,14 @@ export default function CheckoutForm() {
   // Everything shown here is priced by the server, so the figure on screen is
   // the figure the order is written with.
   useEffect(() => {
+    // Not before the stored basket has been read back, or the first quote is
+    // for an empty basket and is thrown away a moment later.
+    if (!hydrated) return
     let alive = true
     setLoading(true)
     quoteAction(cart, 'COD').then(q => { if (alive) { setQuote(q); setLoading(false) } })
     return () => { alive = false }
-  }, [cart])
+  }, [cart, hydrated])
 
   // Once, and only once. Emptying the basket makes the store hand back a new
   // clearCart, which re-runs this effect; without the guard each pass starts
@@ -73,6 +77,10 @@ export default function CheckoutForm() {
     clearCart()
     router.push(`/order/${state.id}`)
   }, [state, clearCart, router])
+
+  if (!hydrated) {
+    return <div className="min-h-[60vh]" aria-busy="true" />
+  }
 
   if (cart.length === 0 && !state?.ok) {
     return (
@@ -169,7 +177,9 @@ export default function CheckoutForm() {
                 {quote.items.map(i => (
                   <li key={i.variantId} className="flex gap-3">
                     {i.imageUrl && (
-                      <img src={i.imageUrl} alt="" className="h-14 w-14 shrink-0 rounded-xl object-cover" />
+                      <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl">
+                        <Photo src={i.imageUrl} alt="" sizes="56px" className="object-cover" />
+                      </div>
                     )}
                     <div className="min-w-0 flex-1">
                       <p className="text-[0.9rem] leading-snug text-ink">{i.productTitle}</p>

@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { useActionState, useState } from 'react'
 import { trackOrderAction } from '@/app/(storefront)/track/actions'
+import Photo from './Photo'
 
 const STEPS = ['CONFIRMED', 'PACKED', 'DISPATCHED', 'DELIVERED']
 
@@ -100,7 +101,11 @@ export default function TrackForm() {
             <ul className="mt-4 space-y-3">
               {order.items.map(i => (
                 <li key={i.id} className="flex gap-3">
-                  {i.imageUrl && <img src={i.imageUrl} alt="" className="h-14 w-14 shrink-0 rounded-xl object-cover" />}
+                  {i.imageUrl && (
+                    <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl">
+                      <Photo src={i.imageUrl} alt="" sizes="56px" className="object-cover" />
+                    </div>
+                  )}
                   <div className="min-w-0 flex-1">
                     <p className="text-[0.92rem] leading-snug text-ink">{i.title}</p>
                     <p className="text-[0.78rem] text-muted">{i.label ? i.label + ' · ' : ''}×{i.quantity}</p>

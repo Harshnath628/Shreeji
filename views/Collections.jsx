@@ -6,6 +6,7 @@ import { CATEGORIES, OCCASIONS } from '@/data/catalog'
 import { useStore } from '@/store/StoreContext'
 import { Bokeh, Petals, Scallop } from '@/components/Motifs'
 import Reveal from '@/components/Reveal'
+import Photo from '@/components/Photo'
 
 const art = {
   poshak: '/images/products/poshak-rani.webp',
@@ -35,16 +36,17 @@ export default function Collections() {
 
       <section className="mx-auto max-w-[88rem] px-5 py-16 lg:px-10">
         <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-3">
-          {CATEGORIES.map(c => {
+          {CATEGORIES.map((c, i) => {
             const inCat = products.filter(p => p.category === c.slug)
             const n = inCat.length
             const img = inCat[0]?.image || art[c.slug]
             return (
               <Reveal key={c.slug} delay={(n % 3) * 90}>
               <Link href={`/shop?category=${c.slug}`} className="card-lift group block overflow-hidden rounded-[1.8rem] border border-line bg-cream">
-                <div className="aspect-[5/4] overflow-hidden">
-                  <img src={img} alt={c.name}
-                    className="h-full w-full object-cover transition-transform duration-[900ms] group-hover:scale-105" />
+                <div className="relative aspect-[5/4] overflow-hidden">
+                  <Photo src={img} alt={c.name} priority={i < 2}
+                    sizes="(min-width: 1024px) 28rem, (min-width: 640px) 45vw, 92vw"
+                    className="object-cover transition-transform duration-[900ms] group-hover:scale-105" />
                 </div>
                 <div className="p-7">
                   <div className="flex items-baseline justify-between">

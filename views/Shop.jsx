@@ -146,7 +146,7 @@ export default function Shop() {
             <div className="grid gap-7 sm:grid-cols-2 xl:grid-cols-3">
               {results.map((p, i) => (
                 <Reveal key={p.id} delay={(i % 3) * 90}>
-                  <ProductCard product={p} priority={i < 3} />
+                  <ProductCard product={p} priority={i < 2} />
                 </Reveal>
               ))}
             </div>

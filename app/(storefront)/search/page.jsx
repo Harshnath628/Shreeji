@@ -9,6 +9,7 @@ export const dynamic = 'force-dynamic'
 export const metadata = {
   title: 'Search',
   description: 'Search the Shreeji Collection catalogue of poshak, mukut and shringar.',
+  robots: { index: false, follow: true },
 }
 
 /**
@@ -100,7 +101,7 @@ export default async function Page({ searchParams }) {
             </div>
           ) : (
             <div className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-              {results.map((p, i) => <ProductCard key={p.id} product={p} priority={i < 4} />)}
+              {results.map((p, i) => <ProductCard key={p.id} product={p} priority={i < 2} />)}
             </div>
           )}
         </>

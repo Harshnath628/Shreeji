@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import { prisma } from '@/lib/prisma'
 import { formatINR } from '@/lib/money'
 import { getSettings } from '@/lib/checkout'
+import Photo from '@/components/Photo'
 
 export const dynamic = 'force-dynamic'
 
@@ -43,7 +44,9 @@ export default async function OrderPage({ params }) {
           {order.items.map(i => (
             <li key={i.id} className="flex gap-3">
               {i.imageUrl && (
-                <img src={i.imageUrl} alt="" className="h-16 w-16 shrink-0 rounded-xl object-cover" />
+                <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl">
+                  <Photo src={i.imageUrl} alt="" sizes="64px" className="object-cover" />
+                </div>
               )}
               <div className="min-w-0 flex-1">
                 <p className="text-[0.95rem] leading-snug text-ink">{i.productTitle}</p>

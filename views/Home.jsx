@@ -10,6 +10,7 @@ import Reveal, { useParallax } from '@/components/Reveal'
 import ProductCard from '@/components/ProductCard'
 import { CATEGORIES, COLOURS, OCCASIONS, REVIEWS, SIZES } from '@/data/catalog'
 import { useStore } from '@/store/StoreContext'
+import Photo from '@/components/Photo'
 
 export default function Home() {
   const { products } = useStore()
@@ -74,9 +75,10 @@ function Hero() {
                 style={{ animationDelay: i * 2 + 's' }} />
             ))}
             <div className="levitate relative h-full w-full">
-              <div className="h-full w-full overflow-hidden rounded-full border-[5px] border-shell/70 shadow-[0_50px_90px_-45px_rgba(67,6,47,.6)]">
-                <img src="/images/hero-poshak.webp" alt="Rani pink velvet poshak for Laddu Gopal"
-                  className="h-full w-full object-cover" />
+              <div className="relative h-full w-full overflow-hidden rounded-full border-[5px] border-shell/70 shadow-[0_50px_90px_-45px_rgba(67,6,47,.6)]">
+                <Photo src="/images/hero-poshak.webp" alt="Rani pink velvet poshak for Laddu Gopal"
+                  priority sizes="(min-width: 1024px) 21rem, (min-width: 640px) 18rem, 60vw"
+                  className="object-cover" />
               </div>
             </div>
           </div>
@@ -180,7 +182,7 @@ function Featured({ products }) {
         <div className="mt-14 grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
           {products.map((p, i) => (
             <Reveal key={p.id} delay={i * 90}>
-              <ProductCard product={p} priority={i < 2} />
+              <ProductCard product={p} />
             </Reveal>
           ))}
         </div>
@@ -199,9 +201,9 @@ function ColourStory() {
     <section className="mx-auto max-w-[88rem] px-5 py-24 lg:px-10">
       <div className="grid items-center gap-14 lg:grid-cols-2">
         <Reveal className="relative">
-          <div className="overflow-hidden rounded-[2rem] shadow-[0_40px_80px_-50px_rgba(67,6,47,.5)]">
-            <img src="/images/products/jewellery-sets.jpg" alt="Beaded haar and bangle sets in eight colours"
-              className="h-full w-full object-cover" />
+          <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] shadow-[0_40px_80px_-50px_rgba(67,6,47,.5)]">
+            <Photo src="/images/products/jewellery-sets.jpg" alt="Beaded haar and bangle sets in eight colours"
+              sizes="(min-width: 1024px) 42rem, 92vw" className="object-cover" />
           </div>
           <Lotus className="absolute -bottom-6 -left-5 h-14 w-20 drop-shadow-lg" />
         </Reveal>
@@ -298,9 +300,10 @@ function Occasions() {
           {show.map((o, i) => (
             <Reveal key={o.slug} delay={i * 80}>
               <Link href={`/shop?occasion=${o.slug}`} className="card-lift group relative block overflow-hidden rounded-[1.8rem]">
-                <div className="aspect-[3/4] overflow-hidden">
-                  <img src={art[o.slug]} alt={o.name}
-                    className="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.08]" />
+                <div className="relative aspect-[3/4] overflow-hidden">
+                  <Photo src={art[o.slug]} alt={o.name}
+                    sizes="(min-width: 768px) 25rem, 92vw"
+                    className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.08]" />
                 </div>
                 <div className="absolute inset-0 bg-gradient-to-t from-plum-900/88 via-plum-900/25 to-transparent opacity-90 transition-opacity duration-700 group-hover:opacity-100" />
                 <div className="absolute inset-x-0 bottom-0 p-7">
@@ -335,9 +338,9 @@ function Story() {
       <div className="mx-auto max-w-[88rem] px-5 py-28 lg:px-10">
         <div className="grid items-center gap-16 lg:grid-cols-[0.9fr_1.1fr]">
           <Reveal className="relative">
-            <div className="overflow-hidden rounded-[2rem] shadow-[0_50px_90px_-55px_rgba(67,6,47,.6)]">
-              <img src="/images/products/poshak-rani-raw.jpg" alt="A poshak as it leaves the workroom"
-                className="h-full w-full object-cover" />
+            <div className="relative aspect-square overflow-hidden rounded-[2rem] shadow-[0_50px_90px_-55px_rgba(67,6,47,.6)]">
+              <Photo src="/images/products/poshak-rani-raw.jpg" alt="A poshak as it leaves the workroom"
+                sizes="(min-width: 1024px) 34rem, 92vw" className="object-cover" />
             </div>
             <div className="absolute -bottom-7 -right-5 hidden w-52 rounded-2xl border border-gold-500/30 bg-shell p-5 shadow-xl sm:block">
               <p className="font-display text-[2rem] leading-none text-plum-800">9 yrs</p>

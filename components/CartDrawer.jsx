@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { COLOURS, SIZES } from '@/data/catalog'
 import { rupees, useStore } from '@/store/StoreContext'
 import { Button } from './ui'
+import Photo from './Photo'
 
 export default function CartDrawer() {
   const { cartOpen, setCartOpen, lines, subtotal, setQty, removeLine, rules } = useStore()
@@ -45,7 +46,9 @@ export default function CartDrawer() {
             <div className="flex-1 space-y-5 overflow-y-auto px-6 py-6">
               {lines.map(l => (
                 <div key={l.key} className="flex gap-4">
-                  <img src={l.product.image} alt="" className="h-28 w-22 shrink-0 rounded-xl object-cover" style={{ width: '5.5rem' }} />
+                  <div className="relative h-28 shrink-0 overflow-hidden rounded-xl" style={{ width: '5.5rem' }}>
+                    <Photo src={l.product.image} alt="" sizes="88px" className="object-cover" />
+                  </div>
                   <div className="flex-1">
                     <h3 className="font-display text-[0.98rem] leading-snug text-plum-800">{l.product.name}</h3>
                     <p className="mt-1 text-[0.78rem] text-muted">

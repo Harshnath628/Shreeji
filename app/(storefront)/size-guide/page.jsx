@@ -5,6 +5,7 @@ import { SIZES } from '@/data/catalog'
 export const metadata = {
   title: 'Size guide',
   description: 'How to measure your Laddu Gopal and choose the right poshak size.',
+  alternates: { canonical: '/size-guide' },
 }
 
 export default function Page() {

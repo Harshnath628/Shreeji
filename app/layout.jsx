@@ -36,11 +36,22 @@ export const metadata = {
   description:
     'Handmade poshak, mukut and shringar accessories for Laddu Gopal. '
     + 'Seva bhi, shraddha bhi, sundar shringar bhi.',
-  icons: { icon: '/images/favicon.png' },
+  icons: {
+    icon: '/images/favicon.png',
+    apple: '/images/favicon.png',
+  },
   openGraph: {
     type: 'website',
     siteName: 'Shreeji Collection',
     locale: 'en_IN',
+  },
+  twitter: { card: 'summary_large_image' },
+  // Without max-image-preview:large a result shows a thumbnail, and for a
+  // shop whose whole case is how the pieces look, the photograph is the
+  // listing. Pages that should not be indexed at all set their own robots.
+  robots: {
+    index: true, follow: true,
+    googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 },
   },
 }
 
@@ -48,32 +59,10 @@ export const viewport = {
   themeColor: '#fdf7f0',
 }
 
-/** The shop trades as Shreeji Collection but the domain reads shrijicollections,
- *  so searches for either spelling have to land on the same business. The
- *  alternateName list is how that is declared; without it the two spellings
- *  look like two different shops. */
-const ORGANISATION = {
-  '@context': 'https://schema.org',
-  '@type': 'Store',
-  name: 'Shreeji Collection',
-  alternateName: ['Shriji Collections', 'Shriji Collection', 'Shreeji Collections'],
-  url: SITE_URL,
-  logo: `${SITE_URL}/images/logo-full.png`,
-  description:
-    'Handmade poshak, mukut and shringar accessories for Laddu Gopal.',
-  areaServed: 'IN',
-}
-
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} ${accent.variable}`}>
-      <body>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANISATION) }}
-        />
-        {children}
-      </body>
+    <html lang="en-IN" className={`${display.variable} ${body.variable} ${accent.variable}`}>
+      <body>{children}</body>
     </html>
   )
 }

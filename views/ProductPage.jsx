@@ -1,7 +1,6 @@
 'use client'
 
 import Link from 'next/link'
-import { useParams } from 'next/navigation'
 import { useState } from 'react'
 import { Button } from '@/components/ui'
 import { Bokeh, Halo, LotusRule, Petals } from '@/components/Motifs'
@@ -9,11 +8,22 @@ import Reveal from '@/components/Reveal'
 import ProductCard from '@/components/ProductCard'
 import { CATEGORIES, COLOURS, SIZES } from '@/data/catalog'
 import { rupees, useStore } from '@/store/StoreContext'
+import Photo from '@/components/Photo'
 
-export default function ProductPage() {
-  const { id } = useParams()
+/**
+ * `product` comes from the server, which has already read it from the
+ * database to build the page's title and its structured data.
+ *
+ * It used to be looked up in the browser instead, out of the catalogue the
+ * store holds. That made a page whose own content depended on a list fetched
+ * for something else: a product the catalogue had not caught up with -- one
+ * just published, or one cached a moment before an edit -- rendered "This
+ * piece has moved" over a page the server had built perfectly well. The
+ * catalogue is still used for what it is actually for, the related pieces
+ * along the bottom.
+ */
+export default function ProductPage({ product }) {
   const { products, addToCart, wishlist, toggleWish, rules } = useStore()
-  const product = products.find(p => p.id === id)
 
   const [colour, setColour] = useState(product?.colours[0])
   const [size, setSize] = useState(product?.sizes[2] ?? product?.sizes[0])
@@ -59,8 +69,11 @@ export default function ProductPage() {
           <div className="relative">
             <Halo className="pointer-events-none absolute left-1/2 top-1/2 h-[128%] w-[128%] -translate-x-1/2 -translate-y-1/2 opacity-[0.22]" />
             <div className="relative overflow-hidden rounded-[2rem] bg-cream-2 shadow-[0_50px_90px_-55px_rgba(67,6,47,.65)]">
-              <img src={product.gallery[shot]} alt={product.name}
-                className="aspect-square w-full object-cover transition-opacity duration-500" key={product.gallery[shot]} />
+              <div className="relative aspect-square w-full">
+                <Photo src={product.gallery[shot]} alt={product.name} priority
+                  sizes="(min-width: 1024px) 44rem, 95vw"
+                  className="object-cover transition-opacity duration-500" key={product.gallery[shot]} />
+              </div>
             </div>
           </div>
           {product.gallery.length > 1 && (
@@ -69,7 +82,9 @@ export default function ProductPage() {
                 <button key={g} onClick={() => setShot(i)}
                   className={`h-20 w-20 overflow-hidden rounded-xl border transition ${
                     i === shot ? 'border-gold-500' : 'border-line hover:border-gold-500/50'}`}>
-                  <img src={g} alt="" className="h-full w-full object-cover" />
+                  <span className="relative block h-full w-full">
+                    <Photo src={g} alt="" sizes="80px" className="object-cover" />
+                  </span>
                 </button>
               ))}
             </div>

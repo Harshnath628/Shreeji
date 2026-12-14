@@ -3,6 +3,7 @@
 import { Button, SectionHead } from '@/components/ui'
 import { ArchFrame, Bokeh, Halo, LotusRule, Petals, Scallop } from '@/components/Motifs'
 import Reveal from '@/components/Reveal'
+import Photo from '@/components/Photo'
 
 export default function About() {
   return (
@@ -29,7 +30,8 @@ export default function About() {
             <div className="relative mx-auto aspect-square w-[80%]">
               <Halo className="pointer-events-none absolute left-1/2 top-1/2 h-[150%] w-[150%] -translate-x-1/2 -translate-y-1/2 opacity-60" />
               <div className="levitate relative h-full w-full overflow-hidden rounded-full border-[6px] border-shell shadow-[0_40px_80px_-45px_rgba(67,6,47,.6)]">
-                <img src="/images/products/mukut-yellow.webp" alt="" className="h-full w-full object-cover" />
+                <Photo src="/images/products/mukut-yellow.webp" alt=""
+                  sizes="(min-width: 1024px) 28rem, 90vw" className="object-cover" />
               </div>
             </div>
           </Reveal>

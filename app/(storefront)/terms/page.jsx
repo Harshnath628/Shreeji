@@ -4,6 +4,7 @@ import { getShop } from '@/lib/shop'
 export const metadata = {
   title: 'Terms of service',
   description: 'The terms you agree to when you place an order with Shreeji Collection.',
+  alternates: { canonical: '/terms' },
 }
 
 export default async function Page() {

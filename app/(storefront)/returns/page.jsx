@@ -4,6 +4,7 @@ import { getShop } from '@/lib/shop'
 export const metadata = {
   title: 'Returns and exchange',
   description: 'When Shreeji Collection will replace or refund an order, and how to arrange it.',
+  alternates: { canonical: '/returns' },
 }
 
 export default async function Page() {

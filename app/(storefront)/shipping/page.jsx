@@ -6,6 +6,7 @@ import { formatINR } from '@/lib/money'
 export const metadata = {
   title: 'Shipping and delivery',
   description: 'How and when Shreeji Collection dispatches and delivers your order across India.',
+  alternates: { canonical: '/shipping' },
 }
 
 export default async function Page() {

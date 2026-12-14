@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
@@ -58,7 +59,8 @@ export default function Header() {
                  : 'border-transparent bg-cream/80 backdrop-blur-sm'}`}>
         <div className="mx-auto flex h-20 max-w-[88rem] items-center gap-6 px-5 lg:px-10">
           <Link href="/" className="group shrink-0" aria-label="Shreeji Collection — home">
-            <img src="/images/logo-mark.png" alt="Shreeji Collection"
+            <Image src="/images/logo-mark.png" alt="Shreeji Collection"
+              width={341} height={320} priority sizes="68px"
               className={`w-auto transition-all duration-500 group-hover:drop-shadow-[0_4px_14px_rgba(196,154,63,.45)] ${
                 scrolled ? 'h-12' : 'h-16'}`} />
           </Link>

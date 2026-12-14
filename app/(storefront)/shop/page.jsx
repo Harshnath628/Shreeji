@@ -6,6 +6,7 @@ export const metadata = {
   description:
     'Poshak, mukut, shringar jewellery, bedding and puja essentials for '
     + 'Laddu Gopal, in every size from No. 0 to No. 7.',
+  alternates: { canonical: '/shop' },
 }
 
 /**
