@@ -21,3 +21,5 @@ Thumbs.db
 *.local
 *.log
 npm-debug.log*
+.vercel
+.env*
