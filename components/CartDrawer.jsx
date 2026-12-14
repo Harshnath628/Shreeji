@@ -74,7 +74,10 @@ export default function CartDrawer() {
                 <span className="font-display text-xl text-plum-800">{rupees(subtotal)}</span>
               </div>
               <p className="mt-1 text-[0.72rem] text-muted">Shipping and taxes calculated at checkout.</p>
-              <Button className="mt-4 w-full">Proceed to Checkout</Button>
+              <Button as="a" href="/checkout" onClick={() => setCartOpen(false)}
+                className="mt-4 block w-full text-center">
+                Proceed to Checkout
+              </Button>
               <Link href="/shop" onClick={() => setCartOpen(false)}
                 className="mt-3 block text-center text-[0.78rem] uppercase tracking-[0.14em] text-plum-700 underline-offset-4 hover:underline">
                 Continue shopping

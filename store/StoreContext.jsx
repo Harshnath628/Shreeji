@@ -60,6 +60,9 @@ export function StoreProvider({ products: seeded, children }) {
 
     return {
       products,
+      // The raw basket, as stored: product handle, size, colour, quantity and
+      // nothing else. Checkout sends this to the server to be priced there.
+      cart,
       lines, subtotal, count, cartOpen, setCartOpen,
       addToCart: (product, { size, colour, qty = 1 }) => {
         dispatch({ type: 'add', line: {
