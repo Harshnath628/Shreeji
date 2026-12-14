@@ -77,6 +77,46 @@ Do not run `next build` while `next dev` is running — they share `.next` and
 the dev server breaks with `Cannot find module './356.js'`. If that happens,
 stop the server, `rm -rf .next`, and start again.
 
+## Taking payment
+
+Two ways, and the shop decides which to offer by whether the keys exist.
+
+**Cash on delivery** writes a confirmed order immediately and collects at the
+door. **Online** goes through Razorpay: card, UPI, netbanking, wallet. There is
+no cash-handling fee on an online order, so it is cheaper for the customer,
+which is the gentlest way to push people towards the method that is also
+settled before the parcel leaves.
+
+With `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` unset, the checkout shows cash
+alone and Razorpay's script is never loaded. Nothing has to be switched off.
+
+### The order of events, and why
+
+1. The basket is priced **on the server**. The browser sends handles, sizes and
+   quantities, never a price.
+2. Razorpay is asked for a payment order **first**, before anything of ours is
+   written. If that call fails there is nothing to unwind and no stock has
+   moved.
+3. Our order is written as `PENDING` and **the stock is taken**. Reserving
+   before charging means the shop can never take money for a piece it has
+   already sold to somebody else — the opposite order would make that routine.
+4. The payment window opens. On success Razorpay hands the browser a
+   signature, which goes back to the server and is checked against the key
+   secret. Only then does the order become `CONFIRMED`.
+5. `/api/razorpay/webhook` does the same thing independently, because the
+   browser cannot be relied on at that exact moment: the payment succeeds, the
+   phone loses signal, the tab closes. Settling is idempotent — on a good day
+   both paths report the same payment a second apart and the second changes
+   nothing.
+6. An order that is never paid for gives its stock back after 20 minutes. That
+   happens on the way into a checkout and on the orders screen, not on a
+   schedule, so there is no cron to configure or forget.
+
+A signature proves a payment belongs to an order. It does not prove the amount,
+so the amount is checked separately — against Razorpay's own record of the
+payment in the browser path, and against the webhook's own payload in the
+other.
+
 ## Where the data comes from
 
 The storefront reads Postgres. `(storefront)/layout.jsx` fetches the active

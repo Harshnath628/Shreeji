@@ -1,6 +1,7 @@
 import { prisma } from '@/lib/prisma'
 import { formatINR } from '@/lib/money'
 import { updateOrderStatusAction } from '@/app/admin/actions'
+import { releaseExpiredHolds } from '@/lib/payments'
 
 export const dynamic = 'force-dynamic'
 
@@ -11,6 +12,11 @@ const LABEL = {
 }
 
 export default async function OrdersPage() {
+  // Unpaid online orders that were abandoned give their stock back on their
+  // own, when the next customer reaches the checkout. Doing it here as well
+  // means the client is never looking at a list of ghosts.
+  try { await releaseExpiredHolds() } catch (e) { console.error(e) }
+
   const orders = await prisma.order.findMany({
     orderBy: { placedAt: 'desc' },
     include: { items: true },
@@ -25,9 +31,8 @@ export default async function OrdersPage() {
         <div className="mt-8 rounded-[1.4rem] border border-line bg-shell px-6 py-12 text-center">
           <p className="font-display text-[1.3rem] text-plum-800">No orders yet.</p>
           <p className="mx-auto mt-3 max-w-md text-[0.92rem] leading-relaxed text-muted">
-            Orders will appear here once checkout is built. Each one will show what was
-            bought, the delivery address and the phone number, and you will mark it
-            packed, sent and delivered as you go.
+            Each one will show what was bought, the delivery address and the phone
+            number, and you will mark it packed, sent and delivered as you go.
           </p>
         </div>
       ) : (
@@ -48,8 +53,7 @@ export default async function OrdersPage() {
 
               <p className="mt-2 text-[0.84rem] text-muted">
                 {o.items.length} item{o.items.length === 1 ? '' : 's'} ·{' '}
-                {o.paymentMethod === 'COD' ? 'Cash on delivery' : 'Paid online'} ·{' '}
-                {o.paymentStatus} · {o.placedAt.toLocaleDateString('en-IN')}
+                <Money order={o} /> · {o.placedAt.toLocaleDateString('en-IN')}
               </p>
 
               <ul className="mt-3 space-y-1 text-[0.86rem] text-ink/80">
@@ -79,4 +83,30 @@ export default async function OrdersPage() {
       )}
     </>
   )
+}
+
+/**
+ * Whether the money is in, said plainly.
+ *
+ * "RAZORPAY / PENDING" is accurate and tells the client nothing they can act
+ * on. What they need to know before packing a parcel is whether they have
+ * been paid, whether they will be paid at the door, or whether this one is
+ * still mid-payment and might vanish.
+ */
+function Money({ order }) {
+  if (order.paymentMethod === 'COD') {
+    return order.paymentStatus === 'PAID'
+      ? <span className="text-plum-700">Cash collected</span>
+      : <span>Cash on delivery — collect {formatINR(order.totalPaise)}</span>
+  }
+
+  if (order.paymentStatus === 'PAID') {
+    return (
+      <span className="text-plum-700">
+        Paid online{order.razorpayPaymentId ? ` · ${order.razorpayPaymentId}` : ''}
+      </span>
+    )
+  }
+  if (order.paymentStatus === 'FAILED') return <span>Payment failed — not to be packed</span>
+  return <span>Payment not finished — do not pack yet</span>
 }
