@@ -1,17 +1,28 @@
-import { Cormorant_Garamond, Jost, Playfair_Display } from 'next/font/google'
+import localFont from 'next/font/local'
 import './globals.css'
 import { SITE_URL } from '@/lib/site'
 
-const display = Playfair_Display({
-  subsets: ['latin'], weight: ['400', '500', '600'],
+/**
+ * The fonts are kept in the repository rather than fetched from Google at
+ * build time. next/font/google downloads them during every build, which made
+ * the build depend on Google being reachable; it failed repeatedly on Vercel
+ * with "An error occurred in next/font" and blocked deploys entirely.
+ *
+ * All three are variable fonts, so one file covers each weight range.
+ */
+const display = localFont({
+  src: './fonts/PlayfairDisplay-variable.woff2',
+  weight: '400 600',
   variable: '--font-display-src', display: 'swap',
 })
-const body = Jost({
-  subsets: ['latin'], weight: ['300', '400', '500'],
+const body = localFont({
+  src: './fonts/Jost-variable.woff2',
+  weight: '300 500',
   variable: '--font-body-src', display: 'swap',
 })
-const accent = Cormorant_Garamond({
-  subsets: ['latin'], weight: ['400', '500'], style: ['italic'],
+const accent = localFont({
+  src: './fonts/CormorantGaramond-italic-variable.woff2',
+  weight: '400 500', style: 'italic',
   variable: '--font-accent-src', display: 'swap',
 })
 
