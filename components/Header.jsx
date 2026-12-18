@@ -3,15 +3,31 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { CATEGORIES } from '@/data/catalog'
 import { useStore } from '@/store/StoreContext'
 import SearchBox from './SearchBox'
 
+/**
+ * The navigation.
+ *
+ * Every category used to live behind a single "Shop" link, so a visitor who
+ * wanted a bansuri had to guess that the shop sold one. The categories are
+ * now in the menu itself, which is how every shop this one competes with
+ * does it, and it is the difference between browsing and searching.
+ */
 const NAV = [
-  { href: '/', label: 'Home' },
-  { href: '/shop', label: 'Shop' },
+  {
+    label: 'Shop',
+    href: '/shop',
+    items: [
+      ...CATEGORIES.map(c => ({ href: `/shop?category=${c.slug}`, label: c.name })),
+      { href: '/shop', label: 'Everything', rule: true },
+    ],
+  },
   { href: '/collections', label: 'Collections' },
   { href: '/shop?sort=new', label: 'New Arrivals' },
+  { href: '/size-guide', label: 'Size Chart' },
   { href: '/about', label: 'About Us' },
   { href: '/contact', label: 'Contact' },
 ]
@@ -48,17 +64,27 @@ export default function Header() {
 
   return (
     <>
-      <div className="field-cream border-b border-gold-500/20 py-2 text-center">
-        <p className="font-accent text-[0.95rem] italic text-plum-700">
+      {/*
+        * The top strip is the first dark thing on the page. It was cream on
+        * cream before, which made the masthead and the announcement read as
+        * one pale block; now there is a line across the top of the site.
+        */}
+      <div className="field-abyss border-b border-gold-500/30 py-2.5 text-center">
+        <p className="px-4 font-accent text-[0.95rem] italic text-gold-200">
           {rules.freeAbovePaise > 0
             ? <>Free shipping across India above &#8377;{(rules.freeAbovePaise / 100).toLocaleString('en-IN')}</>
-            : <>Free shipping on every order</>} &nbsp;·&nbsp; Delivered across India
+            : <>Free shipping on every order</>}
+          <span className="mx-2 text-gold-500/60">·</span>
+          <span className="text-cream/80">Dispatched within 24 hours</span>
+          <Link href="/size-guide" className="ml-3 hidden underline decoration-gold-500/50 underline-offset-4 transition hover:text-cream sm:inline">
+            Find His size
+          </Link>
         </p>
       </div>
 
       <header className={`sticky top-0 z-40 border-b transition-all duration-500 ${
-        scrolled ? 'border-gold-500/20 bg-shell/92 backdrop-blur-md shadow-[0_8px_30px_-24px_rgba(67,6,47,.5)]'
-                 : 'border-transparent bg-cream/80 backdrop-blur-sm'}`}>
+        scrolled ? 'border-gold-500/35 bg-shell/95 backdrop-blur-md shadow-[0_10px_34px_-20px_rgba(39,18,31,.6)]'
+                 : 'border-gold-500/15 bg-cream/85 backdrop-blur-sm'}`}>
         <div className="mx-auto flex h-20 max-w-[88rem] items-center gap-6 px-5 lg:px-10">
           <Link href="/" className="group shrink-0" aria-label="Shri Ji Collection — home">
             <Image src="/images/logo-mark.png" alt="Shri Ji Collection"
@@ -67,16 +93,10 @@ export default function Header() {
                 scrolled ? 'h-12' : 'h-16'}`} />
           </Link>
 
-          <nav className="mx-auto hidden items-center gap-8 lg:flex">
-            {NAV.map(n => (
-              <Link key={n.label} href={n.href}
-                className={`relative text-[0.92rem] font-normal tracking-wide transition-colors after:absolute after:-bottom-1.5 after:left-0 after:h-px after:bg-gold-500 after:transition-all after:duration-300 ${
-                  isActive(n.href, pathname)
-                    ? 'text-plum-800 after:w-full'
-                    : 'text-ink/75 hover:text-plum-700 after:w-0 hover:after:w-full'}`}>
-                {n.label}
-              </Link>
-            ))}
+          <nav className="mx-auto hidden items-center gap-5 lg:flex xl:gap-7">
+            {NAV.map(n => n.items
+              ? <Dropdown key={n.label} nav={n} pathname={pathname} />
+              : <TopLink key={n.label} href={n.href} active={isActive(n.href, pathname)}>{n.label}</TopLink>)}
           </nav>
 
           <div className="ml-auto flex items-center gap-1 text-plum-800 lg:gap-2">
@@ -88,7 +108,7 @@ export default function Header() {
               <Icon d={<path d="M12 20s-7-4.3-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.7-7 9-7 9Z" />} />
               {wishlist.length > 0 && <Badge n={wishlist.length} />}
             </Link>
-            <Link href="/track" className="hidden h-10 w-10 place-items-center rounded-full transition hover:bg-lilac-100 sm:grid" aria-label="Track your order">
+            <Link href="/account" className="hidden h-10 w-10 place-items-center rounded-full transition hover:bg-lilac-100 sm:grid" aria-label="Your account">
               <Icon d={<><circle cx="12" cy="8.5" r="3.5" /><path d="M5 20c1.2-3.6 4-5 7-5s5.8 1.4 7 5" /></>} />
             </Link>
             <button onClick={() => setCartOpen(true)}
@@ -104,7 +124,7 @@ export default function Header() {
         </div>
 
         {searching && (
-          <div className="border-t border-gold-500/20 bg-shell px-5 py-4">
+          <div className="border-t border-gold-500/25 bg-shell px-5 py-4">
             <div className="mx-auto max-w-xl">
               <SearchBox autoFocus onDone={() => setSearching(false)} />
             </div>
@@ -112,17 +132,115 @@ export default function Header() {
         )}
 
         {open && (
-          <nav className="border-t border-gold-500/20 bg-shell px-5 py-4 lg:hidden">
+          <nav className="max-h-[70vh] overflow-y-auto border-t border-gold-500/25 bg-shell px-5 py-4 lg:hidden">
             {NAV.map(n => (
-              <Link key={n.label} href={n.href}
-                className="block border-b border-line/60 py-3 text-[0.95rem] text-plum-800 last:border-0">
-                {n.label}
-              </Link>
+              <div key={n.label}>
+                <Link href={n.href}
+                  className="block border-b border-line/60 py-3 text-[0.95rem] font-medium text-plum-800">
+                  {n.label}
+                </Link>
+                {n.items && (
+                  <div className="border-b border-line/60 py-1 pl-4">
+                    {n.items.filter(i => !i.rule).map(i => (
+                      <Link key={i.href} href={i.href}
+                        className="block py-2 text-[0.88rem] text-ink/70">
+                        {i.label}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
             ))}
+            <Link href="/" className="block border-b border-line/60 py-3 text-[0.95rem] text-plum-800">
+              Home
+            </Link>
+            <Link href="/account" className="block border-b border-line/60 py-3 text-[0.95rem] text-plum-800">
+              My account
+            </Link>
+            <Link href="/track" className="block py-3 text-[0.95rem] text-plum-800">
+              Track your order
+            </Link>
           </nav>
         )}
       </header>
     </>
+  )
+}
+
+function TopLink({ href, active, children }) {
+  return (
+    <Link href={href}
+      className={`relative whitespace-nowrap text-[0.88rem] font-normal tracking-wide transition-colors after:absolute after:-bottom-1.5 after:left-0 after:h-px after:bg-gold-500 after:transition-all after:duration-300 ${
+        active
+          ? 'text-plum-800 after:w-full'
+          : 'text-ink/75 hover:text-plum-700 after:w-0 hover:after:w-full'}`}>
+      {children}
+    </Link>
+  )
+}
+
+/**
+ * Opens on hover for a pointer and on click or Enter for a keyboard, and
+ * closes on Escape or on a click anywhere else. A menu that only opens on
+ * hover cannot be reached without a mouse, which on a shop means the
+ * categories are invisible to a part of the people trying to buy.
+ */
+function Dropdown({ nav, pathname }) {
+  const [open, setOpen] = useState(false)
+  const box = useRef(null)
+  const shut = useRef(null)
+
+  useEffect(() => { setOpen(false) }, [pathname])
+
+  useEffect(() => {
+    if (!open) return
+    const onKey = e => { if (e.key === 'Escape') setOpen(false) }
+    const onClick = e => { if (box.current && !box.current.contains(e.target)) setOpen(false) }
+    document.addEventListener('keydown', onKey)
+    document.addEventListener('pointerdown', onClick)
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.removeEventListener('pointerdown', onClick)
+    }
+  }, [open])
+
+  // A small delay on leaving, so crossing the gap to the panel does not
+  // close it from under the pointer.
+  const enter = () => { clearTimeout(shut.current); setOpen(true) }
+  const leave = () => { shut.current = setTimeout(() => setOpen(false), 160) }
+
+  const active = pathname.startsWith('/shop')
+
+  return (
+    <div ref={box} className="relative" onMouseEnter={enter} onMouseLeave={leave}>
+      <button type="button" onClick={() => setOpen(o => !o)}
+        aria-expanded={open} aria-haspopup="true"
+        className={`relative flex items-center gap-1.5 whitespace-nowrap text-[0.88rem] tracking-wide transition-colors after:absolute after:-bottom-1.5 after:left-0 after:h-px after:bg-gold-500 after:transition-all after:duration-300 ${
+          active ? 'text-plum-800 after:w-full' : 'text-ink/75 hover:text-plum-700 after:w-0 hover:after:w-full'}`}>
+        {nav.label}
+        <svg viewBox="0 0 24 24" aria-hidden="true"
+          className={`h-3 w-3 transition-transform duration-300 ${open ? 'rotate-180' : ''}`}
+          fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </button>
+
+      {open && (
+        <div className="absolute left-1/2 top-full z-50 w-64 -translate-x-1/2 pt-4">
+          <div className="field-abyss grain overflow-hidden rounded-2xl border border-gold-500/30 p-2 shadow-[0_30px_60px_-30px_rgba(27,10,22,.9)]">
+            {nav.items.map(i => (
+              <div key={i.href + i.label}>
+                {i.rule && <div className="gold-rule mx-3 my-1.5 h-px opacity-50" />}
+                <Link href={i.href}
+                  className="block rounded-xl px-4 py-2.5 text-[0.88rem] text-cream/80 transition hover:bg-cream/10 hover:text-gold-200">
+                  {i.label}
+                </Link>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
   )
 }
 

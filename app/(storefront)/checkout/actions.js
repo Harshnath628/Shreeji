@@ -3,6 +3,7 @@
 import { revalidateTag } from 'next/cache'
 import { z } from 'zod'
 import { prisma } from '@/lib/prisma'
+import { getCustomer } from '@/lib/customer'
 import { PRODUCTS_TAG } from '@/lib/products'
 import { nextOrderNumber, quoteCart } from '@/lib/checkout'
 import {
@@ -81,6 +82,10 @@ function readForm(formData) {
  * is born with.
  */
 async function writeOrder(input, quote, { status, paymentStatus, razorpayOrderId = null }) {
+  // Read outside the transaction: it reads a cookie, and the account is only
+  // ever a label on the order, never a condition of placing one.
+  const signedInId = (await getCustomer())?.id ?? null
+
   return prisma.$transaction(async tx => {
     for (const item of quote.items) {
       const taken = await tx.variant.updateMany({
@@ -96,6 +101,16 @@ async function writeOrder(input, quote, { status, paymentStatus, razorpayOrderId
       data: {
         number,
         status,
+        /**
+         * Who placed it, when they happened to be signed in.
+         *
+         * Read from the session, never from the form: an id in a form field
+         * is whatever the browser sent, and one that could be edited would
+         * let anybody file an order into a stranger's history. It stays null
+         * for a guest, which is most orders and always will be, and an
+         * account claims those by phone number the day it is made.
+         */
+        customerId: signedInId,
         customerName: input.customerName,
         email: input.email,
         phone: input.phone,

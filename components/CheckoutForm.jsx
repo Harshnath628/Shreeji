@@ -54,7 +54,7 @@ function loadRazorpay() {
   })
 }
 
-export default function CheckoutForm({ online = false, cod = true, codFeePaise = 0 }) {
+export default function CheckoutForm({ online = false, cod = true, codFeePaise = 0, prefill = null }) {
   const { cart, clearCart, hydrated } = useStore()
   const router = useRouter()
   const [state, action, pending] = useActionState(placeOrderAction, {})
@@ -78,6 +78,10 @@ export default function CheckoutForm({ online = false, cod = true, codFeePaise =
   const [f, setF] = useState({
     customerName: '', phone: '', email: '', addressLine1: '', addressLine2: '',
     landmark: '', pincode: '', city: '', state: '', customerNote: '',
+    // Filled in from the default saved address when someone is signed in.
+    // Every field stays editable: an account remembers where a parcel went
+    // last time, it does not decide where this one goes.
+    ...(prefill ?? {}),
   })
   const bind = name => ({
     name,

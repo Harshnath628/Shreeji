@@ -33,9 +33,14 @@
   --color-gold-200: #ecd7a4;
   --color-gold-100: #f6ead0;
 
-  --color-ink: #2d1b28;
-  --color-muted: #7c667a;
-  --color-line: #ead9e3;
+  --color-ink: #27121f;
+  --color-muted: #6b5168;
+  --color-line: #ddc4d3;
+
+  /* the dark grounds. plum-black is the warm one the bands use; ink-black
+     is the near-black the footer sits on. */
+  --color-abyss: #1b0a16;
+  --color-abyss-2: #2b0f22;
 }
 
 @layer base {
@@ -98,6 +103,71 @@
   background: linear-gradient(90deg, transparent, var(--color-gold-400) 20%, var(--color-gold-500) 50%, var(--color-gold-400) 80%, transparent);
 }
 
+/*
+ * The dark bands.
+ *
+ * The page used to run cream from the masthead to the footer, and a shop
+ * where nothing is darker than its own paper reads as one long sheet: no
+ * edge anywhere tells the eye that a new thing has started. These grounds
+ * exist to be laid between the light sections so the page has a pulse.
+ *
+ * They are warm, not neutral. A grey band under gold type turns the gold
+ * muddy; these keep plum and indigo underneath it so the gold stays lit.
+ */
+
+/* the workhorse: a deep plum band for a shelf, a strip, a call to action */
+.field-deep {
+  position: relative;
+  background:
+    radial-gradient(1000px 560px at 18% 0%, #7a1f5a 0%, transparent 58%),
+    radial-gradient(820px 560px at 88% 100%, #4b2f8f 0%, transparent 62%),
+    linear-gradient(168deg, #4a0b35 0%, #330522 54%, #44092f 100%);
+  color: var(--color-cream);
+}
+
+/* darker still, for the footer and the masthead strip */
+.field-abyss {
+  background:
+    radial-gradient(900px 500px at 50% 0%, #43062f 0%, transparent 64%),
+    linear-gradient(176deg, #1b0a16 0%, #2b0f22 60%, #1b0a16 100%);
+  color: var(--color-cream);
+}
+
+/*
+ * A fine gold hairline across the top of a dark band, so the join between
+ * light and dark is a deliberate edge rather than a raw colour change.
+ */
+.band-edge {
+  border-top: 1px solid rgba(196, 154, 63, .32);
+  border-bottom: 1px solid rgba(196, 154, 63, .32);
+}
+
+/* a grain over the dark grounds — flat colour at this size looks like a
+   screenshot of a colour, not a surface */
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .22;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+}
+
+/* ───────────────────────────── cards on dark ────────────────────────────── */
+
+/*
+ * A product card standing on a dark band. The photograph keeps its cream
+ * mount — a cut-out poshak on plum loses its own edge — but everything
+ * around it inverts.
+ */
+.card-on-dark {
+  background: rgba(255, 250, 245, .055);
+  border: 1px solid rgba(236, 215, 164, .18);
+  backdrop-filter: blur(2px);
+}
+.card-on-dark:hover { border-color: rgba(236, 215, 164, .42); }
+
 /* ───────────────────────────────── buttons ──────────────────────────────── */
 
 .btn-gold {
@@ -116,6 +186,28 @@
 }
 .btn-gold:hover::after { transform: translateX(120%); }
 .btn-gold:hover { filter: brightness(1.05); }
+
+/*
+ * The dark button. btn-gold was the only emphatic control on the site, so
+ * every page shouted in the same voice; this one carries the secondary
+ * action, and on a gold-lit band it is the primary.
+ */
+.btn-plum {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #5c1043 0%, #43062f 52%, #2b0f22 100%);
+  color: var(--color-cream);
+  box-shadow: 0 16px 34px -16px rgba(43, 6, 31, .85), inset 0 1px 0 rgba(255, 255, 255, .12);
+}
+.btn-plum::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 34%, rgba(236, 215, 164, .22) 50%, transparent 66%);
+  transform: translateX(-120%);
+  transition: transform .9s cubic-bezier(.22, .8, .25, 1);
+}
+.btn-plum:hover::after { transform: translateX(120%); }
 
 /* ───────────────────────────────── motion ───────────────────────────────── */
 
@@ -216,6 +308,15 @@
 /* ───────────────────────────────── cards ────────────────────────────────── */
 
 .card-lift { transition: transform .6s cubic-bezier(.22, .8, .25, 1); }
+/*
+ * The cards had no border and a shadow that only appeared on hover, so a
+ * grid of them read as photographs floating on the page rather than as
+ * objects sitting on it.
+ */
+.card-edge {
+  border: 1px solid var(--color-line);
+  box-shadow: 0 2px 4px -2px rgba(39, 18, 31, .10), 0 12px 28px -22px rgba(39, 18, 31, .45);
+}
 .card-lift:hover { transform: translateY(-10px); }
 
 /* a soft coloured aura that blooms behind a product on hover */

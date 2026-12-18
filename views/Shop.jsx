@@ -1,12 +1,13 @@
 'use client'
 
+import Link from 'next/link'
 import { useQueryParams } from '@/lib/useQueryParams'
 import { useMemo, useState } from 'react'
 import ProductCard from '@/components/ProductCard'
 import { Button } from '@/components/ui'
 import { CATEGORIES, COLOURS, OCCASIONS, SIZES } from '@/data/catalog'
 import { useStore } from '@/store/StoreContext'
-import { Bokeh, Petals, Scallop } from '@/components/Motifs'
+import { Bokeh } from '@/components/Motifs'
 import Reveal from '@/components/Reveal'
 
 export default function Shop() {
@@ -19,6 +20,7 @@ export default function Shop() {
   const colour = params.get('colour') || ''
   const occasion = params.get('occasion') || ''
   const sort = params.get('sort') || 'featured'
+  const inStock = params.get('stock') === 'in'
   const maxPrice = Number(params.get('max') || 3000)
 
   const set = (key, value) => {
@@ -34,13 +36,25 @@ export default function Shop() {
       (!size || p.sizes.includes(size)) &&
       (!colour || p.colours.includes(colour)) &&
       (!occasion || p.occasion.includes(occasion)) &&
+      (!inStock || p.stock > 0) &&
       p.price <= maxPrice
     )
     if (sort === 'low') list = [...list].sort((a, b) => a.price - b.price)
     if (sort === 'high') list = [...list].sort((a, b) => b.price - a.price)
     if (sort === 'new') list = [...list].sort((a, b) => (b.tag === 'New') - (a.tag === 'New'))
-    return list
-  }, [products, category, size, colour, occasion, sort, maxPrice])
+    if (sort === 'rating') {
+      list = [...list].sort((a, b) =>
+        (b.rating?.average ?? 0) - (a.rating?.average ?? 0)
+        || (b.rating?.count ?? 0) - (a.rating?.count ?? 0))
+    }
+
+    /*
+     * Whatever the order, nothing out of stock stands in front of something
+     * that can be bought. A grid that opens on four sold-out pieces reads as
+     * a shop with nothing in it.
+     */
+    return [...list].sort((a, b) => (a.stock > 0 ? 0 : 1) - (b.stock > 0 ? 0 : 1))
+  }, [products, category, size, colour, occasion, sort, maxPrice, inStock])
 
   /**
    * Only the colours something is actually made in. The vocabulary carries
@@ -52,25 +66,36 @@ export default function Shop() {
     return Object.entries(COLOURS).filter(([k]) => stocked.has(k))
   }, [products])
 
-  const activeCount = ['category', 'size', 'colour', 'occasion'].filter(k => params.get(k)).length
+  const activeCount = ['category', 'size', 'colour', 'occasion', 'stock'].filter(k => params.get(k)).length
 
   return (
     <>
-      <header className="field-lilac relative overflow-hidden border-b border-gold-500/20">
-        <Bokeh count={8} />
-        <Petals count={7} />
+      {/* One of the dark bands. The shop used to open on pale lilac above a
+          pale grid, so the heading and the goods ran together. */}
+      <header className="field-deep grain relative overflow-hidden border-b border-gold-500/30">
+        <Bokeh count={6} tone="bg-gold-400/40" />
         <div className="relative mx-auto max-w-[88rem] px-5 py-16 lg:px-10">
-          <p className="eyebrow text-gold-700">Shop</p>
-          <h1 className="mt-3 font-display text-[2.4rem] text-plum-800 sm:text-[3rem]">
+          <p className="eyebrow text-gold-400">Shop</p>
+          <h1 className="mt-3 font-display text-[2.4rem] text-cream sm:text-[3rem]">
             {category ? CATEGORIES.find(c => c.slug === category)?.name : 'Explore our collection'}
           </h1>
-          <p className="mt-3 max-w-xl text-[0.98rem] text-ink/75">
+          <p className="mt-3 max-w-xl text-[0.98rem] leading-relaxed text-cream/70">
             {category
               ? CATEGORIES.find(c => c.slug === category)?.blurb
               : 'Beautiful traditional adornments for Laddu Gopal Ji, from sparkling mukuts to elegant accessories.'}
           </p>
+
+          {/* The categories again, where someone who has landed on one can
+              step sideways without going back to the menu. */}
+          <div className="no-scrollbar mt-8 flex gap-2.5 overflow-x-auto pb-1">
+            <CategoryChip href="/shop" active={!category}>Everything</CategoryChip>
+            {CATEGORIES.map(c => (
+              <CategoryChip key={c.slug} href={`/shop?category=${c.slug}`} active={category === c.slug}>
+                {c.name}
+              </CategoryChip>
+            ))}
+          </div>
         </div>
-        <Scallop className="relative -mb-px block h-6 w-full" fill="#fffaf5" />
       </header>
 
       <div className="mx-auto grid max-w-[88rem] gap-10 px-5 py-12 lg:grid-cols-[16rem_1fr] lg:px-10">
@@ -81,6 +106,12 @@ export default function Shop() {
 
         <aside className={`${open ? 'block' : 'hidden'} lg:block`}>
           <div className="space-y-9 lg:sticky lg:top-28">
+            <Filter title="Availability">
+              <Check active={inStock} onClick={() => set('stock', inStock ? '' : 'in')}>
+                In stock only
+              </Check>
+            </Filter>
+
             <Filter title="Category">
               {CATEGORIES.map(c => (
                 <Check key={c.slug} active={category === c.slug} onClick={() => set('category', c.slug)}>{c.name}</Check>
@@ -142,6 +173,7 @@ export default function Shop() {
                 <option value="new">New arrivals</option>
                 <option value="low">Price: low to high</option>
                 <option value="high">Price: high to low</option>
+                <option value="rating">Best rated</option>
               </select>
             </label>
           </div>
@@ -191,5 +223,17 @@ function Check({ active, onClick, children }) {
       </span>
       {children}
     </button>
+  )
+}
+
+function CategoryChip({ href, active, children }) {
+  return (
+    <Link href={href}
+      className={`shrink-0 whitespace-nowrap rounded-full border px-5 py-2 text-[0.82rem] transition ${
+        active
+          ? 'border-gold-400 bg-gold-400/15 text-gold-200'
+          : 'border-gold-200/25 text-cream/75 hover:border-gold-400/60 hover:text-cream'}`}>
+      {children}
+    </Link>
   )
 }

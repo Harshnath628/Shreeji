@@ -81,6 +81,7 @@ model Product {
   category     Category?      @relation(fields: [categorySlug], references: [slug], onDelete: SetNull)
   images       ProductImage[]
   variants     Variant[]
+  reviews      Review[]
   createdAt    DateTime       @default(now())
   updatedAt    DateTime       @updatedAt
 
@@ -154,6 +155,13 @@ model Order {
   number String      @unique
   status OrderStatus @default(PENDING)
 
+  /// Nullable on purpose. Checkout stays open to guests, and an order placed
+  /// before the customer ever made an account must not become unreachable.
+  /// It is filled in at checkout when someone is signed in, and can be
+  /// claimed afterwards by whoever proves the phone number on it.
+  customerId String?
+  customer   Customer? @relation(fields: [customerId], references: [id], onDelete: SetNull)
+
   customerName String
   email        String?
   phone        String
@@ -193,6 +201,7 @@ model Order {
 
   @@index([status, placedAt])
   @@index([phone])
+  @@index([customerId, placedAt])
 }
 
 /// A snapshot. Everything a receipt needs is copied in, so the record stays
@@ -263,6 +272,124 @@ model Session {
   userAgent String?
 
   @@index([userId])
+}
+
+// ---------------------------------------------------------------- customers
+
+/// A customer account. Optional throughout: the shop takes guest orders and
+/// always will, because an account must never stand between someone and a
+/// purchase. The account only adds a place to see what you bought before.
+///
+/// The phone number is the identity, not the email. It is what the courier
+/// uses, what the client asks for on the phone, and the one thing every
+/// customer here reliably has.
+model Customer {
+  id           String  @id @default(cuid())
+  phone        String  @unique
+  email        String? @unique
+  name         String
+  passwordHash String
+
+  active      Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  lastLoginAt DateTime?
+
+  addresses Address[]
+  sessions  CustomerSession[]
+  orders    Order[]
+  reviews   Review[]
+
+  @@index([createdAt])
+}
+
+/// Server-side, for the same reason the admin sessions are: signing out has
+/// to actually sign you out, on every device if need be.
+model CustomerSession {
+  id         String   @id @default(cuid())
+  tokenHash  String   @unique
+  customerId String
+  customer   Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  ip         String?
+  userAgent  String?
+
+  @@index([customerId])
+}
+
+/// A saved delivery address. Copied into the order at checkout rather than
+/// referenced, so editing it later does not rewrite where a parcel was sent.
+model Address {
+  id         String   @id @default(cuid())
+  customerId String
+  customer   Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+
+  label        String? // Home, Office
+  fullName     String
+  phone        String
+  addressLine1 String
+  addressLine2 String?
+  landmark     String?
+  city         String
+  state        String
+  pincode      String
+  country      String  @default("India")
+
+  isDefault Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([customerId])
+}
+
+// ------------------------------------------------------------------ reviews
+
+enum ReviewStatus {
+  PENDING
+  PUBLISHED
+  REJECTED
+}
+
+/// What a customer thought of a piece.
+///
+/// Every review arrives PENDING and is published by hand. An open review form
+/// on a public shop is a spam target within days, and a star rating is a claim
+/// the shop makes to every future buyer — so nothing appears until the client
+/// has read it.
+///
+/// "verified" is set only when the reviewer has an order containing the
+/// product. It is the difference between an opinion and a receipt.
+model Review {
+  id        String  @id @default(cuid())
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  /// Null for a review left by someone without an account.
+  customerId String?
+  customer   Customer? @relation(fields: [customerId], references: [id], onDelete: SetNull)
+
+  authorName String
+  /// Kept for the client to reply, never shown on the site.
+  email      String?
+  phone      String?
+
+  rating Int /// 1 to 5
+  title  String?
+  body   String
+
+  status   ReviewStatus @default(PENDING)
+  verified Boolean      @default(false)
+
+  /// The client answering a review, shown beneath it.
+  reply     String?
+  repliedAt DateTime?
+
+  createdAt   DateTime  @default(now())
+  publishedAt DateTime?
+
+  @@index([productId, status, createdAt])
+  @@index([status, createdAt])
 }
 
 // ----------------------------------------------------------------- settings

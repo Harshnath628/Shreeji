@@ -8,28 +8,171 @@ import {
 } from '@/components/Motifs'
 import Reveal, { useParallax } from '@/components/Reveal'
 import ProductCard from '@/components/ProductCard'
-import { CATEGORIES, COLOURS, OCCASIONS, REVIEWS, SIZES } from '@/data/catalog'
+import { CATEGORIES, COLOURS, OCCASIONS, SIZES } from '@/data/catalog'
 import { useStore } from '@/store/StoreContext'
 import Photo from '@/components/Photo'
+import RatingStars from '@/components/reviews/Stars'
 
-export default function Home() {
+/**
+ * `reviews` and `rating` come from the server, because they live in the
+ * database and this view runs in the browser. Both are empty until real
+ * customers have written something and the client has published it; the
+ * sections that show them simply do not render until then.
+ */
+export default function Home({ reviews = [], rating = null }) {
   const { products } = useStore()
   const featured = products.slice(0, 4)
+  const poshak = products.filter(p => p.category === 'poshak').slice(0, 4)
 
   return (
     <>
       <Hero />
       <Ribbon />
+      <CategoryStrip rating={rating} products={products} />
       <Assurance />
       <ShopBySize />
       <Featured products={featured} />
+      <SizeChartBanner />
+      {poshak.length > 0 && (
+        <Shelf
+          eyebrow="Her own work"
+          title="Laddu Gopal Poshak"
+          intro="Velvet, mirror work and moti, in her full range of colours and in every size from 0 upward."
+          href="/shop?category=poshak"
+          products={poshak} />
+      )}
       <ColourStory />
       <Celestial />
       <Occasions />
       <Story />
-      <Reviews />
+      <Reviews reviews={reviews} rating={rating} />
       <Packing />
     </>
+  )
+}
+
+/* -------------------------------------------------------- category strip */
+/**
+ * The categories, as the first thing after the hero.
+ *
+ * Every one of them used to be behind a single "Shop" link, which meant a
+ * visitor had to already know what the shop sold before they could find it.
+ * This is the one piece of a shop's front page that reliably does work.
+ */
+function CategoryStrip({ rating, products }) {
+  /**
+   * Each tile shows the first piece actually in that category, rather than a
+   * photograph chosen by hand. A hand-picked list goes stale the moment the
+   * client adds a category or renames one, and a tile showing a haar above
+   * the word "Bansuri" is worse than a tile showing no photograph at all.
+   */
+  const art = {}
+  for (const p of products) {
+    if (p.category && !art[p.category] && p.image) art[p.category] = p.image
+  }
+
+  return (
+    <section className="field-deep grain relative border-b border-gold-500/25">
+      <div className="relative mx-auto max-w-[88rem] px-5 py-16 lg:px-10">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="eyebrow text-gold-400">Browse</p>
+            <h2 className="mt-2 font-display text-[1.9rem] text-cream sm:text-[2.3rem]">
+              What would you like to dress Him in?
+            </h2>
+          </div>
+          {rating?.count > 0 && (
+            <div className="shrink-0 sm:text-right">
+              <span className="block font-display text-[1.6rem] leading-none text-gold-200">
+                {rating.average} / 5
+              </span>
+              <span className="text-[0.8rem] text-cream/60">
+                from {rating.count} {rating.count === 1 ? 'review' : 'reviews'}
+              </span>
+            </div>
+          )}
+        </div>
+
+        <div className="no-scrollbar mt-10 flex gap-6 overflow-x-auto pb-2 sm:grid sm:grid-cols-3 sm:gap-7 sm:overflow-visible lg:grid-cols-6">
+          {CATEGORIES.map((c, i) => (
+            <Reveal key={c.slug} delay={i * 60} className="shrink-0">
+              <Link href={`/shop?category=${c.slug}`} className="group block w-28 text-center sm:w-auto">
+                <span className="relative mx-auto block aspect-square w-28 overflow-hidden rounded-full border border-gold-400/35 bg-plum-900/50 transition duration-500 group-hover:border-gold-400 group-hover:shadow-[0_0_34px_-6px_rgba(196,154,63,.55)] sm:w-full">
+                  {art[c.slug] ? (
+                    <Photo src={art[c.slug]} alt="" sizes="(min-width: 640px) 12rem, 7rem"
+                      className="object-cover transition-transform duration-[1100ms] group-hover:scale-110" />
+                  ) : (
+                    /* Nothing in stock under this heading yet. Said plainly,
+                       rather than filled with somebody else's photograph. */
+                    <span className="grid h-full w-full place-items-center px-3">
+                      <span className="block">
+                        <LotusMark className="mx-auto h-7 w-7 opacity-40" />
+                        <span className="mt-2 block text-[0.62rem] uppercase tracking-[0.14em] text-cream/40">
+                          Coming soon
+                        </span>
+                      </span>
+                    </span>
+                  )}
+                </span>
+                <span className="mt-3 block text-[0.84rem] leading-snug text-cream/85 transition group-hover:text-gold-200">
+                  {c.name}
+                </span>
+              </Link>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* ------------------------------------------------------------ a shelf */
+/**
+ * A row of pieces under a heading of its own. The page had exactly one of
+ * these; a shop needs several, because "here is everything" is not an
+ * invitation to look at anything in particular.
+ */
+function Shelf({ eyebrow, title, intro, href, products }) {
+  return (
+    <section className="field-deep grain relative border-y border-gold-500/25">
+      <div className="relative mx-auto max-w-[88rem] px-5 py-20 lg:px-10">
+        <Reveal>
+          <SectionHead tone="dark" align="left" eyebrow={eyebrow} title={title} intro={intro} />
+        </Reveal>
+        <div className="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
+          {products.map((p, i) => (
+            <Reveal key={p.id} delay={i * 85}>
+              <ProductCard product={p} onDark />
+            </Reveal>
+          ))}
+        </div>
+        <Reveal delay={150} className="mt-12">
+          <Button href={href} variant="onDark">See them all</Button>
+        </Reveal>
+      </div>
+    </section>
+  )
+}
+
+/* ------------------------------------------------------ size chart band */
+function SizeChartBanner() {
+  return (
+    <section className="field-abyss grain relative overflow-hidden">
+      <Stars />
+      <div className="relative mx-auto flex max-w-[88rem] flex-col items-center gap-7 px-5 py-16 text-center lg:flex-row lg:justify-between lg:px-10 lg:text-left">
+        <div>
+          <p className="eyebrow text-gold-400">Before you order</p>
+          <h2 className="mt-3 font-display text-[1.9rem] leading-tight text-cream sm:text-[2.3rem]">
+            Not sure of your Laddu Gopal&rsquo;s size?
+          </h2>
+          <p className="mt-3 max-w-xl text-[0.96rem] leading-relaxed text-cream/70">
+            He is measured by number, not by inches alone. Measure Him once, and every poshak,
+            mukut and haar on the site will already be the right size.
+          </p>
+        </div>
+        <Button href="/size-guide" className="shrink-0">Open the size chart</Button>
+      </div>
+    </section>
   )
 }
 
@@ -242,7 +385,7 @@ function ColourStory() {
               </Link>
             ))}
           </div>
-          <Button href="/shop?category=jewellery" className="mt-9">Shop shringar jewellery</Button>
+          <Button href="/shop?category=swagat-haar" className="mt-9">Shop shringar jewellery</Button>
         </Reveal>
       </div>
     </section>
@@ -396,32 +539,40 @@ function Story() {
 }
 
 /* ------------------------------------------------------------ reviews */
-function Reviews() {
+/**
+ * Kind words, from people who actually wrote them.
+ *
+ * This section used to show three testimonials written as copy: invented
+ * names, invented cities, invented purchases. They have been taken out. What
+ * stands here now is whatever real customers have written and the client has
+ * published, and when that is nothing, the section does not appear at all.
+ * An empty space is honest; a fabricated one is not.
+ */
+function Reviews({ reviews, rating }) {
+  if (!reviews?.length) return null
+
   return (
-    <section className="relative overflow-hidden bg-shell">
-      <Bokeh count={6} tone="bg-lilac-200" />
+    <section className="field-deep grain relative overflow-hidden">
       <div className="relative mx-auto max-w-[88rem] px-5 py-24 lg:px-10">
         <Reveal>
-          <SectionHead eyebrow="From our families" title="Kind words we keep" />
+          <SectionHead tone="dark" eyebrow="From our families" title="Kind words we keep"
+            intro={rating?.count
+              ? `${rating.average} out of 5, across ${rating.count} ${rating.count === 1 ? 'review' : 'reviews'}.`
+              : undefined} />
         </Reveal>
         <div className="mt-14 grid gap-7 md:grid-cols-3">
-          {REVIEWS.map((r, i) => (
-            <Reveal key={r.name} delay={i * 80}>
-              <figure className="relative h-full overflow-hidden rounded-[1.5rem] border border-gold-500/25 bg-cream p-8 transition duration-700 hover:shadow-[0_30px_60px_-40px_rgba(67,6,47,.6)]">
-                <FiligreeCorner className="absolute right-2 top-2 h-6 w-6 rotate-90 opacity-40" />
-                <div className="flex gap-1 text-gold-500" aria-label="5 out of 5">
-                  {Array.from({ length: 5 }).map((_, k) => (
-                    <svg key={k} viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor">
-                      <path d="m12 3 2.6 5.6 6.1.8-4.5 4.2 1.2 6L12 16.8 6.6 19.6l1.2-6L3.3 9.4l6.1-.8L12 3Z" />
-                    </svg>
-                  ))}
-                </div>
-                <blockquote className="mt-5 font-accent text-[1.22rem] leading-relaxed italic text-plum-800">
-                  “{r.text}”
+          {reviews.map((r, i) => (
+            <Reveal key={r.id} delay={i * 80}>
+              <figure className="card-on-dark relative h-full overflow-hidden rounded-[1.5rem] p-8">
+                <FiligreeCorner className="absolute right-2 top-2 h-6 w-6 rotate-90 opacity-30" />
+                <RatingStars value={r.rating} />
+                <blockquote className="mt-5 font-accent text-[1.22rem] italic leading-relaxed text-cream">
+                  &ldquo;{r.body}&rdquo;
                 </blockquote>
-                <figcaption className="mt-5 border-t border-line pt-4 text-[0.82rem] text-muted">
-                  <span className="text-plum-700">{r.name}</span> · {r.city}
-                  <span className="block text-[0.76rem]">{r.item}</span>
+                <figcaption className="mt-5 border-t border-gold-200/20 pt-4 text-[0.82rem] text-cream/60">
+                  <span className="text-gold-200">{r.authorName}</span>
+                  {r.verified && <span className="ml-2 text-[0.72rem] uppercase tracking-[0.12em] text-gold-400">Verified buyer</span>}
+                  {r.product?.title && <span className="block text-[0.76rem]">{r.product.title}</span>}
                 </figcaption>
               </figure>
             </Reveal>

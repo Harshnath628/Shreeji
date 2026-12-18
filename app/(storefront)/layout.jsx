@@ -1,6 +1,8 @@
 import CartDrawer from '@/components/CartDrawer'
 import Footer from '@/components/Footer'
 import Header from '@/components/Header'
+import InstagramStrip from '@/components/InstagramStrip'
+import WhatsAppButton from '@/components/WhatsAppButton'
 import { getSettings } from '@/lib/checkout'
 import { getStorefrontProducts } from '@/lib/products'
 import { getShop } from '@/lib/shop'
@@ -36,8 +38,10 @@ export default async function StorefrontLayout({ children }) {
 
       <Header />
       <main id="main">{children}</main>
+      <InstagramStrip />
       <Footer />
       <CartDrawer />
+      <WhatsAppButton />
     </StoreProvider>
   )
 }

@@ -9,6 +9,7 @@ import ProductCard from '@/components/ProductCard'
 import { CATEGORIES, COLOURS, SIZES } from '@/data/catalog'
 import { rupees, useStore } from '@/store/StoreContext'
 import Photo from '@/components/Photo'
+import Stars from '@/components/reviews/Stars'
 
 /**
  * `product` comes from the server, which has already read it from the
@@ -22,7 +23,7 @@ import Photo from '@/components/Photo'
  * catalogue is still used for what it is actually for, the related pieces
  * along the bottom.
  */
-export default function ProductPage({ product }) {
+export default function ProductPage({ product, reviews = null }) {
   const { products, addToCart, wishlist, toggleWish, rules } = useStore()
 
   const [colour, setColour] = useState(product?.colours[0])
@@ -97,6 +98,16 @@ export default function ProductPage({ product }) {
           <h1 className="mt-3 font-display text-[2.1rem] leading-tight text-plum-800 sm:text-[2.5rem]">
             {product.name}
           </h1>
+
+          {/* The rating, where someone deciding will actually look for it.
+              Absent entirely until real reviews have been published. */}
+          {product.rating?.count > 0 && (
+            <a href="#reviews" className="mt-3 inline-flex items-center gap-2.5 text-[0.86rem] text-muted transition hover:text-plum-700">
+              <Stars value={product.rating.average} />
+              <span>{product.rating.average} · {product.rating.count} {product.rating.count === 1 ? 'review' : 'reviews'}</span>
+            </a>
+          )}
+
           <p className="mt-4 text-[1rem] leading-relaxed text-ink/80">{product.blurb}</p>
 
           <div className="mt-6 flex items-baseline gap-3">
@@ -119,7 +130,7 @@ export default function ProductPage({ product }) {
           </Field>
 
           <Field label="Laddu Gopal size"
-            aside={<Link href="/contact" className="text-[0.76rem] text-plum-700 underline underline-offset-4">Size guide</Link>}>
+            aside={<Link href="/size-guide" className="text-[0.76rem] text-plum-700 underline underline-offset-4">Size guide</Link>}>
             <div className="flex flex-wrap gap-2.5">
               {product.sizes.map(s => {
                 const meta = SIZES.find(x => x.id === s)
@@ -180,7 +191,11 @@ export default function ProductPage({ product }) {
         </div>
       </div>
 
-      <section className="field-cream relative mt-16 overflow-hidden border-t border-gold-500/20">
+      {/* Rendered on the server and handed down, because the reviews come
+          from the database and this view runs in the browser. */}
+      {reviews}
+
+      <section className="field-cream relative overflow-hidden border-t border-gold-500/20">
         <Bokeh count={5} tone="bg-lilac-200" />
         <div className="relative mx-auto max-w-[88rem] px-5 py-20 lg:px-10">
           <Reveal>

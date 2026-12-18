@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation'
 import ProductPage from '@/views/ProductPage'
+import ReviewSection from '@/components/reviews/ReviewSection'
 import { getProduct, getProductHandles } from '@/lib/products'
 import { getSettings } from '@/lib/checkout'
 import { JsonLd, breadcrumbJsonLd } from '@/lib/seo'
@@ -52,9 +53,10 @@ export default async function Page({ params }) {
    * are taken from the published policies rather than written here twice, so
    * the markup cannot drift away from what the pages say.
    *
-   * There is deliberately no aggregateRating. The reviews on the site are
-   * illustrative copy, not collected from customers, and claiming a star
-   * rating a shop has not earned is exactly what a manual penalty is for.
+   * aggregateRating is written only when real, published reviews exist. The
+   * figure comes from the reviews table, never from a number typed in by
+   * hand: a star rating a shop has not earned is exactly what a manual
+   * penalty is for.
    */
   const freeAbove = (settings['shipping.freeAbovePaise'] ?? 0) / 100
   const flatRate = (settings['shipping.flatRatePaise'] ?? 0) / 100
@@ -85,6 +87,17 @@ export default async function Page({ params }) {
     ...(category ? { category: category.name } : {}),
     brand: { '@type': 'Brand', name: 'Shri Ji Collection' },
     ...(colourNames.length ? { color: colourNames.join(', ') } : {}),
+    ...(product.rating?.count
+      ? {
+        aggregateRating: {
+          '@type': 'AggregateRating',
+          ratingValue: product.rating.average,
+          reviewCount: product.rating.count,
+          bestRating: 5,
+          worstRating: 1,
+        },
+      }
+      : {}),
     offers: {
       '@type': 'Offer',
       url,
@@ -166,7 +179,8 @@ export default async function Page({ params }) {
       />
       <JsonLd data={productJsonLd} />
       <JsonLd data={breadcrumbJsonLd(trail)} />
-      <ProductPage product={product} />
+      <ProductPage product={product}
+        reviews={<ReviewSection productId={product.dbId} productHandle={product.id} />} />
     </>
   )
 }

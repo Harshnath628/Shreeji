@@ -386,8 +386,13 @@ export const PRODUCTS = [
   },
 ]
 
-export const REVIEWS = [
-  { name: 'Meera J.', city: 'Pune', text: 'The poshak fit my Laddu Gopal perfectly and the pearl work is far finer than the photos show. Packed with so much care.', item: 'Rani Pink Velvet Poshak' },
-  { name: 'Anuradha S.', city: 'Jaipur', text: 'Ordered the hamper for my daughter-in-law\u2019s griha pravesh. She cried when she opened it. That says everything.', item: 'Shringar Seva Hamper' },
-  { name: 'Ritu K.', city: 'Edison, NJ', text: 'Shipped to the US without a single bead out of place. Finally a shop that understands how we do seva abroad.', item: 'Three-Layer Moti Haar' },
-]
+/*
+ * The testimonials that used to live here have been removed.
+ *
+ * They were copy: three invented customers, with invented cities and
+ * invented purchases, written to fill the space while the shop was being
+ * built. Now that the site collects real reviews and the client publishes
+ * them by hand, the homepage shows those instead, and shows nothing at all
+ * until there are some. A shop that quotes people who do not exist is
+ * lying to the people who do.
+ */

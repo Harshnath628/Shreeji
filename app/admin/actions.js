@@ -6,6 +6,7 @@ import { z } from 'zod'
 import { requireAdmin, signIn, signOut } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { PRODUCTS_TAG } from '@/lib/products'
+import { REVIEWS_TAG } from '@/lib/reviews'
 import { RULE_FIELDS, SHOP_FIELDS, SHOP_TAG } from '@/lib/shop'
 import { SETTINGS_TAG } from '@/lib/checkout'
 import { toPaise } from '@/lib/money'
@@ -301,4 +302,69 @@ export async function saveShopDetailsAction(_prev, formData) {
   revalidateTag(SHOP_TAG)
   revalidateTag(SETTINGS_TAG)
   return { ok: true }
+}
+
+// ------------------------------------------------------------------ reviews
+
+/**
+ * Publishing, hiding or rejecting a review.
+ *
+ * Both tags are cleared, not just the reviews one: the stars on a product
+ * card are folded into the catalogue so a shop grid needs one query rather
+ * than thirty, which means publishing a review changes the catalogue too.
+ */
+export async function setReviewStatusAction(formData) {
+  await requireAdmin()
+  const id = String(formData.get('id') || '')
+  const status = String(formData.get('status') || '')
+  if (!id || !['PENDING', 'PUBLISHED', 'REJECTED'].includes(status)) return
+
+  const current = await prisma.review.findUnique({
+    where: { id },
+    select: { publishedAt: true },
+  })
+  if (!current) return
+
+  await prisma.review.update({
+    where: { id },
+    data: {
+      status,
+      // Stamped the first time it goes up and never again, so a review that
+      // is hidden and later restored keeps its original date instead of
+      // jumping to the top of the list as if it were new.
+      ...(status === 'PUBLISHED' && !current.publishedAt ? { publishedAt: new Date() } : {}),
+    },
+  })
+
+  revalidateTag(REVIEWS_TAG)
+  revalidateTag(PRODUCTS_TAG)
+  revalidatePath('/admin/reviews')
+}
+
+export async function replyToReviewAction(_prev, formData) {
+  await requireAdmin()
+  const id = String(formData.get('id') || '')
+  const reply = String(formData.get('reply') || '').trim()
+  if (!id) return { error: 'Which review?' }
+
+  await prisma.review.update({
+    where: { id },
+    data: reply
+      ? { reply, repliedAt: new Date() }
+      : { reply: null, repliedAt: null },
+  })
+
+  revalidateTag(REVIEWS_TAG)
+  revalidatePath('/admin/reviews')
+  return { ok: true }
+}
+
+export async function deleteReviewAction(formData) {
+  await requireAdmin()
+  const id = String(formData.get('id') || '')
+  if (!id) return
+  await prisma.review.delete({ where: { id } })
+  revalidateTag(REVIEWS_TAG)
+  revalidateTag(PRODUCTS_TAG)
+  revalidatePath('/admin/reviews')
 }

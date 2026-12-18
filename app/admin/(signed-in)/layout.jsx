@@ -7,6 +7,7 @@ const NAV = [
   { href: '/admin/products', label: 'Items' },
   { href: '/admin/orders', label: 'Orders' },
   { href: '/admin/messages', label: 'Messages' },
+  { href: '/admin/reviews', label: 'Reviews' },
   { href: '/admin/subscribers', label: 'List' },
   { href: '/admin/settings', label: 'Shop details' },
 ]
