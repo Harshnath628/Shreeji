@@ -42,6 +42,16 @@ export default function Shop() {
     return list
   }, [products, category, size, colour, occasion, sort, maxPrice])
 
+  /**
+   * Only the colours something is actually made in. The vocabulary carries
+   * every colour the shop has ever used, so drawing all of them hands the
+   * customer swatches that lead to an empty page.
+   */
+  const palette = useMemo(() => {
+    const stocked = new Set(products.flatMap(p => p.colours ?? []))
+    return Object.entries(COLOURS).filter(([k]) => stocked.has(k))
+  }, [products])
+
   const activeCount = ['category', 'size', 'colour', 'occasion'].filter(k => params.get(k)).length
 
   return (
@@ -91,7 +101,7 @@ export default function Shop() {
 
             <Filter title="Colour">
               <div className="flex flex-wrap gap-2.5">
-                {Object.entries(COLOURS).map(([k, c]) => (
+                {palette.map(([k, c]) => (
                   <button key={k} onClick={() => set('colour', k)} title={c.label} aria-label={c.label}
                     className={`h-7 w-7 rounded-full border border-black/10 transition ${
                       colour === k ? 'ring-1 ring-gold-500 ring-offset-2 ring-offset-shell' : 'hover:scale-110'}`}
