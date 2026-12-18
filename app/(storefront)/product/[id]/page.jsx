@@ -4,7 +4,7 @@ import { getProduct, getProductHandles } from '@/lib/products'
 import { getSettings } from '@/lib/checkout'
 import { JsonLd, breadcrumbJsonLd } from '@/lib/seo'
 import { SITE_URL } from '@/lib/site'
-import { CATEGORIES } from '@/data/catalog'
+import { CATEGORIES, COLOURS } from '@/data/catalog'
 
 // Pre-render every product at build time, and keep serving them from cache
 // until something changes. This is what makes product pages fast and
@@ -26,7 +26,6 @@ export async function generateMetadata({ params }) {
     description: product.blurb,
     alternates: { canonical: `/product/${product.id}` },
     openGraph: {
-      type: 'website',
       title: product.name,
       description: product.blurb,
       // An absolute address, because a share is read by someone else's
@@ -60,6 +59,20 @@ export default async function Page({ params }) {
   const freeAbove = (settings['shipping.freeAbovePaise'] ?? 0) / 100
   const flatRate = (settings['shipping.flatRatePaise'] ?? 0) / 100
 
+  // The colours this piece is actually made in, in words rather than slugs.
+  const colourNames = (product.colours ?? [])
+    .map(c => COLOURS[c]?.label)
+    .filter(Boolean)
+
+  /**
+   * Google drops the price from a result once priceValidUntil has passed,
+   * so a fixed date would quietly stop the rich result a year from now.
+   * This rolls forward with the page, which is re-rendered on a timer.
+   */
+  const priceValidUntil = new Date(Date.now() + 365 * 864e5)
+    .toISOString()
+    .slice(0, 10)
+
   const productJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Product',
@@ -71,11 +84,13 @@ export default async function Page({ params }) {
     url,
     ...(category ? { category: category.name } : {}),
     brand: { '@type': 'Brand', name: 'Shreeji Collection' },
+    ...(colourNames.length ? { color: colourNames.join(', ') } : {}),
     offers: {
       '@type': 'Offer',
       url,
       price: product.price.toFixed(2),
       priceCurrency: 'INR',
+      priceValidUntil,
       itemCondition: 'https://schema.org/NewCondition',
       availability: product.stock > 0
         ? 'https://schema.org/InStock'
@@ -136,6 +151,19 @@ export default async function Page({ params }) {
 
   return (
     <>
+      {/*
+        Open Graph calls this a product, not a page about one, so a share in
+        WhatsApp or Messenger draws a product card. It is written here rather
+        than in generateMetadata because Next's metadata API only accepts its
+        own list of og:type values and refuses this one.
+      */}
+      <meta property="og:type" content="product" />
+      <meta property="product:price:amount" content={product.price.toFixed(2)} />
+      <meta property="product:price:currency" content="INR" />
+      <meta
+        property="product:availability"
+        content={product.stock > 0 ? 'in stock' : 'out of stock'}
+      />
       <JsonLd data={productJsonLd} />
       <JsonLd data={breadcrumbJsonLd(trail)} />
       <ProductPage product={product} />

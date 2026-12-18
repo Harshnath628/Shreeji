@@ -14,7 +14,7 @@ export default function About() {
         <div className="relative mx-auto max-w-3xl px-5 py-28 text-center">
           <p className="eyebrow text-gold-700">Our story</p>
           <h1 className="mt-5 font-display text-[2.7rem] leading-tight text-plum-800 sm:text-[3.4rem]">
-            It began with one<br /><span className="shimmer-gold">Laddu Gopal</span> at home.
+            It began with one{' '}<br /><span className="shimmer-gold">Laddu Gopal</span> at home.
           </h1>
           <p className="mt-7 font-accent text-[1.45rem] italic text-plum-700">
             Seva bhi, Shraddha bhi, Sundar Shringar bhi.
