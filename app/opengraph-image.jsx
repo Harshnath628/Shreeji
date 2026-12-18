@@ -13,7 +13,7 @@ import { ImageResponse } from 'next/og'
  * It is generated once at build time and served as a static file, so this
  * costs nothing per request.
  */
-export const alt = 'Shreeji Collection — Laddu Gopal poshak, mukut and shringar'
+export const alt = 'Shri Ji Collection — Laddu Gopal poshak, mukut and shringar'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -45,7 +45,7 @@ export default async function Image() {
           <img src={logoSrc} width={168} height={158} alt="" />
 
           <div style={{ marginTop: 30, fontSize: 70, letterSpacing: -1, display: 'flex' }}>
-            Shreeji Collection
+            Shri Ji Collection
           </div>
 
           <div style={{

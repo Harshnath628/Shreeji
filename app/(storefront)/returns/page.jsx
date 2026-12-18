@@ -1,72 +1,91 @@
+import Link from 'next/link'
 import { PolicyPage, H, P, UL, LI, OL, Pending } from '@/components/policy/Prose'
 import { getShop } from '@/lib/shop'
 
 export const metadata = {
-  title: 'Returns and exchange',
-  description: 'When Shreeji Collection will replace or refund an order, and how to arrange it.',
+  title: 'Refund policy',
+  description: 'When Shri Ji Collection refunds an order, the opening video we need as proof, and how to raise a claim.',
   alternates: { canonical: '/returns' },
 }
 
 export default async function Page() {
   const shop = await getShop()
-  const reach = [shop['shop.whatsapp'], shop['shop.email']].filter(Boolean).join(' or ')
 
   return (
     <PolicyPage
-      title="Returns and exchange"
-      lede="Every piece is checked before it is packed. If something is not right, we would much rather fix it than argue about it.">
-      <H>Tell us within 48 hours</H>
+      title="Refund policy"
+      lede="We take care that every order reaches you in the best possible condition. If something arrives defective, here is how we put it right.">
+      <H>What this policy covers</H>
       <P>
-        If something is wrong with your order, tell us within 48 hours of delivery and send
-        photographs{reach ? <> to {reach}</> : <> through the contact page</>}. Photographs settle
-        almost every question immediately, so please send them with your first message.
+        Refunds are considered where the product delivered to you is defective or damaged. If what
+        arrived is simply the wrong item — a different colour, size or design from the one you
+        ordered — that is an exchange rather than a refund, and our{' '}
+        <Link href="/exchange" className="text-plum-700 underline">exchange policy</Link> covers it.
       </P>
 
-      <H>We will replace or refund</H>
-      <UL>
-        <LI>An item that arrived damaged, or with a fault in the making</LI>
-        <LI>The wrong item, or the wrong size, sent by us</LI>
-        <LI>An item missing from the parcel</LI>
-      </UL>
+      <H>When to tell us</H>
+      <P>
+        Please raise a refund request within <strong className="font-medium text-plum-800">7 days
+        of delivery</strong>. After that we may not be able to take the claim up with the courier
+        on your behalf, though your statutory rights are unaffected.
+      </P>
 
-      <H>We cannot take back</H>
-      <UL>
-        <LI>An item that has been used, or whose packing has been opened, where there is nothing wrong with it</LI>
-        <LI>A size chosen incorrectly, where the size we sent is the size you ordered — please measure and check the size guide first</LI>
-        <LI>Small differences in colour between the photograph and the item. Screens vary, and cloth dyed in different lots varies a little</LI>
-        <LI>Made-to-order and customised pieces</LI>
-        <LI>Anything raised more than 7 days after delivery</LI>
-      </UL>
-
-      <H>How a return works</H>
+      <H>Conditions for a refund</H>
+      <P>A refund request will be considered when all of the following are true:</P>
       <OL>
-        <li className="text-[0.97rem] leading-[1.7] text-ink/80">Message us with your order number and photographs.</li>
-        <li className="text-[0.97rem] leading-[1.7] text-ink/80">We reply within 24 hours and either arrange a pickup or ask you to post it back.</li>
-        <li className="text-[0.97rem] leading-[1.7] text-ink/80">Send the item unused, in its original packing, with every part included.</li>
-        <li className="text-[0.97rem] leading-[1.7] text-ink/80">Once it reaches us and has been checked, we refund you or send the replacement.</li>
+        <LI>The product received is defective or damaged.</LI>
+        <LI>A complete, uninterrupted parcel-opening video is provided as proof.</LI>
+        <LI>The defective part of the product is clearly visible in that video.</LI>
+        <LI>The original product and its packaging have been kept for verification.</LI>
       </OL>
 
-      <H>Refunds</H>
+      <H>About the opening video</H>
       <P>
-        Refunds are made within 5 to 7 working days of the item reaching us. For an order paid by
-        cash on delivery we refund by UPI or bank transfer to an account you give us. Delivery
-        charges are refunded only where the fault was ours.
+        This is the part customers most often miss, so please read it before you open your parcel.
+      </P>
+      <UL>
+        <LI>Start filming <strong className="font-medium text-plum-800">before</strong> the parcel is opened — the sealed packet should be visible at the start.</LI>
+        <LI>Film the whole opening in one take, without pausing or cutting.</LI>
+        <LI>Show the packaging, the opening itself, and then the defect clearly and close up.</LI>
+        <LI>A request without this video may not be eligible for a refund.</LI>
+      </UL>
+      <P>
+        We ask for this because once a parcel has been opened off-camera there is no way for us or
+        the courier to tell where the damage happened. The video protects you as much as it does us.
       </P>
 
-      <H>Cancelling an order</H>
+      <H>What to send us</H>
+      <UL>
+        <LI>Your order ID.</LI>
+        <LI>The parcel-opening video.</LI>
+        <LI>A short note saying what is wrong.</LI>
+      </UL>
+
+      <H>How a claim is handled</H>
       <P>
-        You can cancel at no cost any time before the order is dispatched — tell us as soon as you
-        can. Once it has been dispatched it cannot be cancelled, and the returns process above
-        applies instead.
+        Every claim is reviewed and verified by us personally. Once the complaint and the video have
+        been reviewed and approved, we will contact you about the refund method and tell you how
+        long it will take to reach you.
       </P>
 
-      <H>A request</H>
+      <H>What is not covered</H>
       <P>
-        These are pieces for seva, and we pack them as carefully as we would pack our own. If
-        something has gone wrong, please talk to us before anything else. We have never wanted a
-        customer to feel they were fighting a rule.
+        Refunds are not offered for a change of mind or personal preference. Slight variation in
+        colour between the photograph and the piece in your hands is normal — fabric, lighting and
+        screens all differ — and is not a defect on its own.
       </P>
-      {!reach && <P><Pending what="A direct WhatsApp number and email for returns" /></P>}
+
+      <H>Raising a claim</H>
+      <P>
+        {shop['shop.email'] || shop['shop.phone']
+          ? <>Contact us on {[shop['shop.phone'], shop['shop.email']].filter(Boolean).join(' or ')} within 7 days of delivery.</>
+          : <>Use the <Link href="/contact" className="text-plum-700 underline">contact page</Link> within 7 days of delivery. <Pending what="A direct WhatsApp number and email" /></>}
+      </P>
+
+      <P>
+        All of this is subject to applicable consumer protection law, and nothing here takes away
+        your statutory rights.
+      </P>
     </PolicyPage>
   )
 }

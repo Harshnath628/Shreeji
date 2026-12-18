@@ -20,7 +20,7 @@ export default async function SignedInLayout({ children }) {
       <header className="border-b border-line bg-shell">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-3 px-5 py-4">
           <Link href="/admin" className="shrink-0">
-            <img src="/images/logo-mark.png" alt="Shreeji Collection" className="h-10 w-auto" />
+            <img src="/images/logo-mark.png" alt="Shri Ji Collection" className="h-10 w-auto" />
           </Link>
           <nav className="flex items-center gap-5">
             {NAV.map(n => (

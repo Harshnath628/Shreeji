@@ -83,7 +83,7 @@ export default async function Page({ params }) {
     sku: product.id,
     url,
     ...(category ? { category: category.name } : {}),
-    brand: { '@type': 'Brand', name: 'Shreeji Collection' },
+    brand: { '@type': 'Brand', name: 'Shri Ji Collection' },
     ...(colourNames.length ? { color: colourNames.join(', ') } : {}),
     offers: {
       '@type': 'Offer',

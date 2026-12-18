@@ -39,13 +39,19 @@ export const COLOURS = {
   multi:     { label: 'Multicolour', hex: 'conic-gradient(#d62828, #f5a623, #8cc63f, #35b6d8, #2b2e8c, #d6176b, #d62828)' },
 }
 
+/**
+ * The client's own shop structure, taken from her site copy. Her list runs
+ * mukut, pagdi, bansuri, mor pankhi and swagat haar; poshak is first because
+ * it is what she actually sells most of and what her homepage leads with,
+ * even though her category list only mentions it in passing.
+ */
 export const CATEGORIES = [
-  { slug: 'poshak',     name: 'Poshak',            blurb: 'Velvet, silk and zari dresses for daily and festive seva.' },
-  { slug: 'mukut',      name: 'Mukut & Pagdi',     blurb: 'Crowns, turbans and kalgi finished with kundan and pearl.' },
-  { slug: 'jewellery',  name: 'Shringar Jewellery', blurb: 'Haar, bangles, kamarband and bansuri sets.' },
-  { slug: 'bedding',    name: 'Bedding & Jhula',   blurb: 'Gaddi, takiya, chaadar and swings for Thakur Ji.' },
-  { slug: 'essentials', name: 'Puja Essentials',   blurb: 'Singhasan, chhatri, bansuri, mor pankh and more.' },
-  { slug: 'gifting',    name: 'Gift Hampers',      blurb: 'Ready-to-gift seva sets, beautifully packed.' },
+  { slug: 'poshak',      name: 'Laddu Gopal Poshak', blurb: 'Beautiful poshak for daily seva and festive days, in her full range of colours and sizes.' },
+  { slug: 'zarkan-mukut', name: 'Zarkan Mukut',      blurb: 'Beautifully embellished mukuts featuring intricate detailing, traditional designs and sparkling stonework.' },
+  { slug: 'mukut-pagdi', name: 'Mukut Pagdi',        blurb: "Traditional pagdis and mukuts that bring a royal touch to Laddu Gopal Ji's shringar." },
+  { slug: 'bansuri',     name: 'Bansuri',            blurb: 'Gracefully designed bansuris to complete the divine appearance of your beloved Thakur Ji.' },
+  { slug: 'mor-pankhi',  name: 'Mor Pankhi',         blurb: 'A timeless symbol of Shri Krishna, bringing a beautiful traditional touch to every shringar.' },
+  { slug: 'swagat-haar', name: 'Swagat Haar',        blurb: 'Elegant welcome garlands, thoughtfully selected to make every special occasion more beautiful.' },
 ]
 
 export const OCCASIONS = [
@@ -99,7 +105,7 @@ export const PRODUCTS = [
   {
     id: 'mkt-yellow-peacock',
     name: 'Haldi Yellow Mukut with Peacock Sequin Fan',
-    category: 'mukut',
+    category: 'zarkan-mukut',
     occasion: ['janmashtami', 'everyday'],
     price: 540, mrp: 690,
     image: IMG + 'mukut-yellow.webp',
@@ -117,7 +123,7 @@ export const PRODUCTS = [
   {
     id: 'jwl-bead-set',
     name: 'Three-Layer Moti Haar & Bangle Set',
-    category: 'jewellery',
+    category: 'swagat-haar',
     occasion: ['everyday', 'holi', 'janmashtami'],
     price: 180, mrp: 240,
     image: IMG + 'jewellery-sets.jpg',
@@ -153,7 +159,7 @@ export const PRODUCTS = [
   {
     id: 'gft-seva-hamper',
     name: 'Shringar Seva Hamper — Poshak, Mukut & Haar',
-    category: 'gifting',
+    category: 'poshak',
     occasion: ['wedding', 'diwali', 'janmashtami'],
     price: 2190, mrp: 2780,
     image: IMG + 'poshak-rani.webp',
@@ -171,7 +177,7 @@ export const PRODUCTS = [
   {
     id: 'bed-gaddi-set',
     name: 'Velvet Gaddi, Takiya & Chaadar Set',
-    category: 'bedding',
+    category: 'poshak',
     occasion: ['everyday', 'annakut'],
     price: 760, mrp: 950,
     image: IMG + 'poshak-turquoise.jpg',
@@ -188,7 +194,7 @@ export const PRODUCTS = [
   {
     id: 'ess-morpankh',
     name: 'Mor Pankh & Bansuri Pair',
-    category: 'essentials',
+    category: 'bansuri',
     occasion: ['everyday', 'janmashtami'],
     price: 140, mrp: 180,
     image: IMG + 'mukut-yellow.webp',
@@ -205,7 +211,7 @@ export const PRODUCTS = [
   {
     id: 'jwl-lotus-haar',
     name: 'Lotus Pendant Moti Haar',
-    category: 'jewellery',
+    category: 'swagat-haar',
     occasion: ['everyday', 'janmashtami', 'holi'],
     price: 240, mrp: 320,
     image: IMG + 'haar-lotus-rani.jpg',
@@ -236,7 +242,7 @@ export const PRODUCTS = [
   {
     id: 'jwl-kundan-set',
     name: 'Kundan Necklace Set with Tikka & Earrings',
-    category: 'jewellery',
+    category: 'swagat-haar',
     occasion: ['annakut', 'diwali', 'wedding', 'janmashtami'],
     price: 520, mrp: 680,
     image: IMG + 'set-kundan-multicolour.jpg',

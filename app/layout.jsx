@@ -30,19 +30,20 @@ const accent = localFont({
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Shreeji Collection — Laddu Gopal Poshak, Mukut & Shringar',
-    template: '%s · Shreeji Collection',
+    default: 'Shri Ji Collection — Laddu Gopal Poshak, Mukut & Shringar',
+    template: '%s · Shri Ji Collection',
   },
   description:
-    'Handmade poshak, mukut and shringar accessories for Laddu Gopal. '
-    + 'Seva bhi, shraddha bhi, sundar shringar bhi.',
+    'A thoughtfully curated collection of Laddu Gopal poshak, zarkan mukut, '
+    + 'pagdi, bansuri, mor pankhi and swagat haar. '
+    + 'Seva bhi, Shraddha bhi, Sundar Shringar bhi.',
   icons: {
     icon: '/images/favicon.png',
     apple: '/images/favicon.png',
   },
   openGraph: {
     type: 'website',
-    siteName: 'Shreeji Collection',
+    siteName: 'Shri Ji Collection',
     locale: 'en_IN',
   },
   twitter: { card: 'summary_large_image' },

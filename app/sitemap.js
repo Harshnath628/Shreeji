@@ -26,6 +26,7 @@ export default async function sitemap() {
     ['/size-guide', 0.6, 'monthly', undefined],
     ['/shipping', 0.5, 'monthly', undefined],
     ['/returns', 0.5, 'monthly', undefined],
+    ['/exchange', 0.5, 'monthly', undefined],
     ['/privacy', 0.3, 'yearly', undefined],
     ['/terms', 0.3, 'yearly', undefined],
   ].map(([path, priority, changeFrequency, lastModified]) => ({

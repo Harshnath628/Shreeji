@@ -62,12 +62,12 @@ export default function Shop() {
         <div className="relative mx-auto max-w-[88rem] px-5 py-16 lg:px-10">
           <p className="eyebrow text-gold-700">Shop</p>
           <h1 className="mt-3 font-display text-[2.4rem] text-plum-800 sm:text-[3rem]">
-            {category ? CATEGORIES.find(c => c.slug === category)?.name : 'The Complete Collection'}
+            {category ? CATEGORIES.find(c => c.slug === category)?.name : 'Explore our collection'}
           </h1>
           <p className="mt-3 max-w-xl text-[0.98rem] text-ink/75">
             {category
               ? CATEGORIES.find(c => c.slug === category)?.blurb
-              : 'Poshak, mukut, shringar jewellery and everything else His seva asks for.'}
+              : 'Beautiful traditional adornments for Laddu Gopal Ji, from sparkling mukuts to elegant accessories.'}
           </p>
         </div>
         <Scallop className="relative -mb-px block h-6 w-full" fill="#fffaf5" />

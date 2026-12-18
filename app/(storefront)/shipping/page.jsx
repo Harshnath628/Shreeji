@@ -1,42 +1,59 @@
-import { PolicyPage, H, P, UL, LI, Table, Pending } from '@/components/policy/Prose'
+import { PolicyPage, H, P, UL, LI, OL, Table, Pending } from '@/components/policy/Prose'
 import { getSettings } from '@/lib/checkout'
 import { getShop } from '@/lib/shop'
 import { formatINR } from '@/lib/money'
 
 export const metadata = {
   title: 'Shipping and delivery',
-  description: 'How and when Shreeji Collection dispatches and delivers your order across India.',
+  description: 'Free shipping on every order, dispatched within 24 hours and delivered across India within 7 days.',
   alternates: { canonical: '/shipping' },
 }
 
 export default async function Page() {
   const [s, shop] = await Promise.all([getSettings(), getShop()])
-  const days = s['dispatch.workingDays']
+  const free = s['shipping.flatRatePaise'] === 0 && s['shipping.freeAbovePaise'] === 0
 
   return (
     <PolicyPage
       title="Shipping and delivery"
-      lede="What happens between you placing an order and the parcel reaching your door.">
-      <H>Where we deliver</H>
-      <P>We deliver across India. We do not deliver outside India at present.</P>
-
-      <H>Dispatch</H>
+      lede="Your chosen shringar should reach you with care. What happens between you placing an order and the parcel arriving.">
+      <H>Order processing and dispatch</H>
       <P>
-        Orders are packed and dispatched within {days} working {days === 1 ? 'day' : 'days'}. An order
-        placed on a Sunday or a public holiday is dispatched the next working day. During festival
-        weeks dispatch can take a day or two longer, and we will tell you if your order is affected.
+        Every confirmed order is processed for dispatch within 24 hours of being placed. Orders are
+        checked and packed by hand before they leave us. Once an order is dispatched you will receive
+        a shipping update, with tracking details where the courier provides them.
       </P>
 
-      <H>Delivery charges</H>
+      <H>Delivery timeline</H>
       <P>
-        Delivery is free on orders above {formatINR(s['shipping.freeAbovePaise'])}. Below that a flat{' '}
-        {formatINR(s['shipping.flatRatePaise'])} is added.
-        {s['cod.enabled'] && <> Cash on delivery adds {formatINR(s['cod.feePaise'])} to the order.</>}
-        {' '}The exact figure is always shown on the checkout page before you place the order, and
-        nothing is added afterwards.
+        Orders are expected to reach you within 7 days of dispatch. How long it actually takes
+        depends on where you are and which courier serves your area, so treat this as the usual
+        case rather than a guarantee. Please give a complete, accurate delivery address and a phone
+        number that is reachable — couriers almost always call before delivering.
       </P>
 
-      <H>How long delivery takes</H>
+      <H>Shipping charges</H>
+      {free ? (
+        <P>
+          <strong className="font-medium text-plum-800">Shipping is free on every order.</strong>{' '}
+          There is no delivery charge at checkout, no minimum order value, and nothing added after
+          you have placed the order. The total you see before confirming is the total you pay.
+        </P>
+      ) : (
+        <P>
+          Delivery is free on orders above {formatINR(s['shipping.freeAbovePaise'])}. Below that a
+          flat {formatINR(s['shipping.flatRatePaise'])} is added. The exact figure is always shown
+          at checkout before you place the order.
+        </P>
+      )}
+
+      <H>Payment options</H>
+      <UL>
+        <LI>Cash on delivery{s['cod.enabled'] && s['cod.feePaise'] > 0 && <> — {formatINR(s['cod.feePaise'])} is added to the order</>}</LI>
+        <LI>Online payment, where available</LI>
+      </UL>
+
+      <H>How long delivery usually takes</H>
       <P>
         These are the courier's own estimates, counted from the day we dispatch, and are not
         guarantees:
@@ -44,33 +61,34 @@ export default async function Page() {
       <Table
         head={['Where', 'Usually takes']}
         rows={[
-          ['Within the same state', '2 to 4 working days'],
-          ['Metro cities', '3 to 5 working days'],
-          ['Rest of India', '5 to 8 working days'],
+          ['Within the same state', '2 to 4 days'],
+          ['Metro cities', '3 to 5 days'],
+          ['Rest of India', '5 to 7 days'],
         ]}
       />
 
+      <H>Where we deliver</H>
+      <P>We deliver across India. We do not deliver outside India at present.</P>
+
       <H>Tracking your parcel</H>
       <P>
-        Keep the order number from your confirmation page. You can see where your order stands at any
-        time on our <a href="/track" className="text-plum-700 underline">order tracking page</a>,
-        using that number and the phone number you ordered with. We also contact you on that number
-        once the parcel is on its way.
+        Keep the order number from your confirmation page. You can see where your order stands at
+        any time on our <a href="/track" className="text-plum-700 underline">order tracking page</a>,
+        using that number and the phone number you ordered with.
       </P>
+
+      <H>Receiving your parcel</H>
+      <OL>
+        <LI>Please make sure somebody is available at the delivery address to receive it.</LI>
+        <LI>If you intend to claim for a damaged or defective item, film the parcel being opened before you open it — our <a href="/returns" className="text-plum-700 underline">refund policy</a> explains why this matters.</LI>
+        <LI>Report any delivery problem or delay to us and we will chase the courier.</LI>
+      </OL>
 
       <H>If delivery fails</H>
       <P>
         Couriers usually attempt delivery three times. If nobody is available the parcel comes back
-        to us, and we will contact you to send it again. A second dispatch carries the delivery
-        charge again.
+        to us and we will contact you to send it again.
       </P>
-
-      <H>Before you order</H>
-      <UL>
-        <LI>Check the size against the size guide — measure from the seat to the top of the head, without the mukut.</LI>
-        <LI>Give a phone number that is reachable. Couriers call before delivering.</LI>
-        <LI>Give a landmark if your address is hard to find. It genuinely helps.</LI>
-      </UL>
 
       <H>Questions about a delivery</H>
       <P>

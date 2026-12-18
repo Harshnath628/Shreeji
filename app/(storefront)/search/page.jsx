@@ -8,7 +8,7 @@ export const dynamic = 'force-dynamic'
 
 export const metadata = {
   title: 'Search',
-  description: 'Search the Shreeji Collection catalogue of poshak, mukut and shringar.',
+  description: 'Search the Shri Ji Collection catalogue of poshak, mukut and shringar.',
   robots: { index: false, follow: true },
 }
 
@@ -92,7 +92,7 @@ export default async function Page({ searchParams }) {
               <p className="text-[0.95rem] leading-relaxed text-ink/80">
                 Try a shorter search, or a colour on its own. If you are looking for something we do
                 not list, <Link href="/contact" className="text-plum-700 underline">ask us</Link> —
-                much of what we make never reaches the website.
+                much of what we stock never reaches the website.
               </p>
               <Link href="/shop"
                 className="mt-6 inline-block rounded-full border border-gold-500/60 bg-shell px-7 py-3 text-[0.76rem] uppercase tracking-[0.16em] text-plum-800 hover:bg-cream">

@@ -2,7 +2,7 @@ import Contact from '@/views/Contact'
 
 export const metadata = {
   title: 'Contact',
-  description: 'Talk to Shreeji Collection about sizes, custom orders, bulk enquiries or an order already placed.',
+  description: 'Product enquiries, order questions, exchange requests — reach Shri Ji Collection on WhatsApp, email or the contact form.',
   alternates: { canonical: '/contact' },
 }
 

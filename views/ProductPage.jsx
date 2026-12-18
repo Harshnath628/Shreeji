@@ -170,8 +170,11 @@ export default function ProductPage({ product }) {
               {product.care}
             </Panel>
             <Panel id="ship" open={openPanel} setOpen={setOpenPanel} title="Shipping & returns">
-              Dispatched within {rules.dispatchDays} working {rules.dispatchDays === 1 ? 'day' : 'days'}. Free shipping across India above ₹{(rules.freeAbovePaise / 100).toLocaleString('en-IN')}.
-              Exchange within 7 days if unused and in original packing. Made-to-order pieces are not returnable.
+              Dispatched within {rules.dispatchDays} working {rules.dispatchDays === 1 ? 'day' : 'days'}.{' '}
+              {rules.freeAbovePaise > 0
+                ? <>Free shipping across India above ₹{(rules.freeAbovePaise / 100).toLocaleString('en-IN')}.</>
+                : <>Free shipping on every order, anywhere in India.</>}{' '}
+              Exchange within 7 days if what arrives is not what you ordered, unused and in its original packing.
             </Panel>
           </div>
         </div>

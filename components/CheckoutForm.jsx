@@ -125,7 +125,7 @@ export default function CheckoutForm({ online = false, cod = true, codFeePaise =
         order_id: pay.razorpayOrderId,
         amount: pay.amountPaise,
         currency: 'INR',
-        name: 'Shreeji Collection',
+        name: 'Shri Ji Collection',
         description: `Order ${pay.number}`,
         image: '/images/logo-mark.png',
         prefill: { name: pay.name, contact: pay.phone, email: pay.email || undefined },

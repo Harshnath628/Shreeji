@@ -14,10 +14,10 @@ export default async function Contact({ topic }) {
       <header className="field-lilac border-b border-gold-500/20">
         <div className="mx-auto max-w-[88rem] px-5 py-16 lg:px-10">
           <p className="eyebrow text-gold-700">Contact</p>
-          <h1 className="mt-3 font-display text-[2.6rem] text-plum-800 sm:text-[3.2rem]">We are a message away</h1>
+          <h1 className="mt-3 font-display text-[2.6rem] text-plum-800 sm:text-[3.2rem]">We&rsquo;d love to hear from you</h1>
           <p className="mt-4 max-w-xl text-[1rem] text-ink/75">
-            Unsure of the size? Want a colour we have not listed? Ordering for a griha pravesh next week?
-            Tell us and we will help.
+            For product enquiries, order-related questions, exchange requests or any other
+            assistance, please do reach out. We will be happy to help.
           </p>
         </div>
       </header>

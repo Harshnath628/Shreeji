@@ -14,10 +14,10 @@ export default async function Footer() {
       <div className="mx-auto max-w-[88rem] px-5 py-16 lg:px-10">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
           <div>
-            <Image src="/images/logo-full.png" alt="Shreeji Collection"
+            <Image src="/images/logo-full.png" alt="Shri Ji Collection"
               width={620} height={653} sizes="137px" className="h-36 w-auto" />
             <p className="mt-4 max-w-xs text-[0.9rem] leading-relaxed text-muted">
-              Poshak, mukut and shringar for Laddu Gopal — made by hand, chosen with shraddha,
+              Beautiful poshak and traditional shringar for Laddu Gopal Ji — chosen with love,
               packed as carefully as you would pack it yourself.
             </p>
           </div>
@@ -33,7 +33,8 @@ export default async function Footer() {
             <FooterLink href="/contact">Contact us</FooterLink>
             <FooterLink href="/size-guide">Size guide</FooterLink>
             <FooterLink href="/shipping">Shipping &amp; delivery</FooterLink>
-            <FooterLink href="/returns">Returns &amp; exchange</FooterLink>
+            <FooterLink href="/exchange">Exchange policy</FooterLink>
+            <FooterLink href="/returns">Refund policy</FooterLink>
             <FooterLink href="/track">Track your order</FooterLink>
             <FooterLink href="/contact?topic=Bulk+or+wholesale">Bulk &amp; wholesale</FooterLink>
           </FooterCol>
@@ -59,8 +60,15 @@ export default async function Footer() {
 
         <LotusRule className="mx-auto mt-14 w-44 opacity-70" />
 
+        <p className="mt-6 text-center font-accent text-[1.05rem] italic text-plum-700">
+          Seva bhi, Shraddha bhi, Sundar Shringar bhi.
+        </p>
+        <p className="mt-2 text-center text-[0.8rem] text-muted">
+          Made with love, guided by devotion. &nbsp;Radhe Radhe!
+        </p>
+
         <div className="mt-8 flex flex-col items-center justify-between gap-3 text-[0.78rem] text-muted sm:flex-row">
-          <p>© {new Date().getFullYear()} {shop['shop.legalName'] || 'Shreeji Collection'}. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} {shop['shop.legalName'] || 'Shri Ji Collection'}. All rights reserved.</p>
           <p className="flex flex-wrap justify-center gap-5">
             <Link href="/privacy" className="hover:text-plum-700">Privacy</Link>
             <Link href="/terms" className="hover:text-plum-700">Terms</Link>

@@ -50,7 +50,9 @@ export default function Header() {
     <>
       <div className="field-cream border-b border-gold-500/20 py-2 text-center">
         <p className="font-accent text-[0.95rem] italic text-plum-700">
-          Free shipping across India above &#8377;{(rules.freeAbovePaise / 100).toLocaleString('en-IN')} &nbsp;·&nbsp; Delivered across India
+          {rules.freeAbovePaise > 0
+            ? <>Free shipping across India above &#8377;{(rules.freeAbovePaise / 100).toLocaleString('en-IN')}</>
+            : <>Free shipping on every order</>} &nbsp;·&nbsp; Delivered across India
         </p>
       </div>
 
@@ -58,8 +60,8 @@ export default function Header() {
         scrolled ? 'border-gold-500/20 bg-shell/92 backdrop-blur-md shadow-[0_8px_30px_-24px_rgba(67,6,47,.5)]'
                  : 'border-transparent bg-cream/80 backdrop-blur-sm'}`}>
         <div className="mx-auto flex h-20 max-w-[88rem] items-center gap-6 px-5 lg:px-10">
-          <Link href="/" className="group shrink-0" aria-label="Shreeji Collection — home">
-            <Image src="/images/logo-mark.png" alt="Shreeji Collection"
+          <Link href="/" className="group shrink-0" aria-label="Shri Ji Collection — home">
+            <Image src="/images/logo-mark.png" alt="Shri Ji Collection"
               width={341} height={320} priority sizes="68px"
               className={`w-auto transition-all duration-500 group-hover:drop-shadow-[0_4px_14px_rgba(196,154,63,.45)] ${
                 scrolled ? 'h-12' : 'h-16'}`} />

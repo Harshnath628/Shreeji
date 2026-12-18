@@ -10,7 +10,7 @@ import { SITE_URL } from '@/lib/site'
  * `telephone` is worse than no `telephone`, because it claims the shop has no
  * number.
  *
- * The shop trades as Shreeji Collection but the domain reads
+ * The shop trades as Shri Ji Collection but the domain reads
  * shrijicollections, so searches for either spelling have to land on the same
  * business. The alternateName list is how that is declared; without it the
  * two spellings look like two different shops.
@@ -20,8 +20,14 @@ export function storeJsonLd(shop = {}) {
     '@context': 'https://schema.org',
     '@type': 'Store',
     '@id': `${SITE_URL}/#store`,
-    name: shop['shop.tradingName'] || 'Shreeji Collection',
-    alternateName: ['Shriji Collections', 'Shriji Collection', 'Shreeji Collections'],
+    name: shop['shop.tradingName'] || 'Shri Ji Collection',
+    // The shop traded as "Shreeji Collection" until the client settled on
+    // her own spelling. The old forms stay so a search for either still
+    // resolves to the same business.
+    alternateName: [
+      'Shriji Collections', 'Shriji Collection', 'Shri Ji Collections',
+      'Shreeji Collection', 'Shreeji Collections',
+    ],
     url: SITE_URL,
     logo: `${SITE_URL}/images/logo-full.png`,
     image: `${SITE_URL}/opengraph-image`,
@@ -59,7 +65,7 @@ export function websiteJsonLd() {
     '@type': 'WebSite',
     '@id': `${SITE_URL}/#website`,
     url: SITE_URL,
-    name: 'Shreeji Collection',
+    name: 'Shri Ji Collection',
     inLanguage: 'en-IN',
     publisher: { '@id': `${SITE_URL}/#store` },
     potentialAction: {
@@ -76,7 +82,7 @@ export function websiteJsonLd() {
 /**
  * The trail already drawn above a product, said again in a form a search
  * result can use. Google shows this instead of the raw URL, so the listing
- * reads "Shreeji Collection › Poshak › Rani Floral" rather than a path.
+ * reads "Shri Ji Collection › Poshak › Rani Floral" rather than a path.
  */
 export function breadcrumbJsonLd(trail) {
   return {

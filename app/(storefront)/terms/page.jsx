@@ -3,7 +3,7 @@ import { getShop } from '@/lib/shop'
 
 export const metadata = {
   title: 'Terms of service',
-  description: 'The terms you agree to when you place an order with Shreeji Collection.',
+  description: 'The terms you agree to when you place an order with Shri Ji Collection.',
   alternates: { canonical: '/terms' },
 }
 
@@ -22,6 +22,13 @@ export default async function Page() {
         {shop['shop.gstin'] ? <>, GSTIN {shop['shop.gstin']}</> : null}.
         {' '}By placing an order you agree to these terms.
         {!shop['shop.legalName'] && <> <Pending what="Full legal name, registered address and GSTIN" /></>}
+      </P>
+
+      <H>Product information</H>
+      <P>
+        We make every effort to show photographs, colours, designs and descriptions as accurately as
+        we can. Slight variation in colour can still happen — fabric takes light differently, and no
+        two screens render a shade the same way. A small difference of that kind is not a fault.
       </P>
 
       <H>Prices</H>
@@ -48,13 +55,30 @@ export default async function Page() {
       <H>Handmade pieces</H>
       <P>
         Items are made by hand. Small differences in stitching, bead placement and shade are normal
-        and are not faults. Where a difference is more than small, our returns policy applies.
+        and are not faults. Where a difference is more than small, our <a href="/returns" className="text-plum-700 underline">refund policy</a> applies.
       </P>
 
       <H>Photographs and content</H>
       <P>
         The photographs, words and designs on this website belong to {name} and may not be copied or
         used elsewhere without written permission.
+      </P>
+
+      <H>Your part</H>
+      <P>
+        Please check the description, colour, size and other details of a piece before you place the
+        order. Sizes in particular are worth a second look — the{' '}
+        <a href="/size-guide" className="text-plum-700 underline">size guide</a> explains how to
+        measure your Laddu Gopal Ji.
+      </P>
+
+      <H>The other policies</H>
+      <P>
+        Placing an order means you have read and agreed to our{' '}
+        <a href="/shipping" className="text-plum-700 underline">shipping</a>,{' '}
+        <a href="/exchange" className="text-plum-700 underline">exchange</a> and{' '}
+        <a href="/returns" className="text-plum-700 underline">refund</a> policies. They sit
+        alongside these terms rather than replacing them.
       </P>
 
       <H>Our responsibility</H>

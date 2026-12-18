@@ -222,7 +222,7 @@ export async function placeOrderAction(_prev, formData) {
     const remote = await createRemoteOrder({
       amountPaise: quote.totalPaise,
       receipt: `cart-${Date.now()}`,
-      notes: { shop: 'Shreeji Collection', phone: input.phone, site: SITE_URL },
+      notes: { shop: 'Shri Ji Collection', phone: input.phone, site: SITE_URL },
     })
 
     const created = await writeOrder(input, quote, {

@@ -6,7 +6,7 @@ export function PolicyPage({ title, lede, children }) {
     <>
       <header className="field-lilac border-b border-gold-500/20">
         <div className="mx-auto max-w-[88rem] px-5 py-14 lg:px-10">
-          <p className="eyebrow text-gold-700">Shreeji Collection</p>
+          <p className="eyebrow text-gold-700">Shri Ji Collection</p>
           <h1 className="mt-3 font-display text-[2.4rem] leading-tight text-plum-800 sm:text-[3rem]">
             {title}
           </h1>

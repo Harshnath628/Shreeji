@@ -40,7 +40,9 @@ export default function CartDrawer() {
             <div className="border-b border-line bg-lilac-50 px-6 py-3 text-center text-[0.8rem] text-plum-700">
               {toFree > 0
                 ? <>Add <strong className="font-medium">{rupees(toFree)}</strong> more for free shipping</>
-                : <>You have earned free shipping</>}
+                : freeAt > 0
+                  ? <>You have earned free shipping</>
+                  : <>Free shipping on every order</>}
             </div>
 
             <div className="flex-1 space-y-5 overflow-y-auto px-6 py-6">

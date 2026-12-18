@@ -3,7 +3,7 @@ import { getShop } from '@/lib/shop'
 
 export const metadata = {
   title: 'Privacy policy',
-  description: 'What Shreeji Collection collects about you, who sees it, and how to have it removed.',
+  description: 'What Shri Ji Collection collects about you, who sees it, and how to have it removed.',
   alternates: { canonical: '/privacy' },
 }
 

@@ -2,7 +2,7 @@ import About from '@/views/About'
 
 export const metadata = {
   title: 'About us',
-  description: 'It began with one Laddu Gopal at home. How Shreeji Collection makes poshak and shringar, and the care that goes into each piece.',
+  description: 'A journey written by Shri Radha Rani’s grace — how Shri Ji Collection began three years ago, and the devotion behind every piece we choose.',
   alternates: { canonical: '/about' },
 }
 

@@ -52,7 +52,7 @@ function Hero() {
           {/* ruled on both sides, the way the banner sets it */}
           <p className="eyebrow flex items-center gap-3 text-[0.62rem] text-plum-600 sm:text-[0.72rem]">
             <span className="h-px w-8 bg-gold-500/70 sm:w-12" />
-            Welcome to Shreeji Collection
+            Welcome to Shri Ji Collection
             <span className="h-px w-8 flex-1 bg-gold-500/70 sm:w-12 sm:flex-none" />
           </p>
 
@@ -69,8 +69,10 @@ function Hero() {
           </h1>
 
           <p className="mt-7 max-w-md text-[1.02rem] leading-relaxed text-ink/80">
-            Exquisite Laddu Gopal poshak, royal festive dresses and beautiful shringar
-            accessories, thoughtfully selected for your beloved Thakur Ji.
+            A thoughtfully curated collection of beautiful Laddu Gopal poshak and traditional
+            shringar accessories. From intricately designed mukuts to elegant bansuris and
+            beautiful swagat haar, every piece is selected with love, devotion and an eye for
+            detail.
           </p>
 
           {/* the tagline, boxed and flanked by lotuses */}
@@ -357,30 +359,31 @@ function Story() {
         <div className="grid items-center gap-16 lg:grid-cols-[0.9fr_1.1fr]">
           <Reveal className="relative">
             <div className="relative aspect-square overflow-hidden rounded-[2rem] shadow-[0_50px_90px_-55px_rgba(67,6,47,.6)]">
-              <Photo src="/images/products/poshak-rani-raw.jpg" alt="A poshak as it leaves the workroom"
+              <Photo src="/images/products/poshak-rani-raw.jpg" alt="A Phool Bel poshak in rani pink, mirror flowers worked over velvet"
                 sizes="(min-width: 1024px) 34rem, 92vw" className="object-cover" />
             </div>
             <div className="absolute -bottom-7 -right-5 hidden w-52 rounded-2xl border border-gold-500/30 bg-shell p-5 shadow-xl sm:block">
-              <p className="font-display text-[2rem] leading-none text-plum-800">9 yrs</p>
-              <p className="mt-1 text-[0.82rem] text-muted">of dressing Thakur Ji for families across India</p>
+              <p className="font-display text-[2rem] leading-none text-plum-800">3 yrs</p>
+              <p className="mt-1 text-[0.82rem] text-muted">since this dream first took shape in the heart</p>
             </div>
           </Reveal>
 
           <Reveal delay={130}>
-            <SectionHead align="left" eyebrow="Our story" title="Seva first, shop second" />
+            <SectionHead align="left" eyebrow="Our story" title="A journey of faith, love and grace" />
             <div className="mt-6 space-y-4 text-[1rem] leading-relaxed text-ink/80">
               <p>
-                Shreeji Collection began at a single worktable, stitching poshak for our own Laddu Gopal
-                and then for neighbours who asked where it came from.
+                What began as a small dream has grown into Shri Ji Collection. A journey inspired by
+                devotion, creativity and the blessings of Shri Radha Rani.
               </p>
               <p>
-                Every piece still passes through the same hands. The velvet is cut so it falls softly at
-                the shoulder. The pearls are knotted, not glued. And nothing leaves us unless we would be
-                happy to place it on our own Thakur Ji that evening.
+                Dressing Laddu Gopal Ji is not just about adorning Him. It is a beautiful expression
+                of love, and every ornament, every design and every little addition makes His
+                shringar more special.
               </p>
               <p>
-                That is the whole promise, and it is a small one: what reaches your mandir should feel
-                like it was made for Him, not produced for a shelf.
+                We bring together traditional beauty and thoughtful designs to make your devotional
+                moments even more meaningful. Nothing reaches the shop that we would not place on
+                our own Thakur Ji.
               </p>
             </div>
             <LotusRule className="mt-8 w-44 opacity-80" />
