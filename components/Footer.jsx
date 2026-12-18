@@ -30,22 +30,39 @@ export default async function Footer() {
             </p>
           </div>
 
+          {/*
+            * Grouped the way the menu groups them -- dress, then ornament --
+            * so the two places that list the shop agree with each other.
+            */}
           <FooterCol title="Shop">
-            {CATEGORIES.map(c => (
+            <FooterSub>Dress</FooterSub>
+            <FooterLink href="/shop?category=poshak">Laddu Gopal poshak</FooterLink>
+            <FooterSub>Ornament &amp; shringar</FooterSub>
+            {CATEGORIES.filter(c => c.slug !== 'poshak').map(c => (
               <FooterLink key={c.slug} href={`/shop?category=${c.slug}`}>{c.name}</FooterLink>
             ))}
+            <FooterSub>More</FooterSub>
             <FooterLink href="/shop?sort=new">New arrivals</FooterLink>
+            <FooterLink href="/shop">Everything in the shop</FooterLink>
           </FooterCol>
 
+          {/*
+            * The size chart lives here, with the other things a visitor looks
+            * up once. It used to sit in the top navigation beside the
+            * categories, where it took a slot from something somebody came to
+            * buy; the people who need it are the people already reading the
+            * help links.
+            */}
           <FooterCol title="Help &amp; account">
+            <FooterLink href="/size-guide">Laddu Gopal size chart</FooterLink>
             <FooterLink href="/account">My account</FooterLink>
             <FooterLink href="/account/orders">My orders</FooterLink>
             <FooterLink href="/track">Track your order</FooterLink>
-            <FooterLink href="/size-guide">Laddu Gopal size chart</FooterLink>
             <FooterLink href="/contact">Contact us</FooterLink>
             <FooterLink href="/shipping">Shipping &amp; delivery</FooterLink>
             <FooterLink href="/exchange">Exchange policy</FooterLink>
             <FooterLink href="/returns">Refund policy</FooterLink>
+            <FooterLink href="/terms">Terms &amp; conditions</FooterLink>
             <FooterLink href="/contact?topic=Bulk+or+wholesale">Bulk &amp; wholesale</FooterLink>
           </FooterCol>
 
@@ -111,6 +128,15 @@ function FooterCol({ title, children }) {
       <h3 className="eyebrow text-gold-400">{title}</h3>
       <ul className="mt-4 space-y-2.5">{children}</ul>
     </div>
+  )
+}
+
+/** A sub-heading inside a footer column, for the groups within it. */
+function FooterSub({ children }) {
+  return (
+    <li className="pt-2 first:pt-0">
+      <h4 className="text-[0.72rem] uppercase tracking-[0.16em] text-cream/40">{children}</h4>
+    </li>
   )
 }
 

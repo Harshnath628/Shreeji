@@ -13,23 +13,35 @@ import SearchBox from './SearchBox'
  *
  * Every category used to live behind a single "Shop" link, so a visitor who
  * wanted a bansuri had to guess that the shop sold one. The categories are
- * now in the menu itself, which is how every shop this one competes with
- * does it, and it is the difference between browsing and searching.
+ * in the menu itself now.
+ *
+ * They are grouped the way the shop itself talks about them: what He wears,
+ * and what He is adorned with. "Collections" is gone -- it was a second door
+ * into the same shop, and a visitor who clicked it landed on a page of links
+ * to the categories that are now one click away in this bar. The size chart
+ * is gone from here too: it answers a question somebody asks once, so it
+ * belongs with the other help links at the foot of the page, not beside the
+ * things they came to buy.
  */
+const CAT = Object.fromEntries(CATEGORIES.map(c => [c.slug, c]))
+const ORNAMENTS = ['zarkan-mukut', 'mukut-pagdi', 'mor-pankhi', 'swagat-haar', 'bansuri']
+
 const NAV = [
+  { href: '/shop?category=poshak', label: 'Dress' },
   {
-    label: 'Shop',
+    label: 'Ornament',
     href: '/shop',
     items: [
-      ...CATEGORIES.map(c => ({ href: `/shop?category=${c.slug}`, label: c.name })),
-      { href: '/shop', label: 'Everything', rule: true },
+      ...ORNAMENTS
+        .filter(slug => CAT[slug])
+        .map(slug => ({ href: `/shop?category=${slug}`, label: CAT[slug].name })),
+      { href: '/shop', label: 'Everything in the shop', rule: true },
     ],
   },
-  { href: '/collections', label: 'Collections' },
   { href: '/shop?sort=new', label: 'New Arrivals' },
-  { href: '/size-guide', label: 'Size Chart' },
   { href: '/about', label: 'About Us' },
   { href: '/contact', label: 'Contact' },
+  { href: '/terms', label: 'Terms & Conditions' },
 ]
 
 function isActive(href, pathname) {
@@ -76,9 +88,8 @@ export default function Header() {
             : <>Free shipping on every order</>}
           <span className="mx-2 text-gold-500/60">·</span>
           <span className="text-cream/80">Dispatched within 24 hours</span>
-          <Link href="/size-guide" className="ml-3 hidden underline decoration-gold-500/50 underline-offset-4 transition hover:text-cream sm:inline">
-            Find His size
-          </Link>
+          <span className="mx-2 hidden text-gold-500/60 sm:inline">&middot;</span>
+          <span className="hidden text-cream/80 sm:inline">Handpicked shringar for Laddu Gopal Ji</span>
         </p>
       </div>
 

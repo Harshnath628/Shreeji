@@ -68,6 +68,12 @@ model Product {
   title        String
   blurb        String?
   detail       String?
+  /// What it is made of, in the maker's words: "Soft cotton-backed velvet".
+  /// Shown as its own line on the page and read by search engines, which is
+  /// why it is a field of its own rather than a sentence buried in detail.
+  fabric       String?
+  /// The hand work on it: "Hand-set kundan, pearl clusters, silver zari bel".
+  work         String?
   care         String?
   includes     String[]       @default([])
   occasions    String[]       @default([])

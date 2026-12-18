@@ -161,6 +161,22 @@ function FormBody(p) {
             <textarea name="detail" rows={3} defaultValue={product?.detail ?? ''} className={field} />
           </label>
 
+          {/*
+            * Fabric and work are their own fields because they are the two
+            * things a buyer searches for by name -- "velvet poshak", "kundan
+            * mukut" -- and the page prints them as their own lines. Written
+            * into a paragraph instead, they are invisible to both.
+            */}
+          <label className="block">
+            <Label hint="e.g. soft cotton-backed velvet">Fabric / material</Label>
+            <input name="fabric" defaultValue={product?.fabric ?? ''} className={field} />
+          </label>
+
+          <label className="block">
+            <Label hint="e.g. hand-set kundan, pearl bel, silver zari">Work</Label>
+            <input name="work" defaultValue={product?.work ?? ''} className={field} />
+          </label>
+
           <label className="block">
             <Label>Care</Label>
             <input name="care" defaultValue={product?.care ?? ''} className={field} />

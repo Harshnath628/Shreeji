@@ -22,13 +22,23 @@ export async function generateMetadata({ params }) {
 
   const image = product.gallery?.[0]
 
+  const bits = [product.blurb, product.fabric, product.work].filter(Boolean)
+  const description = bits.join(' ').slice(0, 300)
+
   return {
     title: product.name,
-    description: product.blurb,
+    description,
+    keywords: [
+      product.name,
+      'Laddu Gopal ' + (product.category || 'shringar').replace(/-/g, ' '),
+      ...(product.colours ?? []).map(c => `${c} Laddu Gopal poshak`),
+      'Laddu Gopal dress online',
+      'Shri Ji Collection',
+    ],
     alternates: { canonical: `/product/${product.id}` },
     openGraph: {
       title: product.name,
-      description: product.blurb,
+      description,
       // An absolute address, because a share is read by someone else's
       // server, which has no idea what this site's root is.
       images: image ? [{ url: `${SITE_URL}${image}`, width: 900, height: 900, alt: product.name }] : [],
@@ -87,6 +97,10 @@ export default async function Page({ params }) {
     ...(category ? { category: category.name } : {}),
     brand: { '@type': 'Brand', name: 'Shri Ji Collection' },
     ...(colourNames.length ? { color: colourNames.join(', ') } : {}),
+    // What it is made of and the work on it, the two things a shopping
+    // result can show beside the price.
+    ...(product.fabric ? { material: product.fabric } : {}),
+    ...(product.sizes?.length ? { size: product.sizes.map(s => `No. ${s}`).join(', ') } : {}),
     ...(product.rating?.count
       ? {
         aggregateRating: {

@@ -30,7 +30,6 @@ export default function ProductPage({ product, reviews = null }) {
   const [size, setSize] = useState(product?.sizes[2] ?? product?.sizes[0])
   const [qty, setQty] = useState(1)
   const [shot, setShot] = useState(0)
-  const [openPanel, setOpenPanel] = useState('detail')
 
   if (!product) {
     return (
@@ -165,31 +164,25 @@ export default function ProductPage({ product, reviews = null }) {
           <p className="mt-4 text-[0.84rem] text-muted">
             {product.stock <= 3
               ? <span className="text-plum-700">Only {product.stock} left — made in small batches</span>
-              : 'In stock, dispatched within 2 working days'}
+              : `In stock, dispatched within ${rules.dispatchDays} working ${rules.dispatchDays === 1 ? 'day' : 'days'}`}
           </p>
 
-          <div className="mt-9 divide-y divide-line border-y border-line">
-            <Panel id="detail" open={openPanel} setOpen={setOpenPanel} title="The making">
-              {product.detail}
-            </Panel>
-            <Panel id="includes" open={openPanel} setOpen={setOpenPanel} title="What is included">
-              <ul className="space-y-1.5">
-                {product.includes.map(i => <li key={i}>· {i}</li>)}
-              </ul>
-            </Panel>
-            <Panel id="care" open={openPanel} setOpen={setOpenPanel} title="Care">
-              {product.care}
-            </Panel>
-            <Panel id="ship" open={openPanel} setOpen={setOpenPanel} title="Shipping & returns">
-              Dispatched within {rules.dispatchDays} working {rules.dispatchDays === 1 ? 'day' : 'days'}.{' '}
-              {rules.freeAbovePaise > 0
-                ? <>Free shipping across India above ₹{(rules.freeAbovePaise / 100).toLocaleString('en-IN')}.</>
-                : <>Free shipping on every order, anywhere in India.</>}{' '}
-              Exchange within 7 days if what arrives is not what you ordered, unused and in its original packing.
-            </Panel>
-          </div>
+          {/*
+            * The facts used to be in four accordions here, each one shut.
+            * Collapsed text is read by a crawler but it carries no heading of
+            * its own, and a buyer deciding between two poshak had to open
+            * four drawers to compare them. They are now a section below, in
+            * the open, under headings -- see <Details />.
+            */}
+          <p className="mt-6 text-[0.86rem]">
+            <a href="#details" className="text-plum-700 underline underline-offset-4 transition hover:text-plum-800">
+              Materials, work, colours and sizes in full
+            </a>
+          </p>
         </div>
       </div>
+
+      <Details product={product} cat={cat} rules={rules} />
 
       {/* Rendered on the server and handed down, because the reviews come
           from the database and this view runs in the browser. */}
@@ -226,18 +219,151 @@ function Field({ label, value, aside, children }) {
   )
 }
 
-function Panel({ id, title, open, setOpen, children }) {
-  const isOpen = open === id
+/**
+ * Everything there is to say about the piece, written out.
+ *
+ * This section is the page's substance: a heading per question a buyer asks,
+ * and the answer in bullets rather than in a paragraph, because "velvet",
+ * "kundan", "rani pink" and "size 3" are the words people type into a search
+ * box, and a sentence hides them. It is also the only copy of each fact on
+ * the page -- nothing here is repeated in the buy box above, so the page says
+ * each thing once, under a heading that names it.
+ */
+function Details({ product, cat, rules }) {
+  const colours = (product.colours ?? []).map(c => COLOURS[c]).filter(Boolean)
+  const sizes = (product.sizes ?? []).map(s => SIZES.find(x => x.id === s)).filter(Boolean)
+  const care = (product.care ?? '')
+    .split(/(?<=\.)\s+/)
+    .map(s => s.trim())
+    .filter(Boolean)
+
+  const glance = [
+    cat && ['Category', cat.name],
+    colours.length > 0 && ['Colours', `${colours.length} ${colours.length === 1 ? 'shade' : 'shades'}`],
+    sizes.length > 0 && ['Sizes', sizes.length === 1
+      ? sizes[0].label
+      : `${sizes[0].label} to ${sizes[sizes.length - 1].label}`],
+    ['Dispatch', `Within ${rules.dispatchDays} working ${rules.dispatchDays === 1 ? 'day' : 'days'}`],
+    ['Made in', 'India'],
+  ].filter(Boolean)
+
   return (
-    <div>
-      <button onClick={() => setOpen(isOpen ? null : id)}
-        className="flex w-full items-center justify-between py-4 text-left">
-        <span className="font-display text-[1.05rem] text-plum-800">{title}</span>
-        <span className={`text-gold-600 transition-transform duration-300 ${isOpen ? 'rotate-45' : ''}`}>+</span>
-      </button>
-      <div className={`grid transition-all duration-400 ${isOpen ? 'grid-rows-[1fr] pb-5' : 'grid-rows-[0fr]'}`}>
-        <div className="overflow-hidden text-[0.93rem] leading-relaxed text-muted">{children}</div>
+    <section id="details" aria-labelledby="details-heading"
+      className="scroll-mt-24 border-t border-line bg-cream-2">
+      <div className="mx-auto max-w-[88rem] px-5 py-16 lg:px-10">
+        <h2 id="details-heading" className="font-display text-[1.9rem] leading-tight text-plum-800 sm:text-[2.2rem]">
+          {product.name} &mdash; full details
+        </h2>
+        {product.detail && (
+          <p className="mt-5 max-w-3xl text-[1rem] leading-relaxed text-ink/80">{product.detail}</p>
+        )}
+
+        <div className="mt-12 grid gap-x-12 gap-y-11 lg:grid-cols-3">
+          <div>
+            <H3>At a glance</H3>
+            <ul className="mt-4 divide-y divide-line/70 border-y border-line/70">
+              {glance.map(([k, v]) => (
+                <li key={k} className="flex gap-4 py-2.5 text-[0.9rem]">
+                  <span className="w-24 shrink-0 text-muted">{k}</span>
+                  <span className="text-ink/85">{v}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <H3>Materials and hand work</H3>
+            <Bullets>
+              {product.fabric && <li><Term>Material</Term> {product.fabric}</li>}
+              {product.work && <li><Term>Hand work</Term> {product.work}</li>}
+              {product.includes?.length > 0 && (
+                <li>
+                  <Term>What is in the box</Term>
+                  <ul className="mt-1.5 list-disc space-y-1 pl-5 text-[0.88rem] text-muted">
+                    {product.includes.map(i => <li key={i}>{i}</li>)}
+                  </ul>
+                </li>
+              )}
+            </Bullets>
+          </div>
+
+          <div>
+            <H3>Colours this piece is made in</H3>
+            <Bullets>
+              {colours.length > 0
+                ? colours.map(c => (
+                    <li key={c.label} className="flex items-center gap-2.5">
+                      <span className="inline-block h-3.5 w-3.5 shrink-0 rounded-full border border-black/10"
+                        style={{ background: c.hex }} aria-hidden="true" />
+                      {c.label}
+                    </li>
+                  ))
+                : <li>Made in one colour, as photographed.</li>}
+            </Bullets>
+            {colours.length > 1 && (
+              <p className="mt-3 text-[0.84rem] leading-relaxed text-muted">
+                Every colour is cut to the same pattern and the same measurements.
+                Choose above; the photographs show {colours[0].label.toLowerCase()}.
+              </p>
+            )}
+          </div>
+
+          <div>
+            <H3>Laddu Gopal sizes it is cut for</H3>
+            <Bullets>
+              {sizes.map(s => (
+                <li key={s.id}><Term>{s.label}</Term> fits a Laddu Gopal of about {s.inches}</li>
+              ))}
+            </Bullets>
+            <p className="mt-3 text-[0.84rem] leading-relaxed text-muted">
+              Measure Him sitting, from the base to the top of the head, and round up.{' '}
+              <Link href="/size-guide" className="text-plum-700 underline underline-offset-4">
+                Full Laddu Gopal size chart
+              </Link>
+            </p>
+          </div>
+
+          <div>
+            <H3>How to care for it</H3>
+            <Bullets>
+              {care.length > 0
+                ? care.map(line => <li key={line}>{line}</li>)
+                : <li>Handle gently, store flat, and keep stone work away from oil and water.</li>}
+            </Bullets>
+          </div>
+
+          <div>
+            <H3>Shipping and exchange</H3>
+            <Bullets>
+              <li><Term>Dispatch</Term> within {rules.dispatchDays} working {rules.dispatchDays === 1 ? 'day' : 'days'} of your order</li>
+              <li>
+                <Term>Delivery</Term>{' '}
+                {rules.freeAbovePaise > 0
+                  ? <>free across India on orders above &#8377;{(rules.freeAbovePaise / 100).toLocaleString('en-IN')}</>
+                  : <>free on every order, anywhere in India</>}
+              </li>
+              <li>
+                <Term>Exchange</Term> within 7 days if what arrives is not what you ordered, unused and in its
+                original packing &mdash;{' '}
+                <Link href="/exchange" className="text-plum-700 underline underline-offset-4">exchange policy</Link>
+              </li>
+              <li><Term>Payment</Term> UPI, cards, net banking, wallets or cash on delivery</li>
+            </Bullets>
+          </div>
+        </div>
       </div>
-    </div>
+    </section>
   )
+}
+
+function H3({ children }) {
+  return <h3 className="font-display text-[1.15rem] text-plum-800">{children}</h3>
+}
+
+function Bullets({ children }) {
+  return <ul className="mt-4 space-y-2.5 text-[0.92rem] leading-relaxed text-ink/80">{children}</ul>
+}
+
+function Term({ children }) {
+  return <strong className="font-medium text-plum-800">{children}:</strong>
 }
