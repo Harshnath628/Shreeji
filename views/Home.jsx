@@ -3,8 +3,8 @@
 import Link from 'next/link'
 import { Button, Eyebrow, SectionHead } from '@/components/ui'
 import {
-  ArchFrame, Bokeh, Crescent, FiligreeCorner, Halo,
-  Lotus, LotusRule, Petals, Scallop, Stars,
+  Bokeh, Crescent, Feather, FiligreeCorner, Halo,
+  Lotus, LotusMark, LotusRule, Petals, Scallop, Stars,
 } from '@/components/Motifs'
 import Reveal, { useParallax } from '@/components/Reveal'
 import ProductCard from '@/components/ProductCard'
@@ -39,51 +39,69 @@ function Hero() {
 
   return (
     <section ref={ref} className="field-lilac relative overflow-hidden">
-      <Bokeh />
+      <Bokeh count={10} />
       <Petals count={10} />
 
-      <div className="relative mx-auto grid max-w-[88rem] items-center gap-10 px-5 py-16 lg:grid-cols-[1fr_minmax(0,34rem)] lg:gap-6 lg:px-10 lg:py-28">
+      {/* blossoms crowding in at the corners, as on the banner */}
+      <LotusMark aria-hidden className="pointer-events-none absolute -left-6 -top-4 h-20 w-32 rotate-[14deg] opacity-40 sm:h-28 sm:w-44" tone="#c7a5dc" />
+      <LotusMark aria-hidden className="pointer-events-none absolute -bottom-8 left-2 hidden h-20 w-32 -rotate-[14deg] opacity-30 sm:block" tone="#d9c0e8" />
+      <LotusMark aria-hidden className="pointer-events-none absolute -right-8 top-1/4 hidden h-16 w-28 rotate-[55deg] opacity-25 lg:block" tone="#c7a5dc" />
+
+      <div className="relative mx-auto grid max-w-[88rem] items-center gap-12 px-5 py-16 lg:grid-cols-[1fr_minmax(0,34rem)] lg:gap-8 lg:px-10 lg:py-24">
         <div className="rise max-w-xl" style={at(-6)}>
-          <Eyebrow>Welcome to Shreeji Collection</Eyebrow>
+          {/* ruled on both sides, the way the banner sets it */}
+          <p className="eyebrow flex items-center gap-3 text-[0.62rem] text-plum-600 sm:text-[0.72rem]">
+            <span className="h-px w-8 bg-gold-500/70 sm:w-12" />
+            Welcome to Shreeji Collection
+            <span className="h-px w-8 flex-1 bg-gold-500/70 sm:w-12 sm:flex-none" />
+          </p>
+
           <h1 className="mt-6 max-w-[11ch] text-balance font-display text-[2.9rem] leading-[1.06] text-plum-800 sm:text-[3.6rem] lg:text-[4.2rem]">
-            Where Every <span className="shimmer-gold">Shringar</span> Tells a Story.
+            Where Every{' '}
+            <span className="relative inline-block whitespace-nowrap pr-12 sm:pr-16">
+              <span className="shimmer-gold-deep font-accent italic">Shringar</span>
+              <Feather
+                aria-hidden
+                className="absolute -top-3 right-0 h-14 w-14 rotate-[40deg] sm:-top-5 sm:-right-1 sm:h-[4.6rem] sm:w-[4.6rem]"
+              />
+            </span>{' '}
+            Tells a Story.
           </h1>
+
           <p className="mt-7 max-w-md text-[1.02rem] leading-relaxed text-ink/80">
             Exquisite Laddu Gopal poshak, royal festive dresses and beautiful shringar
             accessories, thoughtfully selected for your beloved Thakur Ji.
           </p>
-          <p className="mt-5 font-accent text-[1.45rem] italic text-plum-700">
+
+          {/* the tagline, boxed and flanked by lotuses */}
+          <p className="mt-7 inline-flex items-center gap-3 rounded-2xl border border-gold-500/40 bg-white/40 px-5 py-2.5 font-accent text-[1.12rem] italic text-plum-700 shadow-[0_10px_30px_-22px_rgba(67,6,47,.55)] backdrop-blur-[2px] sm:gap-4 sm:px-7 sm:text-[1.45rem]">
+            <LotusMark aria-hidden className="h-3 w-6 shrink-0 sm:h-4 sm:w-8" tone="#c49a3f" />
             Seva bhi, Shraddha bhi, Sundar Shringar bhi.
+            <LotusMark aria-hidden className="h-3 w-6 shrink-0 sm:h-4 sm:w-8" tone="#c49a3f" />
           </p>
+
           <div className="mt-9 flex flex-wrap gap-4">
             <Button href="/shop">Explore Collection</Button>
             <Button href="/about" variant="outline">Discover Our Story</Button>
           </div>
         </div>
 
-        {/* the floating medallion, haloed and framed by the arch */}
-        <div className="relative mx-auto aspect-square w-full max-w-[22rem] sm:max-w-[26rem] lg:aspect-[4/5] lg:max-w-[30rem]">
-          <ArchFrame className="absolute inset-x-0 top-0 mx-auto h-full w-full" />
-
-          <div className="relative mx-auto mt-[15%] aspect-square w-[66%] lg:mt-[13%] lg:w-[68%]" style={at(-10)}>
-            <Halo className="pointer-events-none absolute left-1/2 top-1/2 h-[168%] w-[168%] -translate-x-1/2 -translate-y-1/2 opacity-70" />
-
-            {/* ripples pushing outward from behind the medallion */}
-            {[0, 1, 2].map(i => (
-              <span key={i}
-                className="ripple absolute inset-0 rounded-full border border-gold-400/40"
-                style={{ animationDelay: i * 2 + 's' }} />
-            ))}
-            <div className="levitate relative h-full w-full">
-              <div className="relative h-full w-full overflow-hidden rounded-full border-[5px] border-shell/70 shadow-[0_50px_90px_-45px_rgba(67,6,47,.6)]">
-                <Photo src="/images/hero-poshak.webp" alt="Rani pink velvet poshak for Laddu Gopal"
-                  priority sizes="(min-width: 1024px) 21rem, (min-width: 640px) 18rem, 60vw"
-                  className="object-cover" />
-              </div>
-            </div>
+        {/*
+          The artwork carries its own arch, bells and flowers, and its edges
+          are feathered into transparency, so it needs no frame: anything
+          drawn around it would only fight the painting.
+        */}
+        <div className="relative mx-auto w-full max-w-[21rem] sm:max-w-[26rem] lg:max-w-[34rem]">
+          <Halo className="pointer-events-none absolute left-1/2 top-1/2 h-[112%] w-[112%] -translate-x-1/2 -translate-y-1/2 opacity-60" />
+          <div className="levitate relative aspect-square w-full" style={at(-10)}>
+            <Photo
+              src="/images/hero-krishna.webp"
+              alt="Laddu Gopal dressed in a lilac flowered poshak with pearl shringar and a peacock feather"
+              priority fetchPriority="high"
+              sizes="(min-width: 1024px) 34rem, (min-width: 640px) 26rem, 85vw"
+              className="object-contain"
+            />
           </div>
-
-          <div className="breathe-shadow mx-auto mt-7 h-3 w-[46%] rounded-full bg-plum-800 blur-md" />
         </div>
       </div>
 

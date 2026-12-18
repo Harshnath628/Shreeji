@@ -85,6 +85,22 @@ export function Lotus({ className = '', tone = '#d6176b' }) {
   )
 }
 
+/**
+ * The lotus above has green stems, which turn to mud at ornament size.
+ * This is the flower alone, in one tone, for small marks and flourishes.
+ */
+export function LotusMark({ className = '', tone = '#c49a3f' }) {
+  return (
+    <svg viewBox="0 0 64 34" fill="none" className={className} aria-hidden="true">
+      <path d="M32 2c5 7 7 12 7 16s-3 7-7 7-7-3-7-7 2-9 7-16Z" fill={tone} />
+      <path d="M31 8c-9 3-15 8-17 14 6 5 14 4 19-1M33 8c9 3 15 8 17 14-6 5-14 4-19-1"
+        fill={tone} opacity=".7" />
+      <path d="M22 12c-7 4-11 10-12 16 7 3 14 1 18-4M42 12c7 4 11 10 12 16-7 3-14 1-18-4"
+        fill={tone} opacity=".45" />
+    </svg>
+  )
+}
+
 export function Feather({ className = '', style }) {
   return (
     <svg viewBox="0 0 120 300" fill="none" className={className} style={style} aria-hidden="true">

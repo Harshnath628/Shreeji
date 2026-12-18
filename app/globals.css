@@ -171,6 +171,20 @@
 @keyframes shimmerText {
   to { background-position: 220% center; }
 }
+/*
+ * The lighter shimmer is built for dark ground. On the hero's lavender its
+ * pale stops disappear, so this one keeps the same movement over a deeper
+ * range of golds.
+ */
+.shimmer-gold-deep {
+  background: linear-gradient(100deg, #7d5d1d 0%, #c49a3f 20%, #8f6b22 44%, #d2ab55 62%, #7d5d1d 88%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmerText 7s linear infinite;
+}
+
 .shimmer-gold {
   background: linear-gradient(100deg, #b98f33 0%, #f3e0ad 22%, #c49a3f 42%, #f6ead0 60%, #a87f2b 85%);
   background-size: 220% auto;
