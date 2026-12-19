@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import NewsletterForm from './NewsletterForm'
+import PaymentMethods from './PaymentMethods'
 import { CATEGORIES } from '@/data/catalog'
 import { LotusRule } from './Motifs'
 import { getShop, socialLinks, whatsappLink } from '@/lib/shop'
@@ -85,20 +86,7 @@ export default async function Footer() {
           </div>
         </div>
 
-        {/*
-          * What the shop takes. Written out rather than shown as card logos:
-          * the marks belong to the networks, and a row of borrowed logos on
-          * a small shop's footer is a liability for a decoration.
-          */}
-        <div className="mt-14 flex flex-wrap items-center justify-center gap-2.5">
-          <span className="eyebrow mr-2 text-gold-400/80">We accept</span>
-          {['UPI', 'Cash on delivery'].map(m => (
-            <span key={m}
-              className="rounded-full border border-gold-200/20 bg-cream/5 px-3.5 py-1.5 text-[0.72rem] tracking-wide text-cream/70">
-              {m}
-            </span>
-          ))}
-        </div>
+        <PaymentMethods className="mt-14 justify-center" />
 
         <LotusRule className="mx-auto mt-12 w-44 opacity-60" />
 

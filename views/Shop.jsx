@@ -229,10 +229,10 @@ function Check({ active, onClick, children }) {
 function CategoryChip({ href, active, children }) {
   return (
     <Link href={href}
-      className={`shrink-0 whitespace-nowrap rounded-full border px-5 py-2 text-[0.82rem] transition ${
+      className={`shrink-0 whitespace-nowrap rounded-full border px-5 py-2 text-[0.85rem] font-semibold transition ${
         active
-          ? 'border-gold-400 bg-gold-400/15 text-gold-200'
-          : 'border-gold-200/25 text-cream/75 hover:border-gold-400/60 hover:text-cream'}`}>
+          ? 'border-gold-400 bg-gold-400/15 text-gold-100'
+          : 'border-gold-200/35 text-white hover:border-gold-400/70 hover:bg-cream/10'}`}>
       {children}
     </Link>
   )

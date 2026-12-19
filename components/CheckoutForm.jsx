@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useActionState, useEffect, useRef, useState } from 'react'
 import { confirmPaymentAction, placeOrderAction, quoteAction } from '@/app/(storefront)/checkout/actions'
+import PaymentMethods from './PaymentMethods'
 import { useStore } from '@/store/StoreContext'
 import { Button } from '@/components/ui'
 import Photo from './Photo'
@@ -221,6 +222,13 @@ export default function CheckoutForm({ online = false, cod = true, codFeePaise =
           ? 'Pay online, or in cash when the parcel reaches you.'
           : 'Cash on delivery. You pay the courier when the parcel reaches you.'}
       </p>
+      {/*
+        * Only what this checkout can actually take. Online payment is on
+        * when the keys are configured; until then UPI here would be an
+        * offer the till cannot honour.
+        */}
+      <PaymentMethods tone="light" className="mt-4"
+        methods={online ? ['UPI', 'Cash on delivery'] : ['Cash on delivery']} />
 
       <form action={action} className="mt-9 grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:items-start">
         <input type="hidden" name="lines" value={JSON.stringify(cart)} />
@@ -296,8 +304,8 @@ export default function CheckoutForm({ online = false, cod = true, codFeePaise =
                   checked={method === 'RAZORPAY'} onChange={() => setMethod('RAZORPAY')}
                   title="Pay now"
                   note={codFeePaise > 0
-                    ? `Card, UPI, netbanking or wallet. ${rupees(codFeePaise)} cheaper than cash.`
-                    : 'Card, UPI, netbanking or wallet.'}
+                    ? `Pay by UPI. ${rupees(codFeePaise)} cheaper than cash.`
+                    : 'Pay by UPI.'}
                 />
                 <PayChoice
                   checked={method === 'COD'} onChange={() => setMethod('COD')}
