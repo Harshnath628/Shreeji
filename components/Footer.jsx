@@ -92,7 +92,7 @@ export default async function Footer() {
           */}
         <div className="mt-14 flex flex-wrap items-center justify-center gap-2.5">
           <span className="eyebrow mr-2 text-gold-400/80">We accept</span>
-          {['UPI', 'Cards', 'Net banking', 'Wallets', 'Cash on delivery'].map(m => (
+          {['UPI', 'Cash on delivery'].map(m => (
             <span key={m}
               className="rounded-full border border-gold-200/20 bg-cream/5 px-3.5 py-1.5 text-[0.72rem] tracking-wide text-cream/70">
               {m}

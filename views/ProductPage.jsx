@@ -347,7 +347,7 @@ function Details({ product, cat, rules }) {
                 original packing &mdash;{' '}
                 <Link href="/exchange" className="text-plum-700 underline underline-offset-4">exchange policy</Link>
               </li>
-              <li><Term>Payment</Term> UPI, cards, net banking, wallets or cash on delivery</li>
+              <li><Term>Payment</Term> UPI, or cash on delivery</li>
             </Bullets>
           </div>
         </div>

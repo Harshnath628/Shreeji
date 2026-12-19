@@ -1,98 +1,67 @@
-import { PolicyPage, H, P, Pending } from '@/components/policy/Prose'
-import { getShop } from '@/lib/shop'
+import { PolicyPage, H, P } from '@/components/policy/Prose'
 
 export const metadata = {
-  title: 'Terms of service',
+  title: 'Terms & Conditions',
   description: 'The terms you agree to when you place an order with Shri Ji Collection.',
   alternates: { canonical: '/terms' },
 }
 
-export default async function Page() {
-  const shop = await getShop()
-  const name = shop['shop.legalName'] || shop['shop.tradingName']
-
+/**
+ * The client's own terms, and only those.
+ *
+ * This page used to carry eleven sections. Six of them -- who we are, stock,
+ * handmade pieces, photographs and content, our responsibility, and a
+ * governing-law clause -- were written here before she sent her copy, and
+ * two more said considerably more than hers do: a limitation of liability
+ * and a jurisdiction clause are not boilerplate, they are terms, and terms
+ * are the shop's to set, not ours to draft. Her five sections are below, in
+ * her order and in her words.
+ *
+ * Nothing here is generated from the shop settings any more either, so there
+ * is no "to be published" placeholder on a page a customer is agreeing to.
+ */
+export default function Page() {
   return (
     <PolicyPage
-      title="Terms of service"
-      lede="The terms your order is placed under. We have tried to write them in plain words.">
-      <H>Who we are</H>
+      title="Terms & Conditions"
+      lede="Please read these carefully before placing an order.">
+      <H>Terms of Service</H>
       <P>
-        This website is run by {name}
-        {shop['shop.address'] ? <>, {shop['shop.address']}</> : null}
-        {shop['shop.gstin'] ? <>, GSTIN {shop['shop.gstin']}</> : null}.
-        {' '}By placing an order you agree to these terms.
-        {!shop['shop.legalName'] && <> <Pending what="Full legal name, registered address and GSTIN" /></>}
+        Welcome to Shri Ji Collection. By accessing or purchasing from our website, you agree to the
+        terms and conditions mentioned below. Please read them carefully before placing an order.
       </P>
 
-      <H>Product information</H>
+      <H>Product Information</H>
       <P>
-        We make every effort to show photographs, colours, designs and descriptions as accurately as
-        we can. Slight variation in colour can still happen — fabric takes light differently, and no
-        two screens render a shade the same way. A small difference of that kind is not a fault.
+        We make every effort to display product photographs, colours, designs and descriptions as
+        accurately as possible. However, slight variations in colour may occur due to lighting,
+        photography or individual screen settings.
       </P>
 
-      <H>Prices</H>
+      <H>Product Availability</H>
       <P>
-        All prices are in Indian Rupees and include GST where it applies. We may change a price at
-        any time, but never after you have placed an order. The total shown at checkout — items,
-        delivery and any cash on delivery fee — is the whole amount you pay.
+        All products are subject to availability. In case an ordered product becomes unavailable,
+        our team will contact the customer regarding the next steps.
       </P>
 
-      <H>Orders</H>
+      <H>Pricing and Orders</H>
       <P>
-        Your order is an offer to buy, and it is accepted when we confirm dispatch. We may decline
-        an order if an item is out of stock, if a price or description was wrong, or if we cannot
-        deliver to your address. If that happens you are told at once and you pay nothing.
+        All product prices are displayed on the website. Orders are considered confirmed once the
+        applicable order confirmation is received.
       </P>
 
-      <H>Stock</H>
+      <H>Customer Responsibility</H>
       <P>
-        Many pieces are made by hand in small numbers. Occasionally an item sells out between your
-        order and our packing it. We will tell you immediately and offer a replacement or cancel the
-        order in full.
+        Customers are requested to carefully check the product description, colour, size and other
+        specifications before placing an order.
       </P>
 
-      <H>Handmade pieces</H>
+      <H>Policy Agreement</H>
       <P>
-        Items are made by hand. Small differences in stitching, bead placement and shade are normal
-        and are not faults. Where a difference is more than small, our <a href="/returns" className="text-plum-700 underline">refund policy</a> applies.
-      </P>
-
-      <H>Photographs and content</H>
-      <P>
-        The photographs, words and designs on this website belong to {name} and may not be copied or
-        used elsewhere without written permission.
-      </P>
-
-      <H>Your part</H>
-      <P>
-        Please check the description, colour, size and other details of a piece before you place the
-        order. Sizes in particular are worth a second look — the{' '}
-        <a href="/size-guide" className="text-plum-700 underline">size guide</a> explains how to
-        measure your Laddu Gopal Ji.
-      </P>
-
-      <H>The other policies</H>
-      <P>
-        Placing an order means you have read and agreed to our{' '}
+        By placing an order, customers acknowledge that they have read and agreed to our{' '}
         <a href="/shipping" className="text-plum-700 underline">shipping</a>,{' '}
         <a href="/exchange" className="text-plum-700 underline">exchange</a> and{' '}
-        <a href="/returns" className="text-plum-700 underline">refund</a> policies. They sit
-        alongside these terms rather than replacing them.
-      </P>
-
-      <H>Our responsibility</H>
-      <P>
-        Our responsibility for any order is limited to the amount you paid for it.
-      </P>
-
-      <H>Disputes</H>
-      <P>
-        These terms are governed by Indian law
-        {shop['shop.jurisdiction']
-          ? <>, and disputes come under the courts of {shop['shop.jurisdiction']}</>
-          : null}.
-        {!shop['shop.jurisdiction'] && <> <Pending what="The city whose courts have jurisdiction" /></>}
+        <a href="/returns" className="text-plum-700 underline">refund</a> policies.
       </P>
     </PolicyPage>
   )
