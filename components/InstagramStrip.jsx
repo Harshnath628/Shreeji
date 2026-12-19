@@ -17,7 +17,7 @@ const SHOTS = [
   ['/images/products/poshak-phoolbel-rani.webp', 'A Phool Bel poshak in rani pink'],
   ['/images/products/poshak-motikali-peacock.webp', 'A Moti Kali poshak in deep peacock'],
   ['/images/products/mukut-yellow.webp', 'A zarkan mukut in yellow'],
-  ['/images/products/haar-lotus-baby-pink.jpg', 'A lotus haar in light pink'],
+  ['/images/products/haar-lotus-baby-pink.webp', 'A lotus haar in light pink'],
   ['/images/products/poshak-phoolbel-mehrun.webp', 'A Phool Bel poshak in mehrun'],
   ['/images/products/poshak-motichakra-seagreen.webp', 'A Moti Chakra poshak in sea green'],
 ]

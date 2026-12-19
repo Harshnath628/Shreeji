@@ -11,10 +11,10 @@ import Photo from '@/components/Photo'
 const art = {
   poshak: '/images/products/poshak-rani.webp',
   mukut: '/images/products/mukut-yellow.webp',
-  jewellery: '/images/products/jewellery-sets.jpg',
-  bedding: '/images/products/poshak-turquoise.jpg',
+  jewellery: '/images/products/jewellery-sets.webp',
+  bedding: '/images/products/poshak-turquoise.webp',
   essentials: '/images/products/mukut-yellow.webp',
-  gifting: '/images/products/poshak-rani-raw.jpg',
+  gifting: '/images/products/poshak-rani-raw.webp',
 }
 
 export default function Collections() {

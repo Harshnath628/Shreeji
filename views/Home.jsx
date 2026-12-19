@@ -365,7 +365,7 @@ function ColourStory() {
       <div className="grid items-center gap-14 lg:grid-cols-2">
         <Reveal className="relative">
           <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] shadow-[0_40px_80px_-50px_rgba(67,6,47,.5)]">
-            <Photo src="/images/products/jewellery-sets.jpg" alt="Beaded haar and bangle sets in eight colours"
+            <Photo src="/images/products/jewellery-sets.webp" alt="Beaded haar and bangle sets in eight colours"
               sizes="(min-width: 1024px) 42rem, 92vw" className="object-cover" />
           </div>
           <Lotus className="absolute -bottom-6 -left-5 h-14 w-20 drop-shadow-lg" />
@@ -448,8 +448,8 @@ function Celestial() {
 function Occasions() {
   const art = {
     janmashtami: '/images/products/mukut-yellow.webp',
-    diwali: '/images/products/set-kundan-red.jpg',
-    everyday: '/images/products/haar-lotus-baby-pink.jpg',
+    diwali: '/images/products/set-kundan-red.webp',
+    everyday: '/images/products/haar-lotus-baby-pink.webp',
   }
   const show = OCCASIONS.filter(o => art[o.slug])
   return (
@@ -502,7 +502,7 @@ function Story() {
         <div className="grid items-center gap-16 lg:grid-cols-[0.9fr_1.1fr]">
           <Reveal className="relative">
             <div className="relative aspect-square overflow-hidden rounded-[2rem] shadow-[0_50px_90px_-55px_rgba(67,6,47,.6)]">
-              <Photo src="/images/products/poshak-rani-raw.jpg" alt="A Phool Bel poshak in rani pink, mirror flowers worked over velvet"
+              <Photo src="/images/products/poshak-rani-raw.webp" alt="A Phool Bel poshak in rani pink, mirror flowers worked over velvet"
                 sizes="(min-width: 1024px) 34rem, 92vw" className="object-cover" />
             </div>
             <div className="absolute -bottom-7 -right-5 hidden w-52 rounded-2xl border border-gold-500/30 bg-shell p-5 shadow-xl sm:block">
