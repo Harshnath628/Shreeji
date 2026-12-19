@@ -181,10 +181,10 @@ export default function Header() {
 function TopLink({ href, active, children }) {
   return (
     <Link href={href}
-      className={`relative whitespace-nowrap text-[0.88rem] font-normal tracking-wide transition-colors after:absolute after:-bottom-1.5 after:left-0 after:h-px after:bg-gold-500 after:transition-all after:duration-300 ${
+      className={`relative whitespace-nowrap text-[0.9rem] font-semibold tracking-wide transition-colors after:absolute after:-bottom-1.5 after:left-0 after:h-px after:bg-gold-500 after:transition-all after:duration-300 ${
         active
           ? 'text-plum-800 after:w-full'
-          : 'text-ink/75 hover:text-plum-700 after:w-0 hover:after:w-full'}`}>
+          : 'text-plum-800/85 hover:text-plum-700 after:w-0 hover:after:w-full'}`}>
       {children}
     </Link>
   )
@@ -226,8 +226,8 @@ function Dropdown({ nav, pathname }) {
     <div ref={box} className="relative" onMouseEnter={enter} onMouseLeave={leave}>
       <button type="button" onClick={() => setOpen(o => !o)}
         aria-expanded={open} aria-haspopup="true"
-        className={`relative flex items-center gap-1.5 whitespace-nowrap text-[0.88rem] tracking-wide transition-colors after:absolute after:-bottom-1.5 after:left-0 after:h-px after:bg-gold-500 after:transition-all after:duration-300 ${
-          active ? 'text-plum-800 after:w-full' : 'text-ink/75 hover:text-plum-700 after:w-0 hover:after:w-full'}`}>
+        className={`relative flex items-center gap-1.5 whitespace-nowrap text-[0.9rem] font-semibold tracking-wide transition-colors after:absolute after:-bottom-1.5 after:left-0 after:h-px after:bg-gold-500 after:transition-all after:duration-300 ${
+          active ? 'text-plum-800 after:w-full' : 'text-plum-800/85 hover:text-plum-700 after:w-0 hover:after:w-full'}`}>
         {nav.label}
         <svg viewBox="0 0 24 24" aria-hidden="true"
           className={`h-3 w-3 transition-transform duration-300 ${open ? 'rotate-180' : ''}`}
