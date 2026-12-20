@@ -223,12 +223,13 @@ export default function CheckoutForm({ online = false, cod = true, codFeePaise =
           : 'Cash on delivery. You pay the courier when the parcel reaches you.'}
       </p>
       {/*
-        * Only what this checkout can actually take. Online payment is on
-        * when the keys are configured; until then UPI here would be an
-        * offer the till cannot honour.
+        * Both, on the client's instruction, whatever the gateway is doing.
+        * Note that the checkout cannot yet COLLECT a UPI payment: until the
+        * Razorpay keys are set, the only button here places a cash-on-
+        * delivery order. The row says what the shop accepts; the form has to
+        * catch up with it.
         */}
-      <PaymentMethods tone="light" className="mt-4"
-        methods={online ? ['UPI', 'Cash on delivery'] : ['Cash on delivery']} />
+      <PaymentMethods tone="light" className="mt-4" />
 
       <form action={action} className="mt-9 grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:items-start">
         <input type="hidden" name="lines" value={JSON.stringify(cart)} />

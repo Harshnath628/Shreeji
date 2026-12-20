@@ -502,7 +502,7 @@ function Story() {
         <div className="grid items-center gap-16 lg:grid-cols-[0.9fr_1.1fr]">
           <Reveal className="relative">
             <div className="relative aspect-square overflow-hidden rounded-[2rem] shadow-[0_50px_90px_-55px_rgba(67,6,47,.6)]">
-              <Photo src="/images/products/poshak-rani-raw.webp" alt="A Phool Bel poshak in rani pink, mirror flowers worked over velvet"
+              <Photo src="/images/products/poshak-phoolbel-rani.webp" alt="A Phool Bel poshak in rani pink, mirror flowers worked over velvet"
                 sizes="(min-width: 1024px) 34rem, 92vw" className="object-cover" />
             </div>
             <div className="absolute -bottom-7 -right-5 hidden w-52 rounded-2xl border border-gold-500/30 bg-shell p-5 shadow-xl sm:block">

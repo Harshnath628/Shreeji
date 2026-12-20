@@ -18,7 +18,8 @@ OUT = os.path.join(HERE, 'out')
 os.makedirs(OUT, exist_ok=True)
 
 SIZE = 1000
-FILL = 0.80          # longest side of the piece, as a share of the frame
+FILL = 0.77          # longest side of the piece, as a share of the frame
+                     # (a little smaller than before, to leave the shadow room)
 # birefnet, not isnet: isnet kept the whole frame on the two poshak shot
 # against a patterned surface, and left a translucent ghost of the grey
 # display card above each kundan set. It is slower and it is right.
@@ -88,14 +89,22 @@ def place(piece):
 
     canvas = plate.copy()
 
-    # The shadow is the piece's own silhouette, blurred and pushed down and
-    # right, to match the light in the reference: the blossoms throw their
-    # shadow the same way.
+    # Two shadows, because one never looks like a real one.
+    #
+    # The wide one is the room: soft, far below the piece, and it is what
+    # separates it from the paper. The tight one is where the piece meets
+    # the paper -- a few pixels, much darker -- and it is what stops the
+    # piece reading as a sticker. Light comes from the upper left, the same
+    # direction the ground is lit from, so both fall down and to the right.
     alpha = np.zeros((SIZE, SIZE), np.float32)
     alpha[y:y + h, x:x + w] = np.array(piece)[..., 3] / 255.0
-    shadow = cv2.GaussianBlur(np.roll(np.roll(alpha, 18, 0), 11, 1), (0, 0), 20) * 0.30
+
+    ambient = cv2.GaussianBlur(np.roll(np.roll(alpha, 34, 0), 20, 1), (0, 0), 40) * 0.26
+    contact = cv2.GaussianBlur(np.roll(np.roll(alpha, 9, 0), 5, 1), (0, 0), 9) * 0.34
+    shadow = np.clip(1 - (1 - ambient) * (1 - contact), 0, 1)
+
     base = np.array(canvas).astype(np.float32)
-    dark = np.array([108.0, 84.0, 96.0])            # warm, not grey
+    dark = np.array([96.0, 70.0, 84.0])             # warm, not grey
     base = base * (1 - shadow[..., None]) + dark * shadow[..., None]
     canvas = Image.fromarray(np.clip(base, 0, 255).astype(np.uint8))
 

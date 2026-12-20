@@ -12,9 +12,9 @@ const art = {
   poshak: '/images/products/poshak-rani.webp',
   mukut: '/images/products/mukut-yellow.webp',
   jewellery: '/images/products/jewellery-sets.webp',
-  bedding: '/images/products/poshak-turquoise.webp',
+  bedding: '/images/products/poshak-motikali-seagreen.webp',
   essentials: '/images/products/mukut-yellow.webp',
-  gifting: '/images/products/poshak-rani-raw.webp',
+  gifting: '/images/products/poshak-phoolbel-rani.webp',
 }
 
 export default function Collections() {
