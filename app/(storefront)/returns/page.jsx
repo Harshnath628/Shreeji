@@ -13,6 +13,7 @@ export default async function Page() {
 
   return (
     <PolicyPage
+      here="/returns"
       title="Refund policy"
       lede="We take care that every order reaches you in the best possible condition. If something arrives defective, here is how we put it right.">
       <H>What this policy covers</H>

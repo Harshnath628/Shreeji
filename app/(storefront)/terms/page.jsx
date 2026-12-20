@@ -23,6 +23,7 @@ export const metadata = {
 export default function Page() {
   return (
     <PolicyPage
+      here="/terms"
       title="Terms & Conditions"
       lede="Please read these carefully before placing an order.">
       <H>Terms of Service</H>

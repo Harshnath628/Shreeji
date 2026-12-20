@@ -14,6 +14,7 @@ export default async function Page() {
 
   return (
     <PolicyPage
+      here="/privacy"
       title="Privacy policy"
       lede="What we ask you for, why we need it, and what we will never do with it.">
       <H>What we collect</H>

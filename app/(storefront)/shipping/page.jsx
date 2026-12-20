@@ -15,6 +15,7 @@ export default async function Page() {
 
   return (
     <PolicyPage
+      here="/shipping"
       title="Shipping and delivery"
       lede="Your chosen shringar should reach you with care. What happens between you placing an order and the parcel arriving.">
       <H>Order processing and dispatch</H>

@@ -13,6 +13,7 @@ export default async function Page() {
 
   return (
     <PolicyPage
+      here="/exchange"
       title="Exchange and replacement"
       lede="We want every customer to receive exactly what they selected. If the parcel does not match your order, we will put it right.">
       <H>When an exchange applies</H>

@@ -1,7 +1,21 @@
 import Link from 'next/link'
 
 /** The shell every policy page sits in, so they read as one document set. */
-export function PolicyPage({ title, lede, children }) {
+/**
+ * The policies, in the order a customer meets them: the terms first, because
+ * they cover the rest, then the three that decide what happens to an order,
+ * then privacy, then a way to ask a person.
+ */
+const POLICIES = [
+  { href: '/terms', label: 'Terms & Conditions' },
+  { href: '/returns', label: 'Refund' },
+  { href: '/exchange', label: 'Exchange & replacement' },
+  { href: '/shipping', label: 'Shipping' },
+  { href: '/privacy', label: 'Privacy' },
+  { href: '/contact', label: 'Contact' },
+]
+
+export function PolicyPage({ title, lede, children, here }) {
   return (
     <>
       <header className="field-lilac border-b border-gold-500/20">
@@ -14,6 +28,18 @@ export function PolicyPage({ title, lede, children }) {
         </div>
       </header>
 
+      <nav aria-label="Our policies" className="border-b border-line bg-cream-2">
+        <div className="mx-auto flex max-w-3xl flex-wrap items-center gap-x-6 gap-y-2 px-5 py-4 text-[0.85rem] lg:px-10">
+          {POLICIES.map(({ href, label }) => (
+            href === here
+              ? <span key={href} aria-current="page"
+                  className="font-semibold text-plum-800">{label}</span>
+              : <Link key={href} href={href}
+                  className="text-muted transition hover:text-plum-700">{label}</Link>
+          ))}
+        </div>
+      </nav>
+
       <article className="mx-auto max-w-3xl px-5 py-14 lg:px-10">
         {children}
 
@@ -23,14 +49,6 @@ export function PolicyPage({ title, lede, children }) {
             and we will answer properly.
           </p>
         </div>
-
-        <nav className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[0.85rem] text-muted">
-          <Link href="/shipping" className="hover:text-plum-700">Shipping</Link>
-          <Link href="/returns" className="hover:text-plum-700">Returns</Link>
-          <Link href="/privacy" className="hover:text-plum-700">Privacy</Link>
-          <Link href="/terms" className="hover:text-plum-700">Terms</Link>
-          <Link href="/contact" className="hover:text-plum-700">Contact</Link>
-        </nav>
       </article>
     </>
   )
